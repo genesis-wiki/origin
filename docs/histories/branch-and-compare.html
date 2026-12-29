@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a three-step Catchment run into a comparison that separates a learned decision from an imposed one.">
+  <title>Branch and compare Catchment · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="branch-and-compare.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="branch-and-compare.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="branch-and-compare.html" aria-current="page">Branch and compare Catchment</a></li>
+<li><a href="handoff.html">Receive a history and continue it</a></li>
+<li><a href="recover.html">Recover an interrupted history</a></li>
+<li><a href="migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#keep-the-control-and-borrow-a-verified-lesson">Keep the control and borrow a verified lesson</a></li>
+<li class="docs-toc-depth-2"><a href="#compare-the-observation-before-the-action">Compare the observation before the action</a></li>
+<li class="docs-toc-depth-2"><a href="#replace-just-the-seventh-proposal-instead">Replace just the seventh proposal instead</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Histories</li><li aria-current="page">Branch and compare Catchment</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="branch-and-compare-catchment">Branch and compare Catchment</h1>
+<p>Turn a three-step Catchment run into a comparison that separates a learned decision from an imposed one.</p>
+<p>Start with the exact <code>catchment/main</code> history at step 3 in <a href="../start/first-run.html">First run</a>. Use the same trusted <code>origin-world</code> executable and <code>$history</code>, outside the source checkout. Work on your own trial library; for a received history, <a href="handoff.html">verify and keep the export first</a>. The examples use PowerShell 7.3+ or Linux Bash with Python 3 for JSON extraction. Neither route uses a model or requires network access once the executable is ready.</p>
+<h2 id="keep-the-control-and-borrow-a-verified-lesson">Keep the control and borrow a verified lesson</h2>
+<p>In the same shell as the first run, advance the control to 16, make a donor with a different policy, and pin the donor's verified digest when forking the learner. Close any writers before making or reading a transfer copy. In a fresh first-run library, <code>donor</code> and <code>learner</code> do not exist yet.</p>
+<p><strong>PowerShell</strong></p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$PSNativeCommandArgumentPassing</span> <span class="p">=</span> <span class="s1">'Standard'</span>
+<span class="nv">$first</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$first</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$first</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">3</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Expected a verified step-3 main'</span> <span class="p">}</span>
+
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">run</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-to</span> <span class="n">16</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Main did not run'</span> <span class="p">}</span>
+<span class="nv">$control</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">3</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$control</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$control</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">16</span> <span class="o">-or</span> <span class="nv">$control</span><span class="p">.</span><span class="n">step</span> <span class="o">-ne</span> <span class="n">3</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Main did not verify at the target'</span> <span class="p">}</span>
+
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">fork</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">0</span> <span class="p">-</span><span class="n">-name</span> <span class="n">donor</span> <span class="p">-</span><span class="n">-to</span> <span class="n">16</span> <span class="p">-</span><span class="n">-change</span> <span class="s1">'{"policy":"baseline"}'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Donor fork failed'</span> <span class="p">}</span>
+<span class="nv">$donor</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">donor</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$donor</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$donor</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">16</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Donor did not verify'</span> <span class="p">}</span>
+
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">fork</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">0</span> <span class="p">-</span><span class="n">-name</span> <span class="n">learner</span> <span class="p">-</span><span class="n">-to</span> <span class="n">7</span> <span class="p">-</span><span class="n">-lesson</span><span class="n">-from</span> <span class="n">donor</span> <span class="p">-</span><span class="n">-lesson</span><span class="n">-digest</span> <span class="nv">$donor</span><span class="p">.</span><span class="n">digest</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Lesson fork failed'</span> <span class="p">}</span>
+</code></pre>
+<p><strong>Linux Bash</strong></p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="o">(</span><span class="w">
+  </span><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>show<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span><span class="p">|</span><span class="w">
+    </span>python3<span class="w"> </span>-B<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json, sys; row = json.load(sys.stdin); assert row["verified"] and row["head"] == 3'</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>run<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--to<span class="w"> </span><span class="m">16</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>show<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--at<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="p">|</span><span class="w">
+    </span>python3<span class="w"> </span>-B<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json, sys; row = json.load(sys.stdin); assert row["verified"] and row["head"] == 16 and row["step"] == 3'</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>fork<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--at<span class="w"> </span><span class="m">0</span><span class="w"> </span>--name<span class="w"> </span>donor<span class="w"> </span>--to<span class="w"> </span><span class="m">16</span><span class="w"> </span>--change<span class="w"> </span><span class="s1">'{"policy":"baseline"}'</span><span class="w">
+  </span><span class="nv">donor_digest</span><span class="o">=</span><span class="k">$(</span><span class="w">
+    </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>show<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>donor<span class="w"> </span><span class="p">|</span><span class="w">
+      </span>python3<span class="w"> </span>-B<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json, sys; row = json.load(sys.stdin); assert row["verified"] and row["head"] == 16; print(row["digest"])'</span><span class="w">
+  </span><span class="k">)</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>fork<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--at<span class="w"> </span><span class="m">0</span><span class="w"> </span>--name<span class="w"> </span>learner<span class="w"> </span>--to<span class="w"> </span><span class="m">7</span><span class="w"> </span>--lesson-from<span class="w"> </span>donor<span class="w"> </span>--lesson-digest<span class="w"> </span><span class="s2">"</span><span class="nv">$donor_digest</span><span class="s2">"</span><span class="w">
+</span><span class="o">)</span><span class="w">
+</span></code></pre>
+<p><code>--at</code> tells <code>fork</code> how many parent steps are already complete; <code>--to</code> is the requested child endpoint, not a count of additional steps. This experiment branches at genesis to add the lesson to the policy before any choices are made. The learner's direct parent is <code>main</code>, not <code>donor</code>. The donor uses <code>baseline</code> to supply evidence of a refusal under the same rain profile. The learner and control both use <code>adaptive</code>. The pinned input is the donor's verified lesson, not the donor's action at step 7. The built-in Catchment lesson reader checks the named donor and digest before making a branch (<code>cmd/origin-world/packs/catchment/lesson.go</code> from the source root).</p>
+<h2 id="compare-the-observation-before-the-action">Compare the observation before the action</h2>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$plain</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">7</span> <span class="p">-</span><span class="n">-from</span> <span class="n">1</span> <span class="p">-</span><span class="n">-to</span> <span class="n">7</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$plain</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$plain</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">16</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Control could not be read'</span> <span class="p">}</span>
+<span class="nv">$taught</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">learner</span> <span class="p">-</span><span class="n">-at</span> <span class="n">7</span> <span class="p">-</span><span class="n">-from</span> <span class="n">1</span> <span class="p">-</span><span class="n">-to</span> <span class="n">7</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$taught</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$taught</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">7</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Learner could not be read'</span> <span class="p">}</span>
+<span class="nv">$pair</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="nb">compare </span><span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-other</span> <span class="n">learner</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Comparison failed'</span> <span class="p">}</span>
+<span class="nv">$pair</span><span class="p">.</span><span class="n">comparisons</span><span class="p">[</span><span class="n">0</span><span class="p">]</span><span class="p">.</span><span class="n">rows</span><span class="p">[</span><span class="n">7</span><span class="p">]</span>
+</code></pre>
+<p>With Bash, read the same windows and comparison, and check the exit codes:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>show<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--at<span class="w"> </span><span class="m">7</span><span class="w"> </span>--from<span class="w"> </span><span class="m">1</span><span class="w"> </span>--to<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>show<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>learner<span class="w"> </span>--at<span class="w"> </span><span class="m">7</span><span class="w"> </span>--from<span class="w"> </span><span class="m">1</span><span class="w"> </span>--to<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>compare<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--other<span class="w"> </span>learner<span class="w">
+</span></code></pre>
+<p>Both views show <code>step: 7</code>; require <code>verified: true</code>, <code>head: 16</code> on <code>main</code> and <code>head: 7</code> on <code>learner</code>. Only <code>learner</code> ends there. The <code>state</code> and the step <code>events[].details</code> show <code>collect/denied</code> for the control and <code>rest/granted</code> for the learner. The resident policy makes the choice; the world rule returns the outcome. A denied action in a verified view is not an error from the CLI.</p>
+<p>Compare <code>state.receipt.memory.experiment.actions</code> on both sides. Entries 0–5 match; entry 6 has the same <code>percept</code> immediately <strong>before</strong> the seventh choice. The learner's <code>baseline_choice</code> at entry 6 is <code>collect</code>. Its <code>state.handoff_changed_choice</code> reports that the policy chose differently when it could use the borrowed lesson. A fork is already a record difference: the general comparison reports <code>through: 7</code> and <code>first_event: 0</code>, not that the first action changed at 0. Row 7's <code>delta.collect_denials</code> is <code>-1</code> (learner minus control), a difference in recorded denials, not evidence of improved survival or of model training. If the earlier actions, observation or profile differ in your experiment, do not attribute the whole difference to the lesson.</p>
+<p>A <code>show</code> JSON object is an observation of the record. It cannot be supplied as the record itself; for example a step's <code>events[].payload: {}</code> is compatible with a decision computed by the default policy, and <code>state.store</code> need not represent what the resident perceived. For a portable copy of this learner and the genesis it requires, continue to <a href="handoff.html">Receive a history</a>.</p>
+<h2 id="replace-just-the-seventh-proposal-instead">Replace just the seventh proposal instead</h2>
+<p>The same <code>rest/granted</code> outcome can be obtained without changing what the resident originally proposes. Keep the comparison above. With no writer active, make a separate copy and branch from six completed steps. The <code>actions</code> command offers legal replacements for the next recorded action and provides the source digest for the <strong>selected endpoint</strong>.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$trial</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="p">(</span><span class="s1">'replacement-'</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">:</span><span class="p">:</span><span class="n">NewGuid</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'N'</span><span class="p">)</span><span class="p">)</span>
+<span class="nb">Copy-Item</span> <span class="n">-LiteralPath</span> <span class="nv">$history</span> <span class="n">-Destination</span> <span class="nv">$trial</span> <span class="n">-Recurse</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="nv">$menu</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">actions</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">trial</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">6</span> <span class="p">-</span><span class="n">-to</span> <span class="n">7</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="nv">$menu</span><span class="p">.</span><span class="n">step</span> <span class="o">-ne</span> <span class="n">7</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$menu</span><span class="p">.</span><span class="n">source_digest</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Cannot read the step-7 action menu'</span> <span class="p">}</span>
+<span class="nv">$rest</span> <span class="p">=</span> <span class="nv">$menu</span><span class="p">.</span><span class="n">options</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">id</span> <span class="o">-CEQ</span> <span class="s1">'rest'</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$rest</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'rest is not offered'</span> <span class="p">}</span>
+<span class="nv">$change</span> <span class="p">=</span> <span class="nv">$rest</span><span class="p">.</span><span class="n">replace_input</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Compress</span> <span class="n">-Depth</span> <span class="n">10</span>
+<span class="nv">$rows</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">fork</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">trial</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">6</span> <span class="p">-</span><span class="n">-to</span> <span class="n">7</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rest</span><span class="n">-at</span><span class="p">-</span><span class="n">7</span> <span class="p">-</span><span class="o">-replace</span><span class="n">-input</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">change</span><span class="s2">"</span> <span class="p">-</span><span class="n">-source</span><span class="n">-digest</span> <span class="nv">$menu</span><span class="p">.</span><span class="n">source_digest</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$rows</span><span class="p">;</span> <span class="k">throw</span> <span class="s1">'Replacement failed; preserve the trial'</span> <span class="p">}</span>
+<span class="nv">$finish</span> <span class="p">=</span> <span class="nv">$rows</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-Last</span> <span class="n">1</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$finish</span><span class="p">.</span><span class="nb">type </span><span class="o">-cne</span> <span class="s1">'end'</span> <span class="o">-or</span> <span class="nv">$finish</span><span class="p">.</span><span class="n">replace_input</span><span class="p">.</span><span class="n">complete</span> <span class="o">-ne</span> <span class="nv">$true</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Replacement did not finish'</span> <span class="p">}</span>
+
+<span class="nv">$child</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">trial</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">rest</span><span class="n">-at</span><span class="p">-</span><span class="n">7</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$child</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$child</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">7</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Replacement child does not verify'</span> <span class="p">}</span>
+<span class="nv">$result</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="nb">compare </span><span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">trial</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-other</span> <span class="n">rest</span><span class="n">-at</span><span class="p">-</span><span class="n">7</span> <span class="p">-</span><span class="n">-at</span> <span class="n">7</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$result</span><span class="p">.</span><span class="n">research</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Proposal comparison failed'</span> <span class="p">}</span>
+<span class="nv">$result</span><span class="p">.</span><span class="n">research</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">5</span>
+</code></pre>
+<p><strong>Linux Bash</strong></p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="o">(</span><span class="w">
+  </span><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w">
+  </span><span class="nv">trial_home</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/replacement.XXXXXXXX</span><span class="s2">"</span><span class="k">)</span><span class="w">
+  </span><span class="nv">trial</span><span class="o">=</span><span class="s2">"</span><span class="nv">$trial_home</span><span class="s2">/source</span><span class="s2">"</span><span class="w">
+  </span>cp<span class="w"> </span>-R<span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$trial</span><span class="s2">"</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>actions<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$trial</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--at<span class="w"> </span><span class="m">6</span><span class="w"> </span>--to<span class="w"> </span><span class="m">7</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$trial_home</span><span class="s2">/menu.json</span><span class="s2">"</span><span class="w">
+  </span><span class="nv">endpoint</span><span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-B<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json, sys; row = json.load(sys.stdin); assert row["step"] == 7; print(row["source_digest"])'</span><span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$trial_home</span><span class="s2">/menu.json</span><span class="s2">"</span><span class="k">)</span><span class="w">
+  </span><span class="nv">change</span><span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-B<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json, sys; row = json.load(sys.stdin); print(json.dumps(next(option["replace_input"] for option in row["options"] if option["id"] == "rest")))'</span><span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$trial_home</span><span class="s2">/menu.json</span><span class="s2">"</span><span class="k">)</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>fork<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$trial</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--at<span class="w"> </span><span class="m">6</span><span class="w"> </span>--to<span class="w"> </span><span class="m">7</span><span class="w"> </span>--name<span class="w"> </span>rest-at-7<span class="w"> </span>--replace-input<span class="w"> </span><span class="s2">"</span><span class="nv">$change</span><span class="s2">"</span><span class="w"> </span>--source-digest<span class="w"> </span><span class="s2">"</span><span class="nv">$endpoint</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$trial_home</span><span class="s2">/fork.jsonl</span><span class="s2">"</span><span class="w">
+  </span>python3<span class="w"> </span>-B<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json, sys; row = json.loads(sys.stdin.readlines()[-1]); assert row["type"] == "end" and row["replace_input"]["complete"]'</span><span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$trial_home</span><span class="s2">/fork.jsonl</span><span class="s2">"</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>show<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$trial</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>rest-at-7<span class="w"> </span><span class="p">|</span><span class="w">
+    </span>python3<span class="w"> </span>-B<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json, sys; row = json.load(sys.stdin); assert row["verified"] and row["head"] == 7'</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>compare<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$trial</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--other<span class="w"> </span>rest-at-7<span class="w"> </span>--at<span class="w"> </span><span class="m">7</span><span class="w">
+</span><span class="o">)</span><span class="w">
+</span></code></pre>
+<p>Look for <code>research.at: 7</code>, <code>parent.choice: &quot;collect&quot;</code> and <code>parent.outcome: &quot;denied&quot;</code>, <code>child_original: &quot;collect&quot;</code>, and <code>external.choice: &quot;rest&quot;</code> with <code>external.outcome: &quot;granted&quot;</code>. <code>autonomous.status: &quot;none&quot;</code> means this comparison has no later autonomous choices; it does not say later choices would be equal. The <code>compare --at 7</code> form asks for the replacement comparison for a direct parent and child. Use plain <code>compare</code> for the earlier lesson experiment.</p>
+<p>The <code>show --at 7</code> digest of the 16-step control is still a whole-head digest; it is <strong>not</strong> the endpoint pin from <code>actions</code>. If you substitute it for <code>$menu.source_digest</code>, replacement is refused as invalid rather than creating the child. Reread the action menu after changing the source or range. To investigate a longer range, keep in mind that the replacement path can reuse eligible <strong>recorded inputs</strong>, not saved outcomes; it refuses inputs such as model calls, direct resident answers and one-time material rather than repeating them. Check the child boundary before interpreting any suffix. See <a href="recover.html">Recover an interrupted history</a> on a refusal or incomplete execution.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="../start/agents.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Use the guides from an agent</span></a>
+<a class="docs-next" rel="next" href="handoff.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Receive a history and continue it</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

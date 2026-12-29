@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-labelledby="rounding-title rounding-desc">
+  <title id="rounding-title">Two adjacent words, one midpoint</title>
+  <desc id="rounding-desc">In case zero the split operation selects the even upper word. A separate unscaled detail shows the exact sum just to the left of the product midpoint, so the fused operation selects the lower word.</desc>
+  <rect width="880" height="440" fill="#173a35"/>
+  <g fill="none" stroke="#64847b" stroke-width="1">
+    <path d="M31 25H849V415H31Z"/>
+    <path d="M54 240H826"/>
+  </g>
+  <g font-family="system-ui, sans-serif">
+    <g fill="#b6d4c6" font-size="17" font-weight="650" letter-spacing="2.3">
+      <text x="56" y="62">ADJACENT BINARY64 WORDS</text>
+      <text x="56" y="274">MIDPOINT DETAIL · NOT TO SCALE</text>
+    </g>
+    <g stroke="#e7ded0" stroke-width="2">
+      <path d="M112 143H768"/>
+      <path d="M112 130V156M768 130V156"/>
+    </g>
+    <path d="M440 113V174M440 230V374" stroke="#a6baae" stroke-width="2" stroke-dasharray="5 7"/>
+    <circle cx="112" cy="143" r="8" fill="#f7a386"/>
+    <circle cx="768" cy="143" r="8" fill="#9bd7bc"/>
+    <path d="m440 135 8 8-8 8-8-8Z" fill="#f2e8d8"/>
+
+    <g font-size="24" font-weight="600" fill="#f2e8d8">
+      <text x="112" y="113" text-anchor="middle">Lower word</text>
+      <text x="440" y="100" text-anchor="middle">Exact product</text>
+      <text x="768" y="113" text-anchor="middle">Upper word</text>
+    </g>
+    <g font-size="23" font-weight="650">
+      <text x="112" y="194" fill="#f7a386" text-anchor="middle">FMA</text>
+      <text x="768" y="194" fill="#9bd7bc" text-anchor="middle">MulAdd</text>
+    </g>
+    <text x="440" y="211" fill="#f2e8d8" font-size="21" text-anchor="middle">Gap: 2<tspan dy="-8" font-size="15">971</tspan><tspan dy="8"> </tspan></text>
+    <path d="M233 323H647" fill="none" stroke="#e7ded0" stroke-width="2"/>
+    <path d="M334 308V338" fill="none" stroke="#f7a386" stroke-width="2"/>
+    <circle cx="334" cy="323" r="8" fill="#f7a386"/>
+    <path d="m440 315 8 8-8 8-8-8Z" fill="#f2e8d8"/>
+    <path d="M432 353H342m0 0 9-5m-9 5 9 5" fill="none" stroke="#f7a386" stroke-width="1.5"/>
+    <text x="387" y="385" text-anchor="middle" font-size="24" font-weight="650" fill="#f7a386">−δ</text>
+    <text x="314" y="331" text-anchor="end" font-size="22" fill="#f2e8d8">Exact sum</text>
+    <text x="461" y="331" font-size="22" fill="#f2e8d8">Midpoint</text>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A cut prism and the beam spread it makes. -->
+  <g fill="none" stroke="#a23c22" stroke-linecap="square" stroke-linejoin="round">
+    <path d="M5 26h17l21 10 15 1" stroke-width="2.6"/>
+    <path d="m43 36 14 6m-14-6 13 11" stroke-width="1.85"/>
+  </g>
+  <path fill="#19312c" fill-rule="evenodd"
+    d="M31 9h7l17 40-7 5H10Zm1.2 8.6L16.9 49h29.3ZM37 17l12.6 30.8 1.7-1.2Z"/>
+  <path fill="#637568" d="m22 45 2.2-4.5h1.6L23.6 45Zm5.4 0 2.3-4.5h1.6L29 45Zm5.4 0 2.3-4.5h1.6L34.4 45Z"/>
+</svg>

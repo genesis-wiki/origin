@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="340" viewBox="0 0 340 340" role="img" aria-labelledby="limits-small-title limits-small-desc">
+  <title id="limits-small-title">Two marks outside the allowed band</title>
+  <desc id="limits-small-desc">On the forcing scale, the approximate value 1.9443 watts per square metre is just below an allowed band from 1.945 to 1.955. On the seawater scale, the value 271350 millikelvin is far above an allowed band from 271229 to 271233.</desc>
+  <defs>
+    <pattern id="limits-small-rule" width="340" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 19.5H340" stroke="#ded3bc"/>
+    </pattern>
+    <pattern id="limits-small-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 6 6 0M5 7 7 5" fill="none" stroke="#31726c"/>
+    </pattern>
+  </defs>
+  <rect width="340" height="340" fill="#f3ead6"/>
+  <rect width="340" height="340" fill="url(#limits-small-rule)"/>
+  <path d="M12 0V340M15 0V340" stroke="#cdad96"/>
+  <path d="M24 170H318" stroke="#b4a586" stroke-dasharray="3 4"/>
+  <g fill="#1d3431" font-family="Georgia, serif">
+    <text x="24" y="30" font-size="23">CO₂ forcing</text>
+    <text x="24" y="53" fill="#962f19" font-size="17">≈0.0007 W/m² below the band</text>
+    <text x="24" y="203" font-size="23">Seawater freezing</text>
+    <text x="24" y="226" fill="#962f19" font-size="17">117 mK above the band</text>
+  </g>
+  <g fill="url(#limits-small-hatch)" stroke="#31726c">
+    <rect x="72.67" y="95" width="194.66" height="30"/>
+    <rect x="167.75" y="268" width="4.5" height="30"/>
+  </g>
+  <g fill="none" stroke="#263f39">
+    <path d="M24 112H316 M24 108V116 M72.67 108V116 M267.33 108V116 M316 108V116"/>
+    <path d="M24 285H316 M24 281V289 M316 281V289"/>
+    <path d="M170 88V131 M170 261V304" stroke-dasharray="3 2"/>
+  </g>
+  <g fill="none" stroke="#962f19">
+    <path d="M59.04 86V107 M303.65 259V280"/>
+    <path d="M59.04 125V130H72.67V125 M172.25 301V306H303.65V297"/>
+  </g>
+  <g fill="#962f19" stroke="#f3ead6">
+    <path d="M59.04 105 66.04 112 59.04 119 52.04 112Z"/>
+    <path d="M303.65 278 310.65 285 303.65 292 296.65 285Z"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#263f39">
+    <text x="24" y="81" fill="#962f19">≈1.9443</text>
+    <text x="170" y="82" text-anchor="middle">Reference 1.95</text>
+    <text x="72.67" y="149" text-anchor="middle">1.945</text>
+    <text x="170" y="149" text-anchor="middle" fill="#2b615b">Allowed band</text>
+    <text x="267.33" y="149" text-anchor="middle">1.955</text>
+    <text x="170" y="255" text-anchor="middle">Reference 271,231</text>
+    <text x="315" y="255" text-anchor="end" fill="#962f19">271,350</text>
+    <text x="170" y="326" text-anchor="middle" fill="#2b615b">271,229–271,233 allowed</text>
+  </g>
+</svg>

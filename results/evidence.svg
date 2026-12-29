@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Two paper records set against the same registration marks. -->
+  <path fill="#637568" fill-rule="evenodd"
+    d="M19 8h29l9 10v30h-7v-3h4V20H43v-9H22v5h-3Zm27 3v6h5.5Z"/>
+  <path fill="#19312c" fill-rule="evenodd"
+    d="M9 19h33l5 5v31H9Zm4 7v24h30V26Zm6 5h18v2.5H19Zm0 6h18v2.5H19Zm0 6h11v2.5H19Z"/>
+  <path fill="#a23c22" d="M4 29h8v4H4Zm0 12h8v4H4Zm31 1h4v4h-4Z"/>
+</svg>

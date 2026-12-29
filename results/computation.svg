@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A three-drum mechanical register and its drive crank. -->
+  <path fill="#19312c" fill-rule="evenodd"
+    d="M9 17h38l5 5v7h6v14h-5v-9h-1v10l-5 4h-3v5h-5v-5H17v5h-5v-5H9l-4-4V22Zm3 8v15h9V25Zm13 0v15h9V25Zm13 0v15h8V25Z"/>
+  <path fill="#637568" d="M12 21h33v1.7H12Zm0 21h33v2H12Z"/>
+  <path fill="#19312c" d="M14 32h5v2.4h-5Zm13 0h5v2.4h-5Z"/>
+  <path fill="#a23c22" d="M40 29h4v2.4h-4Zm0 6h4v2.4h-4Zm14 8h7v4h-7Z"/>
+</svg>

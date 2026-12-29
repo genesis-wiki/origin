@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Compare two recorded Basalt Cove runs at the point where cold ends one and the other continues.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Where cold ends the route | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="basalt.css">
+  <script src="../site.js" defer></script>
+  <script src="basalt.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="field" tabindex="-1">
+    <header class="field-open">
+      <a class="field-back" href="index.html">All results</a>
+      <p class="field-kicker">Basalt Cove · Archived runs</p>
+      <h1>Where cold ends the route</h1>
+      <p class="field-lede">In two archived runs of the same script, cold stopped one explorer at moment 2. The other brought back the artifact at moment 6. Compare what the records show, without rerunning the script.</p>
+      <p class="basalt-first-link"><a href="#basalt-method">Check the replay method</a></p>
+    </header>
+
+    <figure class="field-plate basalt-plate">
+      <img src="basalt-plate.svg" width="1200" height="600" alt="Copperplate-style view of teal water winding between dark, layered rock shelves.">
+      <figcaption>A view of the cove imagined for this story, not a map of the recorded attempts.</figcaption>
+    </figure>
+
+    <section class="field-lab basalt-lab" aria-labelledby="basalt-compare">
+      <h2 id="basalt-compare">Find the first difference</h2>
+      <p>Compare the verdicts at each checkpoint. Which refusal ends a run, and which one doesn't?</p>
+
+      <fieldset class="basalt-controls" id="basalt-controls" hidden>
+        <legend>Focus the comparison</legend>
+        <div class="basalt-options">
+          <label><input type="radio" name="basalt-checkpoint" value="start"> Shared start</label>
+          <label><input type="radio" name="basalt-checkpoint" value="split"> Moment 2</label>
+          <label><input type="radio" name="basalt-checkpoint" value="exit"> Moment 6</label>
+          <button type="button" id="basalt-reset">Reset focus</button>
+        </div>
+      </fieldset>
+      <p id="basalt-reading" class="basalt-reading" role="status" aria-atomic="true" hidden></p>
+
+      <table class="basalt-witness" id="basalt-witness">
+        <caption>Selected checkpoints from the September 2026 record</caption>
+        <colgroup>
+          <col class="basalt-checkpoint-col">
+          <col>
+          <col>
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Checkpoint</th>
+            <th scope="col">Tier 4</th>
+            <th scope="col">Tier 7</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-basalt-checkpoint="start">
+            <th scope="row">Moments 0–1<br><span>Two crossings</span></th>
+            <td>First allowed, second refused. The run continues.</td>
+            <td>First allowed, second refused. The run continues.</td>
+          </tr>
+          <tr data-basalt-checkpoint="split">
+            <th scope="row">Moment 2<br><span>Entry attempt</span></th>
+            <td><strong class="basalt-stop">Entry refused.</strong> Cold incapacitates the subject; the run ends.</td>
+            <td><strong>Entry allowed.</strong> The run continues.</td>
+          </tr>
+          <tr data-basalt-checkpoint="exit">
+            <th scope="row">Moment 6<br><span>Return</span></th>
+            <td class="basalt-absent">No recorded moment 6. The run ended at moment 2.</td>
+            <td><strong class="basalt-return">Artifact returned.</strong> The run ends with an export.</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Recorded deeds verified on replay</th>
+            <td><strong>22 of 22</strong></td>
+            <td><strong>38 of 38</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section class="field-prose">
+      <h2>A refusal isn't always an ending</h2>
+      <p>After the second crossing attempt was refused, both runs advanced. At moment 2, the tier-4 body hit a terminal condition: cold incapacitation. That run suspended with nothing to export. Tier 7 could still act under its declared constraints, so the script continued to the return. There was no model deciding whether to turn back.</p>
+      <p>The tiers are two authored sets of constraints, not calibrated temperatures. These records locate the first different verdict in the comparison, but they don't isolate a temperature threshold or say how a different plan would fare.</p>
+    </section>
+
+    <aside class="field-source" id="basalt-method" aria-labelledby="basalt-method-heading">
+      <h2 id="basalt-method-heading">Past record, fresh check</h2>
+      <p>The table summarizes the earlier public site's witness dated September 8, 2026, from archived revision <code>690be176</code>. The attempt summaries come from <code>basalt-witness.json</code>; the endings, replay counts, and export outcomes were cross-checked against <code>basalt-cove-tier4.txt</code> and <code>basalt-cove-tier7.txt</code>. The two runs matched their own pinned histories and final states. The counts are deeds in each history, not numbers of trials.</p>
+      <p>This page reads the old record; it doesn't run the world. To check a fresh result, follow the guide from matching ORIGIN source: <code>go run ./cmd/closure-probe</code> for tier 7 and <code>go run ./cmd/closure-probe -tier4</code> for tier 4. Check the command's exit status, then compare <code>terminal</code>, <code>ledger</code>, <code>replay</code>, and <code>envelope</code>. The test is against that source's pinned examples, not an independent certification or a rerun done for this page.</p>
+      <p><a href="../docs/tools/standalone.html#closure-probe-check-basalt-cove">Open the Basalt Cove reproduction guide</a></p>
+    </aside>
+
+    <nav class="field-next" aria-label="Continue reading">
+      <a href="winter.html">Trace a shared fire through two histories <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      <a href="index.html">More results</a>
+      <a href="../evidence/index.html">Check your own evidence</a>
+    </nav>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

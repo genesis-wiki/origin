@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Authorize reservoir work one phase at a time, or run a camp study using your own weather and plans.">
+  <title>Operate a bounded world task or study · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="world-operators.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="world-operators.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="choose.html">Choose a tool</a></li>
+<li><a href="oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="world-operators.html" aria-current="page">Operate a bounded world task or study</a></li>
+<li><a href="hosts.html">Try a Go-hosted world</a></li>
+<li><a href="standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#tidewatch-authorize-one-paired-phase">Tidewatch: authorize one paired phase</a></li>
+<li class="docs-toc-depth-2"><a href="#winter-lab-study-a-camp-with-your-own-weather">Winter Lab: study a camp with your own weather</a></li>
+<li class="docs-toc-depth-3"><a href="#prepare-the-weather-and-select-rules">Prepare the weather and select rules</a></li>
+<li class="docs-toc-depth-3"><a href="#use-the-source-study-driver-for-fixed-plans">Use the source study driver for fixed plans</a></li>
+<li class="docs-toc-depth-3"><a href="#connect-your-own-controller">Connect your own controller</a></li>
+<li class="docs-toc-depth-3"><a href="#check-what-the-effect-actually-shows">Check what the effect actually shows</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Tools</li><li aria-current="page">Operate a bounded world task or study</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="operate-a-bounded-world-task-or-study">Operate a bounded world task or study</h1>
+<p>Authorize reservoir work one phase at a time, or run a camp study using your own weather and plans.</p>
+<p>Both commands are separate source-build tools. Run from the Go module root with Go 1.23 or later and matching dependencies. Their files are not interchangeable with each other or with an ordinary <code>origin-world</code> history.</p>
+<h2 id="tidewatch-authorize-one-paired-phase">Tidewatch: authorize one paired phase</h2>
+<p><code>tidewatch-operator</code> handles only the built-in <code>reservoirwork</code> profile. The default experiment first records incomplete reservoir work. Each later grant allows one paired phase of the offline fixture. There is no external provider or automatic renewal. <code>-trusted-operator</code> attests pre-existing local authority; it is not a login and cannot grant a resident access. Without it, inspection reports unavailability and effect commands refuse.</p>
+<p>In PowerShell 7, build the executable and create a fresh installation. Use ordinary local paths, keeping cuts and request files <strong>outside</strong> the installation and distinct from each other.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$study</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="p">(</span><span class="no">[IO.Path]</span><span class="p">:</span><span class="p">:</span><span class="n">GetTempPath</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="p">(</span><span class="s2">"</span><span class="s2">reservoir-</span><span class="s2">"</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">:</span><span class="p">:</span><span class="n">NewGuid</span><span class="p">(</span><span class="p">)</span><span class="p">)</span>
+<span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$study</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nv">$tide</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$study</span> <span class="s1">'tidewatch-operator.exe'</span>
+<span class="nv">$installation</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$study</span> <span class="s1">'installation'</span>
+<span class="n">go</span> <span class="n">build</span> <span class="n">-o</span> <span class="nv">$tide</span> <span class="p">.</span><span class="p">/</span><span class="n">cmd</span><span class="p">/</span><span class="n">tidewatch</span><span class="n">-operator</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Build failed.'</span> <span class="p">}</span>
+<span class="nv">$base</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="s1">'-profile'</span><span class="p">,</span> <span class="s1">'reservoirwork'</span><span class="p">,</span> <span class="s1">'-dir'</span><span class="p">,</span> <span class="nv">$installation</span><span class="p">,</span> <span class="s1">'-trusted-operator'</span><span class="p">)</span>
+<span class="nv">$raw</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$tide</span> <span class="nv">@base</span> <span class="n">-mode</span> <span class="n">create</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Creation did not return a verified cut.'</span> <span class="p">}</span>
+<span class="nv">$report</span> <span class="p">=</span> <span class="nv">$raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$report</span><span class="p">.</span><span class="n">goal</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">state</span><span class="p">,</span> <span class="n">remaining_paired_phases</span>
+</code></pre>
+<p>When the default setup reports two remaining paired phases, retain its cut. <strong>Prepare</strong> authors the request; this verifies the cut but grants nothing and consumes no provider work. Examine the resulting request before submitting it.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$cutBefore</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$study</span> <span class="s1">'cut-before-1.json'</span>
+<span class="nv">$request</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$study</span> <span class="s1">'request-1.json'</span>
+<span class="nv">$cutAfterGrant</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$study</span> <span class="s1">'cut-after-grant-1.json'</span>
+<span class="nv">$report</span><span class="p">.</span><span class="n">operator</span><span class="p">.</span><span class="n">cut</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">12</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-LiteralPath</span> <span class="nv">$cutBefore</span> <span class="n">-Encoding</span> <span class="n">utf8NoBOM</span>
+<span class="nv">$requestJson</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$tide</span> <span class="nv">@base</span> <span class="n">-mode</span> <span class="n">prepare</span> <span class="n">-cut</span> <span class="nv">$cutBefore</span> <span class="n">-request</span><span class="n">-id</span> <span class="n">restore</span><span class="p">-</span><span class="n">1</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Request preparation failed; no grant was made.'</span> <span class="p">}</span>
+<span class="nv">$requestJson</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-LiteralPath</span> <span class="nv">$request</span> <span class="n">-Encoding</span> <span class="n">utf8NoBOM</span>
+<span class="nb">Get-Content</span> <span class="n">-LiteralPath</span> <span class="nv">$request</span>
+</code></pre>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$grantRaw</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$tide</span> <span class="nv">@base</span> <span class="n">-mode</span> <span class="n">submit</span> <span class="n">-cut</span> <span class="nv">$cutBefore</span> <span class="n">-request</span> <span class="nv">$request</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Grant not confirmed; inspect before retrying.'</span> <span class="p">}</span>
+<span class="nv">$grant</span> <span class="p">=</span> <span class="nv">$grantRaw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$grantId</span> <span class="p">=</span> <span class="nv">$grant</span><span class="p">.</span><span class="n">operator</span><span class="p">.</span><span class="n">receipt</span><span class="p">.</span><span class="n">grant_id</span>
+<span class="k">if</span> <span class="p">(</span><span class="p">!</span><span class="nv">$grantId</span> <span class="o">-or</span> <span class="p">!</span><span class="nv">$grant</span><span class="p">.</span><span class="n">operator</span><span class="p">.</span><span class="n">cut</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'No usable grant and cut; inspect.'</span> <span class="p">}</span>
+<span class="nv">$grant</span><span class="p">.</span><span class="n">operator</span><span class="p">.</span><span class="n">cut</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">12</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-LiteralPath</span> <span class="nv">$cutAfterGrant</span> <span class="n">-Encoding</span> <span class="n">utf8NoBOM</span>
+
+<span class="nv">$raw</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$tide</span> <span class="nv">@base</span> <span class="n">-mode</span> <span class="k">continue</span> <span class="n">-cut</span> <span class="nv">$cutAfterGrant</span> <span class="n">-grant</span> <span class="nv">$grantId</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Advance not confirmed; inspect before retrying.'</span> <span class="p">}</span>
+<span class="nv">$report</span> <span class="p">=</span> <span class="nv">$raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$report</span><span class="p">.</span><span class="n">goal</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">state</span><span class="p">,</span> <span class="n">remaining_paired_phases</span>
+<span class="nv">$report</span><span class="p">.</span><span class="n">recovery</span>
+</code></pre>
+<p><strong>Submit</strong> records authority, not completion. <strong>Continue</strong> is where a paired phase can happen. Use the cut <strong>after</strong> the grant with its actual grant ID, not the pre-submit cut. To run the second phase, return to prepare using the new report, a new file for each cut and request, and <code>restore-2</code> or another fresh ID. Normal completion of the default profile shows <code>goal.remaining_paired_phases</code> moving from 2 to 1 to 0 after verified advances. Evidence in <code>goal.members</code> ties effects to actual writers; a grant ID alone is not that evidence.</p>
+<p>If a command refuses, is interrupted, or returns <code>recovery</code>, retain the reports and original request bytes. Ask <code>&amp; $tide @base -mode inspect</code> to check the current <code>goal.state</code> and <code>remaining_paired_phases</code>. A nonzero exit may have JSON diagnostics; a report without verified goal evidence is not proof of no progress. Recovery may establish a new cut without invoking advance. Compare the result with your retained cut and request before using the new cut; don't overwrite independent evidence with the result of inspecting a suspect copy. A stale cut doesn't authorize work, and reusing a request ID for different work is not a retry. <code>-private</code> is not needed for the ordinary exercise and is refused by <code>prepare</code>.</p>
+<h2 id="winter-lab-study-a-camp-with-your-own-weather">Winter Lab: study a camp with your own weather</h2>
+<p>Use <code>winter-lab</code> to compare prescribed decisions in a small authored camp. The same weather and run settings make a useful comparison; changing the rules, weather, or planner is a different case. This is not field evidence, a weather or survival prediction, or a bundled historical experiment.</p>
+<h3 id="prepare-the-weather-and-select-rules">Prepare the weather and select rules</h3>
+<p>Use a UTF-8 JSON object containing exactly these fields:</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Field, What to supply">
+<table>
+<thead>
+<tr>
+<th scope="col">Field</th>
+<th scope="col">What to supply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema</code></td>
+<td>Integer <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>rules</code></td>
+<td>Integer <code>1</code> or <code>2</code>, matching the run argument's suffix.</td>
+</tr>
+<tr>
+<td><code>days</code></td>
+<td>1–90 rows. Each has exactly <code>day</code> (consecutive integers starting at 1), <code>air_millikelvin</code> (positive signed 32-bit integer), and <code>snow_water_micrometres</code> (nonnegative signed 32-bit integer).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Air temperature in Celsius is <code>(air_millikelvin - 273150) / 1000</code>. Rules 1 requires a multiple of ten millikelvin; Rules 2 accepts each millikelvin. Snow is <strong>snow-water equivalent</strong>, not depth; one millimetre of water equals 1,000 micrometres. Zero snow is allowed and does not melt into water. Files over 64 KiB, duplicate or unknown fields, invalid numbers, wrong key case and extra JSON are refused. The exact parsed weather, including future days, is bound to the journal. Fixing one input value means starting a new run.</p>
+<p>Choose <code>pilot-v1</code> or <code>pilot-v2</code> for eight residents; <code>speaking-v1</code>, <code>silent-v1</code>, <code>speaking-v2</code> and <code>silent-v2</code> use 24. Silent camps still allow gifts and shared work. Rules 1 commits plans in batches of five days with up to two actions per day. Rules 2 commits two days at a time, up to eight actions per day, and accounts for time and fresh meat. Exact lists and site names are printed in the resident prompts. Do not use a Rules 1 action or site in a Rules 2 run.</p>
+<h3 id="use-the-source-study-driver-for-fixed-plans">Use the source study driver for fixed plans</h3>
+<p>For a reproducible plan without a model or a custom client, use Python 3 and the trusted source helper <code>cmd/winter-lab/study.py</code>. It starts the native executable you give it and does not implement the camp's rules. Supply a UTF-8 plan with <code>schema: 1</code>, a nonempty <code>question</code>, a <code>default</code> pick and optional <code>overrides</code>. Each override selects <code>day</code> and resident <code>id</code> with a full replacement <code>pick</code>. Here is the built-in documentation's Rules 1 comparison plan, with no weather substituted:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-json"><span class="p">{</span><span class="w">
+  </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="nt">"question"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Does access to a shared fire change which resident runs out of water?"</span><span class="p">,</span><span class="w">
+  </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"days"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">]},</span><span class="w">
+  </span><span class="nt">"overrides"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"pick"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"days"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"light-fire"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">]}},</span><span class="w">
+    </span><span class="p">{</span><span class="nt">"day"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"pick"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"days"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"get-water+sew-coat"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">]}}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>In Bash, set these variables to your actual absolute paths (in particular <code>result</code> must <strong>not</strong> exist):</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span><span class="s1">'Absolute path to a new Winter Lab executable: '</span><span class="w"> </span>engine<span class="w">
+</span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span><span class="s1">'Absolute path to your weather JSON: '</span><span class="w"> </span>weather<span class="w">
+</span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span><span class="s1">'Absolute path to your plan JSON: '</span><span class="w"> </span>plan<span class="w">
+</span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span><span class="s1">'Absolute path to a nonexistent results directory: '</span><span class="w"> </span>result<span class="w">
+</span>go<span class="w"> </span>build<span class="w"> </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$engine</span><span class="s2">"</span><span class="w"> </span>./cmd/winter-lab<span class="w">
+</span>python3<span class="w"> </span>cmd/winter-lab/study.py<span class="w"> </span>--engine<span class="w"> </span><span class="s2">"</span><span class="nv">$engine</span><span class="s2">"</span><span class="w"> </span>--weather<span class="w"> </span><span class="s2">"</span><span class="nv">$weather</span><span class="s2">"</span><span class="w"> </span>--plan<span class="w"> </span><span class="s2">"</span><span class="nv">$plan</span><span class="s2">"</span><span class="w"> </span>--run<span class="w"> </span>pilot-v1<span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$result</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>Keep <code>forcing.json</code>, <code>plan.json</code> and the <code>.winterlab.journal</code> together. <code>study.json</code> includes fingerprints and unused overrides and is written only after <code>replay.json</code> and <code>effects.json</code> return successfully. An unused override is not a plan the resident carried out. Take the same route with a new output directory for another plan. The report alone cannot reopen a journal.</p>
+<h3 id="connect-your-own-controller">Connect your own controller</h3>
+<p>The executable accepts <code>serve|replay|replay-prefix|effects WEATHER.json DIRECTORY RUN</code>, with the same file, directory and run on every invocation. Start <code>serve</code> on a new empty directory. It exchanges JSON lines on stdin and stdout, not over a socket:</p>
+<ol>
+<li>Read each <code>asks</code> line. Forward only the intended resident's <code>prompt</code> to its planner. Each ask has <code>day</code>, <code>id</code>, <code>lane</code> and <code>input_sha256</code>. The caller is trusted with all asks; individual planners need not see each other's.</li>
+<li>Send one JSON array and a newline, in <strong>the same order</strong>, with one object per ask. Each object echoes <code>day</code>, <code>id</code>, <code>input_sha256</code> and supplies <code>pick</code>. <code>pick.days</code> has exactly five strings for Rules 1 or two for Rules 2, even near the season's end. Each string is at most 120 code points. Optional <code>note</code> and <code>say</code> are at most 400 code points; <code>to</code> and <code>teach</code> name recipient IDs. Interactions require a different, living resident at the same site. Do not add client metadata. The input line buffer is 1 MiB.</li>
+<li>Save the full array before sending. If disconnected after a durable dawn, reopen <code>serve</code> on the original inputs. It emits the same asks and <code>applied</code> count. Send the full array with those already applied choices intact. A changed applied answer is refused before new plans are written.</li>
+<li>A final line has <code>done: true</code> and a <code>prefix</code> anchor. Now use <code>replay</code> and <code>effects</code>. If the run is intact but unfinished, <code>replay-prefix</code> shows <code>Complete: false</code> and the open dawn if present. It doesn't repair a torn journal or invent missing decisions.</li>
+</ol>
+<h3 id="check-what-the-effect-actually-shows">Check what the effect actually shows</h3>
+<p>Use <code>Rounds[].LookPositions</code>, <code>EventPositions</code> and <code>SettlePosition</code> in the replay to tie plans and settlements to native records. Match an effects row's <code>SourceDeed</code> to its settlement. <code>Source</code> identifies the removed provider, or zero for all other providers to that receiver. <code>WouldDie</code> is the modeled death day under the recorded plans; zero means no death <strong>within the checked prefix</strong>. <code>CensoredAt</code> marks the dawn where a resident is now alive but has no recorded plan, so the shadow stops.</p>
+<p>In Rules 1 a lit accessible fire can waive snow and wood for water; a waiver is not melting. In Rules 2 a staffed fire does not substitute for snow and wood. The effects check omits selected direct aid under the same recorded plans. It does not remove a campmate, let anyone replan, or support a real-world causal claim. Older recordings with a different rule identity do not reopen under this tool; retain their matching reader rather than editing the journal.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="private-shift.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Hand off a private Bellquay shift</span></a>
+<a class="docs-next" rel="next" href="hosts.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Try a Go-hosted world</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

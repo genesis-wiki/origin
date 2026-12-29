@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write an alternate counter rule, compare its saved results with the original, and check what happens when the wrong source tries to replay it.">
+  <title>Build a local Go world · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="build-a-go-world.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="build-a-go-world.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="choose.html">Choose how to change a world</a></li>
+<li><a href="edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="build-a-go-world.html" aria-current="page">Build a local Go world</a></li>
+<li><a href="build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#start-with-two-author-directories">Start with two author directories</a></li>
+<li class="docs-toc-depth-2"><a href="#run-both-rules-and-replay-their-histories">Run both rules and replay their histories</a></li>
+<li class="docs-toc-depth-2"><a href="#find-the-first-observed-difference">Find the first observed difference</a></li>
+<li class="docs-toc-depth-2"><a href="#refuse-the-wrong-source-then-restore-the-match">Refuse the wrong source, then restore the match</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>World design</li><li aria-current="page">Build a local Go world</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="build-a-local-go-world">Build a local Go world</h1>
+<p>Write an alternate counter rule, compare its saved results with the original, and check what happens when the wrong source tries to replay it.</p>
+<h2 id="start-with-two-author-directories">Start with two author directories</h2>
+<p>Use a trusted <code>origin-world</code> executable, Go 1.23 or later on <code>PATH</code>, and PowerShell 7.3+. Follow <a href="../start/first-run.html">First run</a> for <code>$bin</code> and <code>$work</code>. Keep both directories on an ordinary local filesystem outside the checkout. <code>new</code> uses a template shipped in the executable and refuses to overwrite a destination.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$lab</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="p">(</span><span class="s1">'go-world-'</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">:</span><span class="p">:</span><span class="n">NewGuid</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'N'</span><span class="p">)</span><span class="p">)</span>
+<span class="nv">$null</span> <span class="p">=</span> <span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$lab</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="nv">$plain</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$lab</span> <span class="s1">'plain'</span>
+<span class="nv">$pulse</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$lab</span> <span class="s1">'pulse'</span>
+
+<span class="k">function</span> <span class="nb">Invoke-AuthorWorld</span> <span class="p">{</span>
+    <span class="nv">$lines</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="nv">@args</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="p">(</span><span class="nv">$lines</span> <span class="n">-join</span> <span class="no">[Environment]</span><span class="p">:</span><span class="p">:</span><span class="n">NewLine</span><span class="p">)</span> <span class="p">}</span>
+    <span class="nv">$lines</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nb">ConvertFrom-Json</span> <span class="n">-InputObject</span> <span class="nv">$_</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nb">Invoke-AuthorWorld</span> <span class="n">new</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">plain</span><span class="s2">"</span> <span class="p">-</span><span class="n">-json</span>
+<span class="nb">Invoke-AuthorWorld</span> <span class="n">new</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">pulse</span><span class="s2">"</span> <span class="p">-</span><span class="n">-json</span>
+</code></pre>
+<p>The generated <code>world.json</code> declares the world ID, step limit, a <code>total</code> stock in <code>point</code>, and a numeric <code>rate</code> control in <code>point/step</code>. <code>world.go</code> implements <code>initial</code>, <code>advance</code>, <code>change</code> and <code>view</code>. The rule computes each next state from a step number, the previous state and recorded input. <code>change</code> is for a fork without advancing the clock; <code>view</code> returns the public values without committing anything.</p>
+<p>Keep the declarations and the original source in <code>$plain</code> unchanged. Open only <code>$pulse/world.go</code> and, in <code>advance</code>, replace <code>s.Total += s.Rate</code> with:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="k">if</span><span class="w"> </span><span class="nx">step</span><span class="o">%</span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">Rate</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">s</span><span class="p">.</span><span class="nx">Rate</span><span class="o">++</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="nx">s</span><span class="p">.</span><span class="nx">Total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">Rate</span><span class="w">
+</span></code></pre>
+<p>The rate starts at 2, rises to 3 on step 2 and stays at 3 on step 3. Leave the template's nonempty step-input rejection in place: no input is needed for this edit.</p>
+<h2 id="run-both-rules-and-replay-their-histories">Run both rules and replay their histories</h2>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$plainRun</span> <span class="p">=</span> <span class="nb">Invoke-AuthorWorld</span> <span class="p">-</span><span class="n">-json</span> <span class="n">run</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-author</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">plain</span><span class="s2">"</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-to</span> <span class="n">3</span>
+<span class="nv">$pulseRun</span> <span class="p">=</span> <span class="nb">Invoke-AuthorWorld</span> <span class="p">-</span><span class="n">-json</span> <span class="n">run</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-author</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">pulse</span><span class="s2">"</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-to</span> <span class="n">3</span>
+<span class="nv">$plainRun</span><span class="p">,</span> <span class="nv">$pulseRun</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="nv">$_</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="nb">type </span><span class="o">-eq</span> <span class="s1">'step'</span> <span class="o">-and</span> <span class="nv">$_</span><span class="p">.</span><span class="n">step</span> <span class="o">-eq</span> <span class="n">3</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$left</span> <span class="p">=</span> <span class="nb">Invoke-AuthorWorld</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-author</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">plain</span><span class="s2">"</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">3</span>
+<span class="nv">$right</span> <span class="p">=</span> <span class="nb">Invoke-AuthorWorld</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-author</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">pulse</span><span class="s2">"</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">3</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$left</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$left</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">3</span> <span class="o">-or</span> <span class="nv">$left</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">total</span> <span class="o">-ne</span> <span class="n">6</span> <span class="o">-or</span>
+    <span class="o">-not</span> <span class="nv">$right</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$right</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">3</span> <span class="o">-or</span> <span class="nv">$right</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">total</span> <span class="o">-ne</span> <span class="n">8</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'Expected verified totals of 6 and 8 at head 3'</span>
+<span class="p">}</span>
+</code></pre>
+<p>In <code>run</code> output, the committed <code>step</code> row contains <code>state</code>, while an <code>end</code> row with <code>reason: &quot;reached&quot;</code> reports completion. The separate <code>show</code> replays from disk. Expect <code>state.rate</code> 2 in <code>plain</code> and 3 in <code>pulse</code>. Through step 3 the totals are <strong>0, 2, 4, 6</strong> versus <strong>0, 2, 5, 8</strong>.</p>
+<p>The history root is <code>histories/&lt;world-id&gt;/main</code> inside each author directory. Do not pass <code>--root</code> with <code>--trusted-author</code>. Both <code>run</code> and <code>show</code> compile and execute native Go code, not a sandboxed rule. Use sources you trust even for a read, and do not put network calls, clocks or mutable outside files inside rule callbacks. Record external inputs before they become part of a replayable rule.</p>
+<h2 id="find-the-first-observed-difference">Find the first observed difference</h2>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$comparison</span> <span class="p">=</span> <span class="nb">Invoke-AuthorWorld</span> <span class="nb">compare-authors</span> <span class="p">-</span><span class="n">-left</span><span class="n">-trusted</span><span class="n">-author</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">plain</span><span class="s2">"</span> <span class="p">-</span><span class="n">-left</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-right</span><span class="n">-trusted</span><span class="n">-author</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">pulse</span><span class="s2">"</span> <span class="p">-</span><span class="n">-right</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-json</span>
+<span class="nv">$report</span> <span class="p">=</span> <span class="nv">$comparison</span><span class="p">.</span><span class="n">report</span>
+<span class="nv">$difference</span> <span class="p">=</span> <span class="nv">$report</span><span class="p">.</span><span class="n">declared_quantities</span><span class="p">.</span><span class="n">first_observed_difference</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$comparison</span><span class="p">.</span><span class="nb">type </span><span class="o">-ne</span> <span class="s1">'author-comparison'</span> <span class="o">-or</span> <span class="nv">$report</span><span class="p">.</span><span class="n">overlap</span><span class="p">.</span><span class="n">from</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span>
+    <span class="nv">$report</span><span class="p">.</span><span class="n">overlap</span><span class="p">.</span><span class="n">to</span> <span class="o">-ne</span> <span class="n">3</span> <span class="o">-or</span> <span class="nv">$difference</span><span class="p">.</span><span class="n">quantity</span> <span class="o">-ne</span> <span class="s1">'total'</span> <span class="o">-or</span>
+    <span class="nv">$difference</span><span class="p">.</span><span class="n">step</span> <span class="o">-ne</span> <span class="n">2</span> <span class="o">-or</span> <span class="nv">$difference</span><span class="p">.</span><span class="n">left</span> <span class="o">-ne</span> <span class="n">4</span> <span class="o">-or</span> <span class="nv">$difference</span><span class="p">.</span><span class="n">right</span> <span class="o">-ne</span> <span class="n">5</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'Expected the first total difference at step 2, with 4 versus 5'</span>
+<span class="p">}</span>
+<span class="nv">$difference</span>
+</code></pre>
+<p>Each side is verified with its own source. The report pins <code>source_digest</code> and <code>history_digest</code> on each side. These reads are separate snapshots, so stop live writers before comparing. The command pairs step numbers, not clocks, raw events, or actions; equal world IDs do not prove shared ancestry. On other worlds, incompatible or missing declarations can produce <code>declared_quantities.unavailable</code>. A <code>first_gap</code> before a reported difference means it may not be the earliest real difference. For a refusal, use <code>show</code> with the exact directory and history on the refused side.</p>
+<h2 id="refuse-the-wrong-source-then-restore-the-match">Refuse the wrong source, then restore the match</h2>
+<p>In <code>$pulse/world.go</code>, remove the added <code>if</code> block, leaving the original addition. Run:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-author</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">pulse</span><span class="s2">"</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">3</span>
+</code></pre>
+<p>Expect exit 1: the rule no longer reproduces step 2. A compile error is not the expected replay refusal. Restore the <code>if</code> block and run the same read again. It should verify with <code>head: 3</code>, <code>state.total: 8</code> and the same digest as <code>$right.digest</code>. Do not repair this mismatch by editing a journal. If you want to keep the incompatible law, give it a fresh directory and history. Under the matching pulse law, you can use <code>run --to 4</code> and a separate <code>show --at 4</code> to check rate 4 and total 12.</p>
+<p>This author directory is not a new built-in world. It can run headlessly with <code>--trusted-author</code> or in its own local session via <code>open</code>. For a separate executable with its own control and history boundary, <a href="build-a-catchment-host.html">build a standalone host</a>.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="edit-a-task.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Edit a Starlark rule</span></a>
+<a class="docs-next" rel="next" href="build-a-catchment-host.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Adapt a standalone Catchment host</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

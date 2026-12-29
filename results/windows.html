@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Two observation windows give opposite leads. Check whether your own paired summaries are complete enough to compare, without sending your data anywhere.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Same exercises. Different winner. | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="windows.css">
+  <script src="../site.js" defer></script>
+  <script src="windows.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="field" tabindex="-1">
+    <header class="field-open">
+      <a class="field-back" href="index.html">All results</a>
+      <p class="field-kicker">Paired experiments · Constructed scores</p>
+      <h1>Same exercises. Different winner.</h1>
+      <p class="field-lede">The same six exercises give Plan B a lead of 0.25 in the first window and Plan A a lead of 0.25 in the second. Which comparison did you plan to report?</p>
+      <a class="windows-jump" href="#windows-own">Compare your own windows <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--jump" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.25v14.5m-5.5-5.5 5.5 5.5 5.5-5.5"/>
+</svg></span></a>
+    </header>
+
+    <figure class="field-plate windows-plate">
+      <img src="windows-plate.svg" width="768" height="384" alt="">
+      <figcaption>Both windows paired all six exercises. First window: mean scores of 0.25 for A and 0.50 for B, a gap of <strong>−0.25</strong> (supplied interval −0.375 to −0.125). Second window: 0.75 for A and 0.50 for B, a gap of <strong>+0.25</strong> (0.125 to 0.375). The labels refer to two sets of instructions. Without the instructions or raw records, these summaries can’t tell us what caused the reversal.</figcaption>
+    </figure>
+
+    <section class="field-prose" aria-labelledby="windows-choice">
+      <h2 id="windows-choice">Choose the dates before the scores</h2>
+      <p>A window is a stretch of observations you agreed to compare, such as the weeks on either side of an instruction change. An arm is one of the plans being compared. Here, the unit is an exercise, so a pair means both plans have a usable score for the same exercise in the same window.</p>
+      <p>If you report only the first window, B looks better; if you report only the second, A does. Neither number is wrong. The mistake is letting the result pick the window and then presenting that window as if it had been chosen in advance. Write down the dates, expected exercise IDs and common scoring rule before opening the results. If you also examine other dates, label those checks as exploratory.</p>
+    </section>
+
+    <section class="field-lab windows-lab" aria-labelledby="windows-pairs">
+      <h2 id="windows-pairs">What if one exercise is missing?</h2>
+      <p>Keep six exercises in the plan; remove the sixth pair from the revised window. The remaining pairs can still favor Plan A. But a rule that requires all six will withhold the comparison: <code>not-comparable</code> is not a tie.</p>
+
+      <div id="windows-example" hidden>
+        <p class="windows-note">The guide supplies summaries, not individual records. These made-up exercise scores reproduce its means so you can see what removing one pair does.</p>
+        <div class="windows-controls" role="group" aria-label="Choose a window to inspect">
+          <button type="button" id="windows-before" aria-pressed="true">Original window</button>
+          <button type="button" id="windows-after" aria-pressed="false">Revised window</button>
+        </div>
+        <div class="windows-inspection">
+          <table class="windows-scores">
+            <caption id="windows-score-caption">Original instructions</caption>
+            <thead><tr><th scope="col">Exercise</th><th scope="col">Plan A</th><th scope="col">Plan B</th></tr></thead>
+            <tbody id="windows-score-body"></tbody>
+          </table>
+          <div>
+            <p id="windows-selected-summary" class="windows-selected-summary"></p>
+            <p id="windows-sample-result" class="windows-verdict" role="status"></p>
+            <button class="windows-alter" type="button" id="windows-remove">Remove exercise 6 from revised</button>
+            <button class="windows-alter" type="button" id="windows-restore" aria-disabled="true">Restore the pair</button>
+          </div>
+        </div>
+        <p><button type="button" class="windows-text-button" id="windows-save-example">Download these summaries as JSON <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></button></p>
+      </div>
+      <noscript><p>With one constructed pair removed, the revised window has five of six pairs and can still show +0.25. The original window keeps six and −0.25. Even so, the result is <code>not-comparable</code>. In a real study, recompute your observed means after removal and do not reuse the old interval.</p></noscript>
+    </section>
+
+    <section class="field-lab windows-lab windows-reader" aria-labelledby="windows-own">
+      <h2 id="windows-own">Compare your own windows</h2>
+      <p>Bring a UTF-8 JSON file of <em>summaries</em>, not raw records. Check the dates and the unit IDs yourself. This page can check counts and compare means, but it cannot verify those details from a summary. For each arm, compute the mean using only the units scored in both arms of that window. If no units paired, use <code>null</code> for both means.</p>
+      <ol class="windows-preparation">
+        <li>Start from the <a href="../docs/libraries/bounded-experiments.html#compare-paired-scores-before-and-after-a-known-change">example and field definitions</a>, or download the summaries above and replace their contents.</li>
+        <li>Use a common score scale. The opportunities count describes the design; it does not normalize scores.</li>
+        <li>If you already computed an interval for A − B, include it. Otherwise leave the field out. The comparison does not estimate an interval.</li>
+      </ol>
+      <form id="windows-import" class="windows-form" hidden>
+        <label for="windows-file">Your paired summaries (.json)</label>
+        <p class="windows-note" id="windows-file-limit">Up to 128 KiB and 50 comparison rows. Your browser reads the file locally; the page does not send it or save it between visits.</p>
+        <input id="windows-file" type="file" accept=".json,application/json" aria-describedby="windows-file-limit" required>
+        <div class="windows-controls">
+          <button type="submit">Compare summaries</button>
+          <button type="button" id="windows-clear">Clear file and results</button>
+        </div>
+        <p id="windows-import-status" role="status"></p>
+        <div id="windows-import-results" hidden>
+          <h3>Browser results</h3>
+          <div id="windows-report"></div>
+          <p><button type="button" class="windows-text-button" id="windows-save-result">Download full result as JSON <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></button></p>
+        </div>
+      </form>
+      <noscript><p>To check your file without browser scripting, run the Node.js source tool below.</p></noscript>
+    </section>
+
+    <aside class="field-source" aria-labelledby="windows-source-heading">
+      <h2 id="windows-source-heading">What the result can tell you</h2>
+      <p>The browser computes the observed score differences and checks whether every expected unit was paired in both windows. It checks summary consistency, not the underlying IDs, scoring rule or supplied intervals. A change in who scored higher is not proof that the instructions caused it, and it is not a statistical significance test.</p>
+      <p>The chart uses the six-exercise Plan A/Plan B example in <a href="../docs/libraries/bounded-experiments.html#compare-paired-scores-before-and-after-a-known-change"><cite>Check a bounded experiment</cite></a>. To reproduce a result outside the browser, run the source tool with Node.js 20 or later, from the source root, with the same input file:</p>
+      <pre class="windows-command"><code>node analysis/sequence-rules/compare-windows.mjs my-windows.json</code></pre>
+      <p>The browser implementation and source tool are separate; neither requires Go or a network connection. Keep the exact input, the source version, the pairing records and the scoring rule. A report alone cannot verify them.</p>
+    </aside>
+
+    <nav class="field-next" aria-label="Continue reading">
+      <a href="limits.html">Is the measured difference large enough? <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      <a href="index.html">More results</a>
+      <a href="../docs/libraries/bounded-experiments.html#compare-paired-scores-before-and-after-a-known-change">Read the paired-score method</a>
+    </nav>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

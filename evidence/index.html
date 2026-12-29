@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Check a recorded ORIGIN experiment, find the exact point where two runs diverged, and see what the file actually proves.">
+  <title>The record at step seven — ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="evidence.css">
+  <script src="../site.js" defer></script>
+  <script src="verify.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" aria-current="page">Check a handoff</a>
+      <a href="../results/index.html" >Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="evidence-story" tabindex="-1">
+    <header class="evidence-opening">
+      <div class="evidence-opening-copy">
+        <p class="evidence-kicker">A recorded ORIGIN experiment</p>
+        <h1>The record at <em>step seven.</em></h1>
+        <p class="evidence-lead">Someone sends you an experiment. They say a borrowed lesson changed what happened. Where should you look, and what can the file actually tell you?</p>
+        <a class="evidence-button" href="#verify">Check the excerpt</a>
+        <p class="evidence-route">Have a submitted answer instead? <a href="../handoff/index.html">Find its review</a>.</p>
+      </div>
+      <figure class="evidence-figure">
+        <img src="record.svg" width="760" height="548" alt="Two tracks mark the original run and the branch with a borrowed lesson. At step seven the original collects and is denied; the branch rests and is granted. The export ends there, and only the recipient's copy continues the branch to step sixteen.">
+        <figcaption>The export captures a moment. The recipient’s later run is a different record.</figcaption>
+      </figure>
+    </header>
+
+    <section class="evidence-section" id="verify" aria-labelledby="verify-title">
+      <div class="evidence-section-heading">
+        <h2 id="verify-title">Check the file you were given</h2>
+        <p>No ORIGIN engine or source tree required. This checker opens the exact JSON excerpt, not an export, a live ledger, or a <a href="#certificate">Counter certificate</a>.</p>
+      </div>
+      <div class="evidence-check">
+        <ol class="evidence-instructions">
+          <li><a href="step-comparison.json" download>Save the JSON excerpt <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></a>. If you opened the site from a folder, use <code>step-comparison.json</code> next to this page.</li>
+          <li>Choose that file below or run the offline command. The page reads only the file you select and sends nothing over the network.</li>
+        </ol>
+        <div id="local-check" hidden>
+          <button class="evidence-button" id="choose-evidence" type="button" aria-describedby="selected-file-help">Choose a JSON file <svg class="origin-action-icon origin-action-icon--folder" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 19V5.5h5.25l2.5 2.5h7.75v3m-15.5 8 2.5-8H22l-2.5 8Z"/>
+</svg></button>
+          <input id="evidence-file" type="file" accept=".json,application/json" hidden>
+          <span id="selected-file-help" class="evidence-field-note">The check starts when you select the file.</span>
+          <p id="verification-result" class="evidence-result" role="status" aria-atomic="true"></p>
+        </div>
+        <p class="evidence-fallback" id="crypto-fallback" hidden>This browser does not offer local SHA-256 here. Use Python or compare the records by hand below.</p>
+        <noscript><p class="evidence-fallback">The file picker check needs JavaScript. The Python command and the figures still work without it.</p></noscript>
+        <details class="evidence-fold">
+          <summary>Run the same check offline with Python</summary>
+          <div class="evidence-fold-body">
+            <p>Keep <a href="verify.py" download>verify.py <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></a> next to the JSON. With only Python 3 installed, run the command for your system from that folder:</p>
+            <dl class="evidence-commands">
+              <div><dt>Windows PowerShell</dt><dd><code>python -I -B verify.py step-comparison.json</code></dd></div>
+              <div><dt>Linux or macOS</dt><dd><code>python3 -I -B verify.py step-comparison.json</code></dd></div>
+            </dl>
+          </div>
+        </details>
+        <p class="evidence-reading"><strong>Readout:</strong> <code>PASS: exact file</code> means the file and the comparisons inside it match this excerpt. It does not mean the experiment was rerun.</p>
+      </div>
+    </section>
+
+    <section class="evidence-section" aria-labelledby="comparison-title">
+      <div class="evidence-section-heading">
+        <h2 id="comparison-title">The actions match until they don’t</h2>
+        <p>Both runs use the same policy. The branch starts at step 0 carrying experience from an earlier history. The first six recorded actions and their public results match; the two full histories are not identical through step 6.</p>
+      </div>
+      <div class="evidence-observation">
+        <h3>Before either run acts at step 7</h3>
+        <dl class="evidence-readings">
+          <div><dt>Reserve</dt><dd>1</dd></div>
+          <div><dt>Effort</dt><dd>2</dd></div>
+          <div><dt>Reading</dt><dd>−1</dd></div>
+        </dl>
+      </div>
+      <div class="evidence-decisions">
+        <section class="evidence-original">
+          <h3>Original run</h3>
+          <p class="evidence-decision">Collect water <strong>Denied</strong></p>
+          <p>The required precondition was not met (<code>precondition-unsatisfied</code>). After the action: reserve <strong>0</strong>, effort <strong>2</strong>, reading <strong>−1</strong>.</p>
+        </section>
+        <section class="evidence-branch">
+          <h3>Branch with the lesson</h3>
+          <p class="evidence-decision">Rest <strong>Granted</strong></p>
+          <p>After the action: reserve <strong>0</strong>, effort <strong>4</strong>, reading <strong>−1</strong>.</p>
+        </section>
+      </div>
+      <details class="evidence-fold">
+        <summary>Compare all six matching steps</summary>
+        <div class="evidence-fold-body">
+          <table class="evidence-table">
+            <caption>Recorded actions, all granted. Public state is reserve / effort / reading.</caption>
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Action</th><th scope="col">Rain</th><th scope="col">Public state after</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>Inspect</td><td>0</td><td>3 / 0 / 1</td></tr>
+              <tr><th scope="row">2</th><td>Rest</td><td>0</td><td>2 / 2 / −1</td></tr>
+              <tr><th scope="row">3</th><td>Rest</td><td>1</td><td>1 / 4 / −1</td></tr>
+              <tr><th scope="row">4</th><td>Clear obstruction</td><td>0</td><td>0 / 1 / −1</td></tr>
+              <tr><th scope="row">5</th><td>Collect water</td><td>0</td><td>2 / 0 / −1</td></tr>
+              <tr><th scope="row">6</th><td>Rest</td><td>0</td><td>1 / 2 / −1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="evidence-fold">
+        <summary>Read the JSON without a checker</summary>
+        <div class="evidence-fold-body">
+          <ol class="evidence-instructions">
+            <li>Read <code>comparison.original</code> and <code>comparison.branch</code> side by side. Entries 1–6 match; entry 7 is <code>collect</code> / <code>denied</code> on one side and <code>rest</code> / <code>granted</code> on the other. Both <code>public_after</code> values for reserve are 0.</li>
+            <li>Under <code>step_7_inputs</code>, compare both observations and their hashes. The hash in both is:<br><code class="evidence-digest">sha256:ffbf7a472f48bebeac9676a960d65fdb3c9ea0b586758b280a5f35cba2bd0235</code></li>
+            <li>Compare the lists under <code>rain_input_by_step</code>. Both contain <code>0, 0, 1, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0</code>.</li>
+            <li>Under <code>checkpoints</code>, compare <code>source_branch</code>, <code>exported_branch</code>, and <code>recipient_prefix</code>.</li>
+          </ol>
+          <p>SHA-256 of the entire excerpt file:<br><code class="evidence-digest">08a9632cb21d6945e1f7306faa63cd8c4aa30e4a7ca6dcb6e70a4f321d8c2e88</code></p>
+        </div>
+      </details>
+    </section>
+
+    <section class="evidence-section" id="handoff" aria-labelledby="handoff-title">
+      <div class="evidence-section-heading">
+        <h2 id="handoff-title">The handoff stops at seven</h2>
+        <p>The export held the branch through step 7 and only the needed parent prefix at step 0. It omitted the history that supplied the lesson; it still carried the borrowed experience. That is not anonymity.</p>
+      </div>
+      <p>The recipient continued its copy to step 16 while the source and original export were temporarily unavailable. When restored, both were unchanged. The export manifest still describes step 7, not what the recipient did later.</p>
+      <details class="evidence-fold">
+        <summary>Read the recorded checkpoints and digests</summary>
+        <div class="evidence-fold-body">
+          <p>The source branch, the exported branch, and the first 33 records in the recipient’s copy record the same step 7 digest.</p>
+          <dl class="evidence-checkpoints">
+            <div><dt>Original history</dt><dd>Step 16 · 65 records<br><code>sha256:7a1832279760fd7905b8d8b86d8acfc3d08755edbfbe01ecaccc90e654b101a7</code></dd></div>
+            <div><dt>Source branch</dt><dd>Step 7 · 33 records<br><code>sha256:c9180c3b19f3104663cfa9f13ae73e8fcfa0b0fa7df6584329562741b1c9d4aa</code></dd></div>
+            <div><dt>Parent prefix in the export</dt><dd>Step 0 · 1 record<br><code>sha256:a0bbf6547bfca8b8f359813b669bd996eb7832b60350eef9bfb49374008eb4f7</code></dd></div>
+            <div><dt>Branch in the export</dt><dd>Step 7 · 33 records<br><code>sha256:c9180c3b19f3104663cfa9f13ae73e8fcfa0b0fa7df6584329562741b1c9d4aa</code></dd></div>
+            <div><dt>Recipient’s copied prefix</dt><dd>Step 7 · 33 records<br><code>sha256:c9180c3b19f3104663cfa9f13ae73e8fcfa0b0fa7df6584329562741b1c9d4aa</code></dd></div>
+            <div><dt>Recipient’s continuation</dt><dd>Step 16 · 69 records<br><code>sha256:991f7d89db2419277739aaf5941d3af26b9f0fa8baa58722b044006e2f8c7784</code></dd></div>
+          </dl>
+        </div>
+      </details>
+      <aside class="evidence-limit" aria-labelledby="limit-title">
+        <h3 id="limit-title">What you can take away</h3>
+        <p>Keep the exact JSON and the checker output together. To check the transfer itself, ask for the original history bytes, the export, and the matching engine. The excerpt contains none of them; neither checker can rerun the experiment, recalculate those history digests, or independently verify the transfer.</p>
+        <p>This is an earlier deterministic built-in experiment, not a check of the current candidate, a model run, a forecast, a score, or a real-world test. With an actual history package, see <a href="../docs/histories/handoff.html">how to continue a handed-off history</a> or <a href="../docs/histories/branch-and-compare.html">how to compare two branches</a>.</p>
+      </aside>
+    </section>
+
+    <section class="evidence-section evidence-certificate" id="certificate" aria-labelledby="certificate-title">
+      <div class="evidence-section-heading">
+        <h2 id="certificate-title">A certificate is a different kind of file</h2>
+        <p>A Counter certificate claims something about a program, not about a simulation handoff. To check a claim that a program never stops, first match its <code>machine</code> field to the intended program. Then run both independent checkers on the same unchanged file. You don’t need to generate another proof.</p>
+      </div>
+      <details class="evidence-fold">
+        <summary>Check an existing certificate in PowerShell</summary>
+        <div class="evidence-fold-body">
+          <p>Start at the root of a matching ORIGIN source tree with Go and Python 3. The Python command reads the original file without converting its text.</p>
+          <pre tabindex="0" aria-label="Check an existing certificate in PowerShell"><code>$proof = Read-Host 'Full path to the certificate JSON'
+go run ./lab00/counter/cmd/counter check "$proof"
+python -B -c "import subprocess,sys; sys.exit(subprocess.call([sys.executable,'-B','lab00/counter/checker.py'],stdin=open(sys.argv[1],'rb')))" "$proof"</code></pre>
+        </div>
+      </details>
+      <details class="evidence-fold">
+        <summary>Check an existing certificate in Bash</summary>
+        <div class="evidence-fold-body">
+          <p>Start at the root of a matching ORIGIN source tree with Go and Python 3.</p>
+          <pre tabindex="0" aria-label="Check an existing certificate in Bash"><code>read -r -p 'Full path to the certificate JSON: ' proof
+go run ./lab00/counter/cmd/counter check "$proof"
+python3 -B lab00/counter/checker.py &lt; "$proof"</code></pre>
+        </div>
+      </details>
+      <p>For nontermination, both checkers must say <code>accepted: true</code> and <code>verdict: "nonhalts"</code>. A rejection can exit with code 0. A resource limit without a verdict is not a rejection; a successful <code>rule</code> verdict alone is not a nontermination proof.</p>
+
+      <h3>One program, three different answers</h3>
+      <p>This nine-instruction program starts at instruction A with three counters set to zero:</p>
+      <p><code class="evidence-machine">0+B_1-HC_0-DB_0-IE_1-*F_1+G_2-FB_2+A_1+C</code></p>
+      <dl class="evidence-verdicts">
+        <div><dt>Search for 32 steps</dt><dd><strong>Unknown.</strong> The search reached its budget. That does not establish whether the machine halts.</dd></div>
+        <div><dt>Check the proof</dt><dd><strong>Accepted.</strong> At step 11 the machine reaches <code>C [1,0,1]</code>. With the supplied return rules, both checkers report <code>accepted: true</code> and <code>verdict: "nonhalts"</code>.</dd></div>
+        <div><dt>Change only the entry claim</dt><dd><strong>Rejected.</strong> Expecting <code>C [2,0,2]</code> at step 11 yields <code>accepted: false</code>, <code>at: "entry"</code>, and <code>code: "register"</code>. The changed proof is wrong; that does not make the program halt.</dd></div>
+      </dl>
+      <p>To reproduce the contrast, <a href="reproduce.py" download>save <code>reproduce.py</code> <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></a> to a new, empty scratch directory outside a complete, trusted local source tree. The script uses the six rules in <code>docs/research/counter.md</code> and writes <code>proof.json</code> and <code>wrong-entry.json</code> without overwriting either file. Run one block from the source root, one command at a time.</p>
+      <details class="evidence-fold">
+        <summary>Reproduce the contrast in PowerShell</summary>
+        <div class="evidence-fold-body">
+          <pre tabindex="0" aria-label="Build, search and check both certificates in PowerShell"><code>$out = Read-Host 'Scratch directory containing reproduce.py'
+$counter = Join-Path $out 'counter.exe'
+go build -p=1 -o $counter ./lab00/counter/cmd/counter
+python -B "$out/reproduce.py" $out
+&amp; $counter search -prefix-steps 32 '0+B_1-HC_0-DB_0-IE_1-*F_1+G_2-FB_2+A_1+C'
+&amp; $counter check "$out/proof.json"
+Get-Content -Raw -Encoding ascii -LiteralPath "$out/proof.json" | python -B lab00/counter/checker.py
+&amp; $counter check "$out/wrong-entry.json"
+Get-Content -Raw -Encoding ascii -LiteralPath "$out/wrong-entry.json" | python -B lab00/counter/checker.py</code></pre>
+        </div>
+      </details>
+      <details class="evidence-fold">
+        <summary>Reproduce the contrast in Bash</summary>
+        <div class="evidence-fold-body">
+          <pre tabindex="0" aria-label="Build, search and check both certificates in Bash"><code>read -r -p 'Scratch directory containing reproduce.py: ' out
+go build -p=1 -o "$out/counter" ./lab00/counter/cmd/counter
+python3 -B "$out/reproduce.py" "$out"
+"$out/counter" search -prefix-steps 32 '0+B_1-HC_0-DB_0-IE_1-*F_1+G_2-FB_2+A_1+C'
+"$out/counter" check "$out/proof.json"
+python3 -B lab00/counter/checker.py &lt; "$out/proof.json"
+"$out/counter" check "$out/wrong-entry.json"
+python3 -B lab00/counter/checker.py &lt; "$out/wrong-entry.json"</code></pre>
+        </div>
+      </details>
+      <p>If the checkers disagree, keep the exact inputs, the source revision, and both outputs together for review.</p>
+      <p class="evidence-next"><a href="../handoff/index.html">Next: Find which submission a review belongs to</a></p>
+    </section>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

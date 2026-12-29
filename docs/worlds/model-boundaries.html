@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Distinguish archived replay, conserved inventories, numerical convergence and physical validation before deciding what an Earth or solar result supports.">
+  <title>Interpret a model check · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="model-boundaries.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="model-boundaries.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="explore.html">Explore Earth and solar models</a></li>
+<li><a href="temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="model-boundaries.html" aria-current="page">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#ask-what-the-run-actually-checks">Ask what the run actually checks</a></li>
+<li class="docs-toc-depth-2"><a href="#reproduce-a-discrepancy-without-replaying-a-globe">Reproduce a discrepancy without replaying a globe</a></li>
+<li class="docs-toc-depth-2"><a href="#keep-dry-atmospheric-diagnostics-separate">Keep dry atmospheric diagnostics separate</a></li>
+<li class="docs-toc-depth-3"><a href="#compare-two-short-hs94-runs">Compare two short HS94 runs</a></li>
+<li class="docs-toc-depth-3"><a href="#run-a-short-terrain-diagnostic">Run a short terrain diagnostic</a></li>
+<li class="docs-toc-depth-2"><a href="#diagnose-gray-radiation-without-stepping-a-column">Diagnose gray radiation without stepping a column</a></li>
+<li class="docs-toc-depth-2"><a href="#initialize-a-liquid-or-ice-surface-stock">Initialize a liquid or ice surface stock</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Worlds and models</li><li aria-current="page">Interpret a model check</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="interpret-a-model-check">Interpret a model check</h1>
+<p>Distinguish archived replay, conserved inventories, numerical convergence and physical validation before deciding what an Earth or solar result supports.</p>
+<h2 id="ask-what-the-run-actually-checks">Ask what the run actually checks</h2>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Result, What it supports, What it does not show">
+<table>
+<thead>
+<tr>
+<th scope="col">Result</th>
+<th scope="col">What it supports</th>
+<th scope="col">What it does not show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same replay root and committed state</td>
+<td>The compatible rule reproduced the stored decision or history on the same inputs</td>
+<td>That the measurements are true, or that the model generalizes</td>
+</tr>
+<tr>
+<td>Closed water or heat budget</td>
+<td>The tracked payments and stocks balance</td>
+<td>Correct local flows, realistic weather, or the right physical recipe</td>
+</tr>
+<tr>
+<td>Smaller solver residual or finer reference steps</td>
+<td>Improved agreement with the chosen equations on that fixture</td>
+<td>That those equations describe observations, or a corrected production model</td>
+</tr>
+<tr>
+<td>Lower field error against a reference</td>
+<td>Closeness in the specific grid, month, metric and weighting</td>
+<td>Forecast skill, statistical significance, or causality</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For archived results keep the inputs or their independently retained identity, recipe, interval and boundary. For a model comparison keep the reference scale, units, time convention, metric and tolerance. A failure on one equation does not invalidate an unrelated component, and a new component result does not erase a failed historical comparison.</p>
+<h2 id="reproduce-a-discrepancy-without-replaying-a-globe">Reproduce a discrepancy without replaying a globe</h2>
+<p>Use <code>profile.ForcingRelativeTo</code> from <code>github.com/origin-realm/origin/world/earth/heat/profile</code>. Save the following as <code>forcing.go</code> in a scratch directory and set <code>work</code> to its absolute path.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"fmt"</span><span class="w">
+</span><span class="w">    </span><span class="s">"log"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="s">"github.com/origin-realm/origin/world/earth/heat/profile"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">now</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">profile</span><span class="p">.</span><span class="nx">Gases</span><span class="p">{</span><span class="nx">CO2MilliPPM</span><span class="p">:</span><span class="w"> </span><span class="mi">399000</span><span class="p">,</span><span class="w"> </span><span class="nx">CH4MilliPPB</span><span class="p">:</span><span class="w"> </span><span class="mi">1834000</span><span class="p">,</span><span class="w"> </span><span class="nx">N2OMilliPPB</span><span class="p">:</span><span class="w"> </span><span class="mi">328000</span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">base</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">profile</span><span class="p">.</span><span class="nx">Gases</span><span class="p">{</span><span class="nx">CO2MilliPPM</span><span class="p">:</span><span class="w"> </span><span class="mi">278000</span><span class="p">,</span><span class="w"> </span><span class="nx">CH4MilliPPB</span><span class="p">:</span><span class="w"> </span><span class="mi">722000</span><span class="p">,</span><span class="w"> </span><span class="nx">N2OMilliPPB</span><span class="p">:</span><span class="w"> </span><span class="mi">270000</span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">forcing</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">profile</span><span class="p">.</span><span class="nx">ForcingRelativeTo</span><span class="p">(</span><span class="nx">now</span><span class="p">,</span><span class="w"> </span><span class="nx">base</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Printf</span><span class="p">(</span><span class="s">"%.4f W/m^2\n"</span><span class="p">,</span><span class="w"> </span><span class="nx">forcing</span><span class="p">.</span><span class="nx">CO2WPerM2</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>From the source root in Bash:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/forcing.go</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>Concentrations are thousandths of ppm for CO₂ and thousandths of ppb for methane and nitrous oxide. The printed inputs return about <code>1.9443 W/m^2</code> for the CO₂ anomaly. This is a successful calculation, but the published example's 1.95 W/m² target differs by more than its 0.005 W/m² tolerance. The result is global-mean net forcing relative to the baseline, not downwelling surface radiation. Do not tune the inputs to the target and call it a reproduction.</p>
+<p>Other separately reproducible comparisons are documented in the source at <code>docs/reference/earth-equation-findings.md</code>:</p>
+<ul>
+<li><strong>Latitude-band radiation:</strong> use <code>profile.NewCalendar</code> and <code>profile.NewLatitudeCalendar</code> on the same 36-band equinox fixture. The latter falls within 0.00100001 W/m² of the specified floored analytic reference; the former does not. The two recipes should remain distinguishable in the record.</li>
+<li><strong>Wet pressure:</strong> compare the same two boxes and timestep using the default and tight pressure solvers. Against the specified discrete solution, the recorded paid errors changed from −3 kg and −6 J to 0 kg and 0 J. This says nothing about the continuous-time error or the geometry of a particular coast. The <code>numerics-v2</code> birth recipe combines tighter pressure and latitude quadrature, so a whole-archive difference does not isolate either.</li>
+<li><strong>Cloud fallout:</strong> <code>cloud.ForecastFalloutV3</code> makes a daily offer, not a paid transfer. On the supplied frozen-rate comparison, the one-step reference and the continuous solution differ by more than five percentage points for both phases; eight reference steps are within that threshold for that fixture. Refining the reference is not changing the production rule.</li>
+<li><strong>Seawater freezing:</strong> <code>go doc ./world/earth/ocean/wetstep SalineFreezingMK</code> shows the fixed 271,350 mK. This is 119 mK warmer than the 271,231 mK standard-ocean surface reference used in the comparison, outside its 2 mK tolerance. It says nothing about local salinity or pressure dependence.</li>
+</ul>
+<h2 id="keep-dry-atmospheric-diagnostics-separate">Keep dry atmospheric diagnostics separate</h2>
+<h3 id="compare-two-short-hs94-runs">Compare two short HS94 runs</h3>
+<p>Use the Held–Suarez short case to compare repeatability or isolate one change in a dry dynamical core. This is not a globe archive or the <a href="transport.html">prescribed transport ledger</a>. For a repeatability check, run twice with the same initial bytes, step count, source, build options, Go toolchain and architecture. To test a change, vary only the condition under test. Keep the outputs from both runs separately.</p>
+<p>If you do not already have both sets of files, supply your own short-case <code>T.init</code>. It must contain exactly 327,680 bytes: 128 × 64 × 5 finite big-endian float64 potential temperatures in K, ordered by layer, then latitude row, with longitude fastest. The input reader refuses short or trailing data; the comparison tool cannot create a missing initialization. Set <code>initial</code> to its absolute path and <code>work</code> to an existing scratch directory with these four output paths unused. From the source root in Bash:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>./world/earth/weather/dyn/cmd/hs94<span class="w"> </span>-initial<span class="w"> </span><span class="s2">"</span><span class="nv">$initial</span><span class="s2">"</span><span class="w"> </span>-steps<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\
+</span><span class="w">  </span>-summaries<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/left.jsonl</span><span class="s2">"</span><span class="w"> </span>-hourly-seals<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/left-seals.jsonl</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>./world/earth/weather/dyn/cmd/hs94<span class="w"> </span>-initial<span class="w"> </span><span class="s2">"</span><span class="nv">$initial</span><span class="s2">"</span><span class="w"> </span>-steps<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\
+</span><span class="w">  </span>-summaries<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/right.jsonl</span><span class="s2">"</span><span class="w"> </span>-hourly-seals<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/right-seals.jsonl</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>For a Go caller, use the <code>summaries</code> and optional <code>seals</code> writers from <code>dyn.RunHS94</code>. Do not pass the monitor on stdout, field dumps, or the climate command's <code>-days</code> outputs. If either run fails, its files may be empty or partial: rerun into new paths and compare only successful runs.</p>
+<p>If you already have the original files from two successful short runs, skip the Go commands. From the source root, use Python 3.9 or later and set <code>--steps</code> to the <strong>actual</strong> run length (1–10):</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">python<span class="w"> </span>-B<span class="w"> </span>scripts/compare-hs94.py<span class="w"> </span>--steps<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/left.jsonl</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/right.jsonl</span><span class="s2">"</span><span class="w"> </span><span class="se">\
+</span><span class="w">  </span>--left-seals<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/left-seals.jsonl</span><span class="s2">"</span><span class="w"> </span>--right-seals<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/right-seals.jsonl</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>Use ordinary local files. Supply both seal arguments or omit both for a summary-only comparison. There must be one summary for each 450-second step. Seal files are empty for steps 1–7 and have exactly the step-8 record for runs of 8–10 steps; it must agree with that side's step-8 summary. <code>t_us</code> and <code>sealed_t_us</code> are decimal microsecond strings. The latter is <code>&quot;0&quot;</code> through step 7 and <code>&quot;3600000000&quot;</code> from step 8 on. The decimal string <code>mass_kg</code> must remain constant within each run. Two identical nine-record files still fail a ten-step comparison. Use the real step count, not a lower count chosen to make a truncated export pass.</p>
+<p>The comparator prints one JSON line. Use its exit code and <code>status</code>:</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Exit, Status, Meaning">
+<table>
+<thead>
+<tr>
+<th scope="col">Exit</th>
+<th scope="col">Status</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>byte_equal</code></td>
+<td>All supplied, complete streams match byte for byte.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>serialization_only</code></td>
+<td>Record values match, but the bytes differ. Check spacing, ordering, or line endings without rewriting the evidence.</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>sha256_mismatch</code> or <code>record_mismatch</code></td>
+<td>The first differing record has only a different stored digest, or differs in other fields. Check the reported step and field against both runs' inputs.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>invalid_input</code></td>
+<td>No comparison verdict; inspect <code>errors</code> for incomplete, malformed, unreadable, or inconsistent input.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>streams</code> distinguishes first byte and record differences, so a later state-digest difference need not be hidden by an earlier formatting change. The script does not rerun the model, recompute any state digest, or prove that the streams came from distinct runs. Passing synthetic validation fixtures is not running HS94; agreement on two real short traces still does not demonstrate long-run circulation statistics or forecast skill.</p>
+<h3 id="run-a-short-terrain-diagnostic">Run a short terrain diagnostic</h3>
+<p>The terrain diagnostic can generate its own analytic mountain. Set <code>work</code> to an existing scratch directory and choose a fresh binary output path. From the source root in Bash:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>./world/earth/weather/dyn/cmd/terrain<span class="w"> </span>-case<span class="w"> </span>mountain<span class="w"> </span>-grid<span class="w"> </span><span class="m">5</span><span class="w"> </span>-dt<span class="w"> </span><span class="m">900</span><span class="w"> </span>-seconds<span class="w"> </span><span class="m">1800</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/terrain.bin.gz</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>A successful run writes three snapshots at 0, 900, and 1800 seconds: gzip-compressed binary, not JSON. The little-endian snapshot field order is in <code>world/earth/weather/dyn/terrain_run.go</code>. The <code>real</code> route needs a matching little-endian float64 height file in metres (<code>-heights</code>), longitude fastest from 0° and latitude south to north. Its supported grids are 5° or 2.5° and runs last no more than 3600 seconds. A supplied real topography still does not turn this dry short diagnostic into an Earth archive or forecast.</p>
+<h2 id="diagnose-gray-radiation-without-stepping-a-column">Diagnose gray radiation without stepping a column</h2>
+<p>Use <code>column.DiagnoseGrayRadiation</code> from <code>github.com/origin-realm/origin/world/earth/weather/moist/column</code> to budget an existing, valid <code>column.State</code> with an open ocean, land, or ice surface. Supply a positive interval in whole seconds, latitude in radians from −π/2 to π/2, and finite nonnegative shortwave already absorbed at the surface in W/m². Do not pass incoming top-of-atmosphere irradiance. Zero means no surface shortwave, not a request for a default.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="nx">budget</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">column</span><span class="p">.</span><span class="nx">DiagnoseGrayRadiation</span><span class="p">(</span><span class="nx">snapshot</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">budget</span><span class="p">.</span><span class="nx">SurfaceNetJ</span><span class="p">,</span><span class="w"> </span><span class="nx">budget</span><span class="p">.</span><span class="nx">SpaceNetJ</span><span class="p">,</span><span class="w"> </span><span class="nx">budget</span><span class="p">.</span><span class="nx">ClosureJ</span><span class="p">)</span><span class="w">
+</span></code></pre>
+<p>This example holds the equatorial opening fluxes fixed for 600 seconds with no shortwave. In a Go function returning <code>error</code>, use the report's <code>StartS</code> and <code>EndS</code> to check that interval. <code>Flux.UpWPerM2</code> and <code>Flux.DownWPerM2</code> give one entry per interface, bottom first. <code>AirNetJ</code>, <code>SurfaceNetJ</code>, and <code>SpaceNetJ</code> report energy in joules; their sum should close within floating-point rounding, not necessarily exactly. <code>Flux.NetTOAWPerM2</code> credits prescribed surface absorption against outgoing longwave; it is model bookkeeping, not measured top-of-atmosphere flux. The Frierson gray scaffold does not advance stocks, allocate the surface gain to warming or melting, or replace production radiation.</p>
+<h2 id="initialize-a-liquid-or-ice-surface-stock">Initialize a liquid or ice surface stock</h2>
+<p>Use <code>column.SurfaceStock</code> from <code>github.com/origin-realm/origin/world/earth/weather/moist/column</code> when preparing the liquid or ice stock for a moist-column opening. Supply whole kilograms (zero is allowed), a finite absolute temperature strictly between 123 and 332 K, and <code>ice</code> as <code>true</code> for ice or <code>false</code> for liquid. The caller selects the phase.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="nx">stock</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">column</span><span class="p">.</span><span class="nx">SurfaceStock</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mf">273.15</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">stock</span><span class="p">.</span><span class="nx">WaterKG</span><span class="p">,</span><span class="w"> </span><span class="nx">stock</span><span class="p">.</span><span class="nx">HeatJ</span><span class="p">.</span><span class="nx">BigInt</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></code></pre>
+<p>In a Go function returning <code>error</code>, this should print <code>10 -3335500</code>; for liquid at the same temperature it should print <code>10 0</code>. The mass is exact; <code>HeatJ</code> is a signed whole-joule value relative to liquid at 273.15 K, calculated with floating-point arithmetic before conversion. The negative ice enthalpy includes the fusion offset. This is a whole-stock total, not energy per square metre. The helper neither predicts freezing or melting nor creates or validates a whole column state.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="solar.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Use solar evolution and orbital light</span></a>
+<a class="docs-next" rel="next" href="../libraries/use-go.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Use ORIGIN from Go</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

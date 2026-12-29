@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Call the shared world commands with exact arguments, read their JSON rows, and find the committed boundary before retrying a write.">
+  <title>World CLI · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="cli.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="cli.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="interfaces.html">Runtime interfaces</a></li>
+<li><a href="cli.html" aria-current="page">World CLI</a></li>
+<li><a href="loopback-http.html">Loopback HTTP</a></li>
+<li><a href="bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#discover-the-command-and-the-world">Discover the command and the world</a></li>
+<li class="docs-toc-depth-2"><a href="#shared-commands">Shared commands</a></li>
+<li class="docs-toc-depth-2"><a href="#check-a-saved-result">Check a saved result</a></li>
+<li class="docs-toc-depth-2"><a href="#branch-on-failures-not-wording">Branch on failures, not wording</a></li>
+<li class="docs-toc-depth-2"><a href="#compare-and-verify-two-local-rule-futures">Compare and verify two local rule futures</a></li>
+<li class="docs-toc-depth-2"><a href="#issue-or-match-a-native-bundle-receipt">Issue or match a native bundle receipt</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Interfaces</li><li aria-current="page">World CLI</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="world-cli">World CLI</h1>
+<p>Call the shared world commands with exact arguments, read their JSON rows, and find the committed boundary before retrying a write.</p>
+<h2 id="discover-the-command-and-the-world">Discover the command and the world</h2>
+<p>Use the binary and history library from <a href="../start/first-run.html">First run</a>. Writing or verifying a native timeline requires Windows or non-Android Linux and a local filesystem with native journal ownership. A successful help or catalog response does not establish that the platform can open a history. In PowerShell:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$bin</span> <span class="n">help</span> <span class="p">-</span><span class="n">-json</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">list</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span>
+</code></pre>
+<p>The help row contains <code>commands</code> with <code>args</code>, <code>kind</code>, <code>output</code>, and <code>gate</code>. The shared definitions are in <code>cmd/origin-world/entry/commands.go</code>; CLI help also lists CLI-only commands. <code>list</code> returns a <code>catalog</code> row with <code>worlds</code>. Inspect the selected world's <code>histories</code>, <code>controls</code>, and <code>seats</code> rather than guessing which controls the world honors. Although the command table accepts <code>history</code> for <code>list</code>, it does not narrow that catalog to one history.</p>
+<p>Use <code>--root</code> explicitly. Without it the CLI uses <code>histories</code> relative to its working directory. The history name defaults to <code>main</code>; valid names start with a lowercase letter or digit, use lowercase letters, digits, underscores or hyphens, and are 1 to 63 characters long. Use a fresh child name when forking.</p>
+<h2 id="shared-commands">Shared commands</h2>
+<p>In the table, each command accepts <code>--root</code> and <code>--json</code>. Except for <code>list</code>, specify <code>--world</code>. <code>--history</code> names the history, or the parent of a fork. Integers are step numbers unless noted. JSON options take a quoted object, not a file path.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Command (CLI alias), Other accepted shared flags, Rows to expect">
+<table>
+<thead>
+<tr>
+<th scope="col">Command (CLI alias)</th>
+<th scope="col">Other accepted shared flags</th>
+<th scope="col">Rows to expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list</code> (<code>ls</code>)</td>
+<td>Optional <code>--world</code> and <code>--history</code></td>
+<td><code>catalog</code></td>
+</tr>
+<tr>
+<td><code>run</code> (<code>start</code>)</td>
+<td><code>--to N</code>, <code>--input OBJECT</code>, <code>--interval_ms N</code></td>
+<td>Zero or more <code>step</code> rows, then <code>end</code></td>
+</tr>
+<tr>
+<td><code>stop</code> (<code>halt</code>)</td>
+<td>None</td>
+<td><code>stop</code> with <code>requested</code></td>
+</tr>
+<tr>
+<td><code>show</code> (<code>inspect</code>)</td>
+<td><code>--at N</code>, <code>--from N</code>, <code>--to N</code>, <code>--where TEXT</code>, <code>--level TEXT</code>, <code>--keys CSV</code>, <code>--other NAME</code></td>
+<td><code>view</code>, <code>answer</code>, or <code>paired-view</code></td>
+</tr>
+<tr>
+<td><code>fork</code> (<code>branch</code>)</td>
+<td>Required <code>--at N</code> and <code>--name NAME</code>; optional <code>--change OBJECT</code>, <code>--seen-parent OBJECT</code>, <code>--replace-input OBJECT</code>, <code>--source-digest TEXT</code>, <code>--borrow-actions OBJECT</code>, <code>--to N</code>, <code>--interval_ms N</code></td>
+<td><code>fork</code>, optionally advancement rows</td>
+</tr>
+<tr>
+<td><code>compare</code> (<code>diff</code>)</td>
+<td>Required <code>--other CSV</code>; optional <code>--at N</code></td>
+<td><code>comparison</code></td>
+</tr>
+<tr>
+<td><code>connect</code> (<code>link-model</code>)</td>
+<td>Required <code>--seat TEXT</code>, <code>--provider TEXT</code>, <code>--model TEXT</code>, <code>--limit_usd TEXT</code>; optional <code>--to N</code> and <code>--commit</code></td>
+<td><code>error</code>: the shared command always refuses model connection with <code>model_unavailable</code> when validly addressed. It does not incur charges.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use the exact punctuation above: <code>--interval_ms</code> and <code>--limit_usd</code> keep underscores; four fork flags use hyphens where their HTTP body fields use underscores.</p>
+<p>For <code>run</code>, <code>--to</code> is the absolute target, not an amount to add. Without it the run can continue to the world's limit, until stopped, or until the world finishes. Set it for unattended calls. If the law permits <code>--input</code>, it is the manual input for the first new step, not something reapplied on every step. <code>stop</code> requests an interruption between steps; <code>requested: true</code> does not mean the writer has exited, and <code>requested: false</code> means no stop request was placed. Read the run's final row and check the saved head.</p>
+<p>For <code>show</code>, omit selectors to inspect the head, or use <code>--at</code> to select a snapshot without rewinding. <code>--from</code> and <code>--to</code> select an inclusive event range without changing the selected state; without <code>--at</code> the view still shows the head state. <code>--where</code>, <code>--level</code>, or <code>--keys</code> select declared quantities at one step, not arbitrary fields of the internal state. For a paired view, explicitly name a direct parent and child with <code>--history</code> and <code>--other</code>, pass <code>--at</code> and nonempty <code>--keys</code>, and omit the other selectors. The requested step must be readable in both histories from the fork point onward. For <code>compare</code> without <code>--at</code>, <code>--other</code> can name several comma-separated histories; differences are other minus the selected history. With <code>--at</code>, select an explicit direct parent and one direct child.</p>
+<p>For <code>fork</code>, <code>--at</code> counts completed steps: fork at 9 to change what happens on step 10. Omit <code>--to</code> for an ordinary fork that does not advance. Pass <code>--change</code> only for controls the world admits at the cut. On an ordinary supported native fork, <code>--seen-parent</code> can match an earlier verified read: pass an object with <code>through</code> set to that read's <code>head</code> and <code>digest</code> set to its full history <code>digest</code>, not to the row's selected <code>step</code> or journal <code>position</code>. A changed parent head refuses; read again and reconsider. This gate is not for replacement or borrowing, or for an explicitly selected local rule.</p>
+<p>Step replacement and borrowing are separate modes available only where the world implements them. <code>--replace-input</code> requires <code>--to</code> greater than <code>--at</code>; it replaces the next input and reapplies the recorded inputs through <code>--to</code>. If used, <code>--source-digest</code> is the full parent root at its verified endpoint. <code>--borrow-actions</code> requires an explicitly selected parent and an object with <code>history</code>, <code>from</code>, <code>to</code>, <code>digest</code>, and <code>base_digest</code> for the source selection (inclusive steps); it computes the child endpoint itself, so omit <code>--to</code>, <code>--change</code>, and replacement arguments. Use the full verified head digest of the donor for <code>digest</code> and the full verified head digest of the direct parent for <code>base_digest</code>. These are not the digests of the selected steps. The donor is in the same library; select ordinary contiguous advancement steps without a fork or gap.</p>
+<h2 id="check-a-saved-result">Check a saved result</h2>
+<p>The following PowerShell commands continue the first-run <code>catchment/main</code> history from step 3 to 7, then read it. Use that dedicated library, not a library whose head has already passed the target.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">run</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-to</span> <span class="n">7</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Run failed; inspect the saved history before retrying.'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">7</span>
+</code></pre>
+<p>Expect <code>end</code> with <code>step: 7</code> and <code>reason: &quot;reached&quot;</code>, then <code>view</code> with <code>verified: true</code>, <code>step: 7</code> and <code>head: 7</code>. On the supplied default Catchment rule the public state records <code>choice: &quot;collect&quot;</code>, <code>outcome: &quot;denied&quot;</code> and <code>reason: &quot;precondition-unsatisfied&quot;</code>. That is a world outcome inside a successful call, not a reason to retry. <code>position</code> identifies a journal record, not a step. The view's <code>digest</code> identifies the whole verified history even when the selected step is earlier than its head. For an installed world, use this <code>show</code> path to read a verified history; the separate <code>verify</code> command requires a trusted local <code>task-v1</code> rule.</p>
+<p>To test a branch from the same library, use these Bash commands. Choose a different name if <code>baseline</code> already exists.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>fork<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span><span class="se">\
+</span><span class="w">  </span>--at<span class="w"> </span><span class="m">0</span><span class="w"> </span>--name<span class="w"> </span>baseline<span class="w"> </span>--change<span class="w"> </span><span class="s1">'{"policy":"baseline"}'</span><span class="w"> </span>--to<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+</span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>show<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span><span class="se">\
+</span><span class="w">  </span>--other<span class="w"> </span>baseline<span class="w"> </span>--at<span class="w"> </span><span class="m">7</span><span class="w"> </span>--keys<span class="w"> </span>reserve,store<span class="w">
+</span></code></pre>
+<p>Check the fork row's <code>history</code>, <code>parent</code>, <code>step</code>, and <code>parent_digest</code>, then the child advancement's <code>end</code>. The second command returns <code>paired-view</code> with a <code>cut</code> and separate <code>parent</code> and <code>child</code> objects, each with its own <code>head</code>, <code>digest</code> and <code>state</code>. It is a read, not a merge.</p>
+<h2 id="branch-on-failures-not-wording">Branch on failures, not wording</h2>
+<p>The shared commands use one JSON object per stdout line in JSON mode. Use <code>v</code>, <code>type</code>, <code>ok</code> and, on errors, <code>code</code> to branch; <code>message</code> and <code>next</code> are diagnostics. Set <code>--json</code> before the command to cover shared routing errors. Other CLI entry points can have their own flags and output.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Observation, What to do">
+<table>
+<thead>
+<tr>
+<th scope="col">Observation</th>
+<th scope="col">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invalid</code>; for example, Catchment rejects <code>--to 17</code></td>
+<td>Correct the request against the command table and the selected pack. Reject missing or malformed bounds; do not retry with <code>--to</code> omitted.</td>
+</tr>
+<tr>
+<td><code>busy</code></td>
+<td>Check the writer in <code>list</code>. Wait for it, or request <code>stop</code> if you own the run; don't remove locks.</td>
+</tr>
+<tr>
+<td><code>fork-parent-changed</code></td>
+<td>Read the parent again and decide whether to branch from the newly verified state.</td>
+</tr>
+<tr>
+<td><code>history</code>, a failed or interrupted write stream, or a missing terminal row</td>
+<td>Check <code>list</code> and <code>show</code> on the exact root, world, and destination first. A prefix or child may already exist. Resume only from a verified boundary with the intended rule; preserve damaged history and use a trusted backup rather than altering its files.</td>
+</tr>
+<tr>
+<td><code>model_unavailable</code></td>
+<td>The shared command cannot make that connection. Reissuing it with <code>--commit</code> will not enable a model.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An ordinary shared transport failure exits with status 1. Do not equate receipt of a <code>step</code> row or a fork header with completion. A successful <code>end</code> can also have <code>reason: &quot;done&quot;</code> or <code>&quot;stopped&quot;</code>; compare its head with the goal.</p>
+<h2 id="compare-and-verify-two-local-rule-futures">Compare and verify two local rule futures</h2>
+<p>The following commands evaluate trusted local Starlark sources. They are CLI-only and do not take <code>--root</code>: creation starts a new history library, and verification reads only the supplied pair. See <a href="../rules/edit-a-task.html#compare-and-carry-both-futures-together">Edit a Starlark rule</a> for the two example rules, exact source review, and how to continue a copy.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-text">origin-world --json fork-rules --trusted-original original.star --trusted-revision revision.star --at 4 --steps 8 --out pair
+origin-world --json verify-rules --trust-local-rules --at 4 pair
+</code></pre>
+<p>For creation, select two distinct <code>task-v1</code> files and a new directory whose ordinary local parent exists outside existing histories, installations, and pairs. <code>--at</code> is the nonnegative shared cut. <code>--steps</code> is positive and counts additional steps per future; their sum must not exceed 32768. The original must reach the cut. Either future can finish earlier than the target. A failed creation may leave an incomplete directory; keep it separate and use a new path if retrying.</p>
+<p>For receipt, keep the complete pair, including both native histories and the exact rule sources. Review the two files before passing <code>--trust-local-rules</code>. <code>--at</code> pins the independently expected cut; omit it only when it is enough to discover the cut from the native change. Verification replays the included rules read-only against both delivered heads; it does not authenticate the sender. If the cut or completion record does not match, stop rather than editing the pair or relaxing the expected cut.</p>
+<p>Both calls return one <code>type: &quot;rule-futures&quot;</code> row on success, with <code>status: &quot;created&quot;</code> or <code>&quot;verified&quot;</code>, the original rule's ID as <code>world</code>, and <code>main</code> and <code>changed</code> as the history names. Check <code>report.cut.step</code>, <code>report.cut.prefix</code>, and each <code>head</code> and <code>history_digest</code> under <code>report.original</code> and <code>report.changed</code>. <code>report.public_view.first_observed_difference</code> counts differences in authored public views only; <code>first_gap</code> can hide an earlier difference and <code>unpaired_tail</code> is not compared. The source-level <code>entry.ComparePublicViewWindow(from, left, right)</code> aligns two public-view slices starting at <code>from</code>; each must cover that step, and a nil map marks a missing observation, not an empty view.</p>
+<h2 id="issue-or-match-a-native-bundle-receipt">Issue or match a native bundle receipt</h2>
+<p>This is a different path from a rule pair. Use the absolute directory returned by <code>carry</code> for an installed native world, not its <code>histories/</code> child, a text excerpt, or the output of <code>fork-rules</code>. See <a href="../histories/handoff.html">Receive a history and continue it</a> for how to choose the export, communicate the pin separately, and continue only a copy.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-text">origin-world --json open --bundle ABSOLUTE_BUNDLE_DIR --receipt-for catchment/learner:7:full-head/main:0:dependency-prefix
+origin-world --json open --bundle ABSOLUTE_RECEIVED_BUNDLE_DIR --expect-receipt RECEIPT_DIGEST
+</code></pre>
+<p>The sender selects the exact world, then leaf and ancestor names with their intended heads in carried order. The example selects a full learner head and only the main dependency prefix. Scopes may be omitted throughout only when all ancestors carry dependency prefixes; to include a full direct-parent head, spell out every scope. The receiver passes the independently obtained <code>receipt_digest</code> in <code>sha256:</code> plus 64 lowercase hexadecimal digits. Pass exactly one of <code>--receipt-for</code> and <code>--expect-receipt</code>; omit <code>--no-browser</code> and <code>--exit-on-stdin-eof</code>.</p>
+<p>The call verifies the native histories without serving them. Require <code>type: &quot;world-bundle-receipt-issued&quot;</code> on the sender and <code>type: &quot;world-bundle-receipt-matched&quot;</code> on the receiver. The row includes <code>world</code>, <code>receipt_digest</code>, and ordered <code>histories</code> entries with <code>name</code>, <code>role</code>, <code>scope</code>, <code>head</code>, and <code>digest</code>. A mismatch means the agreed selection did not verify; preserve the files and check the transfer. Do not derive a replacement pin from the received bundle. A match does not establish authorship or authorize disclosure.</p>
+<p>Go hosts with a compiled installed-world catalog can call <code>entry.OpenWorldBundleReceipt(ctx, engine, root, receiptFor, expectReceipt)</code> from <code>cmd/origin-world/entry/world_bundle.go</code> with the same absolute bundle root and exactly one nonempty selector. The engine must not have mounted residences or custom local rules. This helper returns the same row and does not start a server.</p>
+<p>These entry points and CLI-only options such as <code>--trusted-rule</code>, <code>--trusted-author</code>, <code>--lesson-from</code> and <code>--lesson-digest</code> are not routes or fields on the <a href="loopback-http.html">loopback HTTP API</a>. <code>--trusted-author</code> compiles and executes explicitly selected local Go; do not use it for untrusted source.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="interfaces.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Runtime interfaces</span></a>
+<a class="docs-next" rel="next" href="loopback-http.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Loopback HTTP</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

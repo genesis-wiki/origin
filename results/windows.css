@@ -1,0 +1,207 @@
+.windows-jump {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding-block: .5rem;
+  font-weight: 650;
+}
+
+.windows-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.windows-lab {
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 94%, #b59e68);
+  border-block: 1px solid var(--line);
+}
+
+.windows-lab [hidden] {
+  display: none;
+}
+
+.windows-note {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.windows-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-block: .9rem;
+}
+
+.windows-lab button {
+  min-height: 2.75rem;
+  padding: .46rem .8rem;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.windows-lab button:hover {
+  border-color: var(--sea);
+}
+
+.windows-lab button[aria-pressed="true"],
+.windows-form button[type="submit"] {
+  border-color: #245142;
+  background: #245142;
+  color: #fffdf4;
+}
+
+.windows-lab button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+.windows-lab :focus-visible,
+.windows-jump:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 3px;
+}
+
+.windows-inspection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.windows-scores {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.windows-scores caption {
+  padding: .35rem 0 .5rem;
+  font: 1.15rem var(--serif);
+  text-align: left;
+}
+
+.windows-scores th,
+.windows-scores td {
+  padding: .35rem .45rem;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+}
+
+.windows-scores thead {
+  color: var(--muted);
+}
+
+.windows-scores tr.windows-missing {
+  background: #eadaca;
+}
+
+.windows-selected-summary {
+  font-weight: 650;
+}
+
+.windows-verdict {
+  margin-block: .65rem 1rem;
+  padding: .45rem .65rem;
+  border-inline-start: 3px solid var(--sea);
+}
+
+.windows-verdict[data-ordering="not-comparable"] {
+  border-color: var(--accent);
+}
+
+.windows-alter {
+  margin: .25rem .25rem .25rem 0;
+}
+
+.windows-lab button.windows-text-button {
+  padding-inline: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.windows-preparation {
+  padding-inline-start: 1.5rem;
+}
+
+.windows-preparation li + li {
+  margin-block-start: .4rem;
+}
+
+.windows-form {
+  padding-block-start: 1.15rem;
+  margin-block-start: 1.4rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.windows-form label {
+  display: block;
+  font-weight: 650;
+}
+
+.windows-form input {
+  max-width: 100%;
+  min-height: 2.75rem;
+  font: inherit;
+}
+
+.windows-form input::file-selector-button {
+  min-height: 2.75rem;
+  max-width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+
+.windows-note,
+.windows-report-row,
+.windows-report-meta {
+  overflow-wrap: anywhere;
+}
+
+.windows-report-row {
+  border-block-start: 1px solid var(--line);
+  padding-block: .75rem;
+}
+
+.windows-report-row h4 {
+  margin-block: 0 .45rem;
+}
+
+.windows-report-row dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: .6rem 1.3rem;
+}
+
+.windows-report-row dl div {
+  min-width: 0;
+}
+
+.windows-report-row dt {
+  font-weight: 650;
+}
+
+.windows-report-row dd {
+  margin: .2rem 0 0;
+}
+
+.windows-command {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .windows-inspection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5rem;
+  }
+}

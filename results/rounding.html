@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Inspect exact binary64 midpoint cases where fused multiply-add and a separately rounded product choose adjacent results.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>One last bit, two answers | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="rounding.css">
+  <script src="../site.js" defer></script>
+  <script src="rounding.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="field" tabindex="-1">
+    <header class="field-open">
+      <a class="field-back" href="index.html">All results</a>
+      <p class="field-kicker">Floating-point arithmetic</p>
+      <h1>One last bit, <em>two answers</em></h1>
+      <p class="field-lede">On these inputs, the smallest nonzero binary64 addend decides which of two neighboring numbers wins. Round the product first, and the same addend is too small to change the answer.</p>
+    </header>
+
+    <figure class="field-plate rounding-plate">
+      <picture>
+        <source media="(max-width: 40rem)" srcset="rounding-midpoint-small.svg" width="360" height="294">
+        <img src="rounding-midpoint.svg" width="880" height="440" alt="">
+      </picture>
+      <figcaption>
+        <p><strong>Case 0, schematic.</strong> On the upper ruler, the exact product <var>a</var> × <var>b</var> is halfway between two consecutive binary64 numbers. The lower ruler shows the direction of the exact sum after subtracting δ, not the distance: δ is just 2<sup>−2045</sup> of the gap. Rounding this sum selects the lower word. Rounding the product first breaks the tie in favor of the even upper word, and then subtracting δ cannot move it far enough to round back.</p>
+      </figcaption>
+    </figure>
+
+    <section class="field-prose" aria-labelledby="rounding-rule-title">
+      <h2 id="rounding-rule-title">The tie only exists before you add</h2>
+      <p>Think of binary64 as a number line with fixed stops. In this range the stops are 2<sup>971</sup> apart. Round to the nearest stop; at an exact tie, choose the one whose stored significand ends in a zero bit. The two stops here are consecutive, so only one is even.</p>
+      <p><code>FMA</code> rounds the exact product plus the addend once. <code>MulAdd</code> rounds the product first, then adds and rounds again. The source chooses the addend’s sign to push the exact sum toward the <em>odd</em> stop. Fusing keeps that push until the decision; splitting has already moved the product half a gap onto the even stop.</p>
+    </section>
+
+    <section class="field-lab rounding-lab" aria-labelledby="rounding-lab-title">
+      <h2 id="rounding-lab-title">Make the disagreement disappear</h2>
+      <p class="rounding-task">In case 0, <code>FMA</code> chooses the lower word. Change the addend to <strong>+δ</strong> and see why both paths now choose the upper word. Then reset, choose case <strong>1</strong>, and see which endpoint has the even last bit.</p>
+      <noscript><p>The original case 0 is shown below. To try other indices offline, use the source command at the end of the page.</p></noscript>
+
+      <div id="rounding-controls" class="rounding-controls field-controls" hidden>
+        <div class="rounding-index-control">
+          <label for="rounding-index">Case index <var>n</var></label>
+          <input id="rounding-index" type="text" value="0" inputmode="numeric" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="rounding-range rounding-error">
+          <span id="rounding-range">0–99,999</span>
+          <div class="rounding-jump">
+            <button type="button" id="rounding-first-odd">Case 1</button>
+            <button type="button" id="rounding-last">Case 99,999</button>
+            <button type="button" id="rounding-reset">Reset</button>
+          </div>
+        </div>
+        <fieldset class="rounding-sign">
+          <legend>Sign of the addend</legend>
+          <label><input type="radio" name="rounding-sign" value="source" checked> Source rule</label>
+          <label><input type="radio" name="rounding-sign" value="minus"> −δ</label>
+          <label><input type="radio" name="rounding-sign" value="plus"> +δ</label>
+        </fieldset>
+      </div>
+      <p id="rounding-error" class="rounding-error" role="status"></p>
+
+      <div id="rounding-readout" class="rounding-readout">
+        <p id="rounding-case-note" class="rounding-case-note">Case 0 · Source row · Addend −δ</p>
+
+        <div class="rounding-stops">
+          <div class="rounding-stop">
+            <h3>Lower endpoint</h3>
+            <code id="rounding-lower-word">7fe8000000000001</code>
+            <p id="rounding-lower-parity">Odd last bit: 1</p>
+            <p id="rounding-lower-result" class="rounding-stop-result">FMA result</p>
+          </div>
+          <div class="rounding-stop">
+            <h3>Upper endpoint</h3>
+            <code id="rounding-upper-word">7fe8000000000002</code>
+            <p id="rounding-upper-parity">Even last bit: 0</p>
+            <p id="rounding-upper-result" class="rounding-stop-result">MulAdd result</p>
+          </div>
+        </div>
+
+        <div class="rounding-witness">
+          <h3>Check an endpoint</h3>
+          <fieldset id="rounding-inspect" class="rounding-inspect field-controls" hidden>
+            <legend>Measure the distance from the exact sum to</legend>
+            <label><input type="radio" name="rounding-endpoint" value="lower" aria-describedby="rounding-distance" checked> Lower</label>
+            <label><input type="radio" name="rounding-endpoint" value="upper" aria-describedby="rounding-distance"> Upper</label>
+          </fieldset>
+          <p id="rounding-distance">The exact sum is 2^2044 − 1 units of δ from the lower endpoint: one unit less than half the gap.</p>
+          <details>
+            <summary>Audit the shifts and the last bit</summary>
+            <p>Count in units of δ = 2<sup>−1074</sup>. The gap is <code>1 &lt;&lt; 2045</code> units of δ; halfway is <code>1 &lt;&lt; 2044</code>. Right-shifting the exact product by 2045 gives the lower endpoint’s integer significand; its last bit determines whether that endpoint wins an exact tie.</p>
+            <dl class="rounding-audit">
+              <div><dt>Lower significand</dt><dd><code id="rounding-lower-significand">0x18000000000001</code></dd></div>
+              <div><dt>Exact product above lower</dt><dd><code id="rounding-product-offset">2^2044</code> units of δ</dd></div>
+              <div><dt>Exact sum above lower</dt><dd><code id="rounding-sum-offset">2^2044 − 1</code> units of δ</dd></div>
+            </dl>
+            <p>The split path starts its final addition at the even endpoint. Its new exact sum is one unit of δ from that stop, much less than half the gap, so the final round stays there.</p>
+          </details>
+        </div>
+
+        <dl class="rounding-paths">
+          <div>
+            <dt><code>FMA</code> <span>Round the sum once</span></dt>
+            <dd><strong id="rounding-fma-side">Lower endpoint</strong><code id="rounding-fma-word">7fe8000000000001</code></dd>
+          </div>
+          <div>
+            <dt><code>MulAdd</code> <span>Round the product first</span></dt>
+            <dd><strong id="rounding-muladd-side">Upper endpoint</strong><code id="rounding-muladd-word">7fe8000000000002</code></dd>
+          </div>
+        </dl>
+        <p id="rounding-comparison" class="rounding-comparison" role="status">FMA selects lower; MulAdd selects upper. The answers are one representable step apart.</p>
+
+        <details class="rounding-inputs">
+          <summary>Show the exact input words</summary>
+          <dl class="rounding-audit">
+            <div><dt>Multiplicand <var>a</var></dt><dd><code id="rounding-a-word">7fe0000000000001</code></dd></div>
+            <div><dt>Multiplier <var>b</var> (1.5)</dt><dd><code>3ff8000000000000</code></dd></div>
+            <div><dt>Addend <var>c</var></dt><dd><code id="rounding-c-word">8000000000000001</code></dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <aside class="field-source" aria-labelledby="rounding-source-title">
+      <h2 id="rounding-source-title">Reproduce the row</h2>
+      <p>The browser illustration uses exact integers, not a floating-point simulation or a run of the Go package. It follows <code>seshat/nearest/DEEP_MIDPOINTS.md</code> (“Why the result words are known”) and <code>seshat/nearest/deep_midpoints.py</code> (the <code>fma</code> and <code>muladd</code> cases). The source specifies −δ for even indices and +δ for odd indices; the opposite signs here are controls, not source rows.</p>
+      <p>In a source checkout, run these from <code>seshat/nearest</code> with Python 3.10 or later; the generator does not need MPFR. Read each line as three input words followed by the result word. Change only the value after <code>--start</code> to try a different row; leave <code>--count 1</code> unchanged.</p>
+      <pre><code>python -B deep_midpoints.py fma --start 0 --count 1
+python -B deep_midpoints.py muladd --start 0 --count 1</code></pre>
+      <p>The source deliberately constructs 100,000 cases where the two operations disagree. That is not an error rate, a claim that fusion is always better, or a guarantee about other inputs. Which operation you need depends on whether an intermediate rounding is part of the calculation you intend to reproduce.</p>
+      <p>To compare results from your own programs, <a href="../docs/integration/compare-your-rows.html">compare each binary64 row against a reference</a>. That answers a different question: did each calculation return the expected bits?</p>
+    </aside>
+
+    <nav class="field-next" aria-label="Continue reading">
+      <a href="transport.html">Where the missing fraction goes <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      <a href="index.html">More results</a>
+      <a href="../docs/libraries/exact-numbers.html#reproduce-a-binary64-calculation">Reproduce a binary64 calculation</a>
+    </nav>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

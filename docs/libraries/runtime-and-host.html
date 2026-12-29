@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run a finite admitted world in process, then read what actually happened without asking a model or relying on a background scheduler.">
+  <title>Drive a trusted Go host · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="runtime-and-host.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="runtime-and-host.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="archive-records.html">Archive and inspect records</a></li>
+<li><a href="recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="runtime-and-host.html" aria-current="page">Drive a trusted Go host</a></li>
+<li><a href="bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#start-with-a-known-go-fixture">Start with a known Go fixture</a></li>
+<li class="docs-toc-depth-2"><a href="#choose-a-driver-and-know-what-stops-it">Choose a driver and know what stops it</a></li>
+<li class="docs-toc-depth-2"><a href="#keep-a-durable-moment-boundary-when-you-need-one">Keep a durable moment boundary when you need one</a></li>
+<li class="docs-toc-depth-2"><a href="#present-an-envelope-without-moving-a-whole-world">Present an envelope without moving a whole world</a></li>
+<li class="docs-toc-depth-2"><a href="#recognize-the-legacy-go-types">Recognize the legacy Go types</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Go libraries</li><li aria-current="page">Drive a trusted Go host</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="drive-a-trusted-go-host">Drive a trusted Go host</h1>
+<p>Run a finite admitted world in process, then read what actually happened without asking a model or relying on a background scheduler.</p>
+<h2 id="start-with-a-known-go-fixture">Start with a known Go fixture</h2>
+<p>The <a href="use-go.html">Go module setup</a> is enough to arrange imports. This example uses <code>kosmos/aions/ring-dial</code> as a small known world, not a general loader for arbitrary Go callbacks. The fixture has a bounded clock and a driver that turns a ring. To use your own world, you need the admitted declaration plus the matching trusted law, materializer, projection and observation bindings. A declaration does not supply executable callbacks. Match those to the world before driving it; inspect an error from <code>NewHost</code> or <code>Summon</code> instead of forcing a loose match.</p>
+<p>This whole Go program runs one moment at most. Put it in a separate consumer directory, rather than replacing a program that archives your own records.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"context"</span><span class="w">
+</span><span class="w">    </span><span class="s">"fmt"</span><span class="w">
+</span><span class="w">    </span><span class="s">"log"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="s">"github.com/origin-realm/origin/kernel"</span><span class="w">
+</span><span class="w">    </span><span class="nx">ringdial</span><span class="w"> </span><span class="s">"github.com/origin-realm/origin/kosmos/aions/ring-dial"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">drive</span><span class="p">(</span><span class="p">)</span><span class="p">;</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">drive</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">registry</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ringdial</span><span class="p">.</span><span class="nx">HostRegistry</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">kernel</span><span class="p">.</span><span class="nx">NewHost</span><span class="p">(</span><span class="nx">registry</span><span class="p">,</span><span class="w"> </span><span class="nx">ringdial</span><span class="p">.</span><span class="nx">RuntimeBindings</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">scripture</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ringdial</span><span class="p">.</span><span class="nx">Scripture</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">world</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">Summon</span><span class="p">(</span><span class="nx">scripture</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">runtime</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">world</span><span class="p">.</span><span class="nx">NewRuntime</span><span class="p">(</span><span class="s">"run-ring-dial"</span><span class="p">,</span><span class="w"> </span><span class="nx">ringdial</span><span class="p">.</span><span class="nx">WatcherSelf</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">runtime</span><span class="p">.</span><span class="nx">Begin</span><span class="p">(</span><span class="p">)</span><span class="p">;</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="nx">progress</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">runtime</span><span class="p">.</span><span class="nx">Advance</span><span class="p">(</span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">fact</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">runtime</span><span class="p">.</span><span class="nx">Behold</span><span class="p">(</span><span class="s">"ring.hour"</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Printf</span><span class="p">(</span><span class="s">"reason=%s completed=%d moment=%d hour=%v\n"</span><span class="p">,</span><span class="w">
+</span><span class="w">        </span><span class="nx">progress</span><span class="p">.</span><span class="nx">Reason</span><span class="p">,</span><span class="w"> </span><span class="nx">progress</span><span class="p">.</span><span class="nx">Completed</span><span class="p">,</span><span class="w"> </span><span class="nx">progress</span><span class="p">.</span><span class="nx">LastMoment</span><span class="p">,</span><span class="w"> </span><span class="nx">fact</span><span class="p">.</span><span class="nx">Value</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>On this fresh fixture, one successful moment uses the call's budget rather than reaching the end of the world. The driver advances the cyclic hour by one, from the declared zero. There is no world journal in this example: <code>HostedRealm.NewRuntime</code> makes an in-memory run. A successful advance is not a durable receipt. Keep the run ID and relevant identities when comparing with another read.</p>
+<p>Ring Dial's <code>HostRegistry</code>, <code>RuntimeBindings</code> and <code>Scripture</code> live under <code>kosmos/aions/ring-dial</code>. <code>kosmos/aions/metron.Host</code> supplies a different finite laboratory; use its own scripture and case rather than substituting Ring Dial bindings. <code>kosmos/aions/basalt-cove</code> is a source fixture for admission and artifact checks: <code>ProbeRows</code> labels its intended cases; <code>ArtifactAdmittingRealm</code> and <code>AdmissionPrayer</code> build evidence for that specific boundary, not a general-purpose admission policy. These worlds provide real finite examples to integrate against, not broad compatibility promises.</p>
+<h2 id="choose-a-driver-and-know-what-stops-it">Choose a driver and know what stops it</h2>
+<p>Use <code>Runtime.Advance(ctx, positiveBudget)</code> only on a begun or resumed runtime you exclusively drive. It calls the ordered phase synchronously without a submitted resident proposal. <code>AdvanceResult.Reason</code> distinguishes <code>budget</code>, <code>clock-end</code>, <code>terminal</code>, <code>canceled</code> and <code>failed</code>. <code>Completed</code> counts successful moments in this call and <code>LastMoment</code> is meaningful only if that count is positive. Cancellation is checked between moments, not during a synchronous law. This is not a timeout on trusted callbacks, a background scheduler or an inference loop.</p>
+<p>Use <code>NextMoment()</code> and <code>ProcessMoment(moment, submitted)</code> directly when the host has explicit <code>spec.Prayer</code> inputs for that moment. The ordered phase resolves the admitted drivers and submitted prayers using <code>kernel.OrderPrayers</code>: fixed origin rank, descending declared priority, and ascending intent identity with moment-based rotation within equal origin and priority. Unlawful or repeated prayer identities are refused. Do not reorder by provider arrival or inject policy priority for a resident's choice. A failure partway through a moment can retain earlier deeds. Keep the journal and establish what survives; do not blindly retry a failed moment.</p>
+<p>For a native persistent run, <code>HostedRealm.NewRuntimeOnStone</code> accepts a <code>chronos.Ledger</code>. Prefer the matching <code>HostedRealm.ResumeRuntime</code> for an existing journal; mounting the same bytes is not the same as replaying and rebuilding the in-memory state. <a href="archive-records.html">Archive and inspect records</a> explains the storage boundary. If your question is why an event or fact exists, use <code>Runtime.WhyEvent(eventID)</code> or <code>AskWhy(path, ledgerPosition)</code> on the corresponding history. If your integration needs a resident-visible view, prefer <code>Runtime.Project(capability)</code> or the applicable percept interface to exposing raw history; operator methods such as <code>Behold</code> are not a resident view.</p>
+<h2 id="keep-a-durable-moment-boundary-when-you-need-one">Keep a durable moment boundary when you need one</h2>
+<p>A host requiring durable native input settlement can use <code>kernel.CreateManagedRun</code> or <code>OpenManagedRun</code> with <code>ManagedRunConfig</code> containing the matching realm, run, resident, bindings and two distinct paths: <code>JournalPath</code> for world history, <code>MomentPath</code> for private moment control. Keep both with the run; this is not the same as adding a timer around <code>Runtime.Advance</code>.</p>
+<p>Use the managed run's <code>NextMoment</code> and <code>Freeze(moment, submitted)</code> to retain the planned native inputs at the prior anchored cut. Keep the returned <code>FrozenMoment.ID</code> and review <code>Refused</code> before proceeding. Pass that same ID to <code>Drive(id)</code>, then <code>Settle(id)</code> to acknowledge a verified complete cut. A complete observed attempt without an acknowledgment is not yet final; <code>ReadAcknowledgedHistoryPage</code> serves the acknowledged view. If re-opening finds a started but incomplete or uncertain attempt, do not treat it as new work or use the raw runtime to fill in missing deeds. Inspect or settle only as supported by the retained records. This journal governs native transitions with replayable laws, not external provider dispatch or side effects; those have <a href="inspect-managed-work.html">different records</a>.</p>
+<h2 id="present-an-envelope-without-moving-a-whole-world">Present an envelope without moving a whole world</h2>
+<p>With current types, <code>Runtime.ExportEnvelope()</code> is the source export seam and <code>aether.NewTransit().Carry(destination, ark)</code> presents a sealed <code>spec.Ark</code> to a matching destination runtime. <code>aether.SubmitAdmission(destination, requestID, ark)</code> also takes an explicit request ID and returns both a decision and deeds from the driven moment. Coordinate it with your moment driver: this call invokes the destination's next moment. The destination's policy can refuse the request; it does not receive the source body or raw source ledger. Reusing the correct recorded request identity does not add another adjudication, but invoking the path still asks the destination to process a moment, with its own drivers. Read the previously recorded decision with <code>Runtime.RecordedAdmission</code> when you are only looking up a result.</p>
+<p>If presentation requires a narrative, <code>mythos.NewStoryteller(oracle).RecountScroll(ctx,scroll)</code> reads a valid <code>spec.Scroll</code> and labels the result interpretation, not decree. Give it an already authorized view, not the raw ledger by default. A nonempty scroll is sent to the supplied Oracle; an empty grant is not grounds to ask a model to invent a world. This is a commentary layer, never a law executor or evidence verifier.</p>
+<h2 id="recognize-the-legacy-go-types">Recognize the legacy Go types</h2>
+<p>The root module package <code>origin</code> defines legacy types including <code>Will</code>, <code>Decree</code>, <code>Sigil</code> and <code>Moment</code>. Use <code>origin.DeterministicOrder(wills,moment)</code> only with retained original will identities when matching old history; identical content ties are resolved using the recorded sigil, so minting a fresh one can change ordering. <code>logos/canons.Motion</code> implements the legacy <code>move</code> canon against the old <code>genesis.Firmament</code>; it is not a <code>kernel.RuntimeBindings</code> law. <code>aether.NewPassage</code> likewise moves legacy wills and decrees through bounded in-process channels, not a durable queue: a full downstream buffer can drop a notification. <code>mythos.Storyteller.Recount</code> reads legacy decrees, while <code>RecountScroll</code> takes the current capability-mediated format. Use <a href="archive-records.html">native or legacy record inspection</a> matching the format rather than casting between the two systems.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="inspect-managed-work.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Inspect and continue managed work</span></a>
+<a class="docs-next" rel="next" href="bounded-experiments.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Check a bounded experiment</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

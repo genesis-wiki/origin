@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Check when a recorded memory choice changes a result. Read the saved values and apply the same comparison to your own local runs.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>When does a remembered failure matter? | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="memory.css">
+  <script src="../site.js" defer></script>
+  <script src="memory.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="field memory-case" tabindex="-1">
+  <header class="field-open">
+    <a class="field-back" href="index.html">All results</a>
+    <p class="field-kicker">Memory and decisions</p>
+    <h1>When does a remembered failure matter?</h1>
+    <p class="field-lede">In these archived runs, one rule cleared an obstruction at decision 5. The two reserves looked the same through decision 12. At the deadline, one held five units and the other held none. <a href="#memory-inspect-title">Inspect the recorded decisions.</a></p>
+  </header>
+
+  <figure class="field-plate memory-plate">
+    <img src="memory-plate.svg" width="800" height="400" alt="Three series of reserve by decision. The responsive runs take different actions at decision 5 and still have the same reserve at decision 12. At decision 15, priority reaches 5 while recency and both insensitive controls end at 0.">
+    <figcaption>Reserve after each decision in the 9 September 2026 website reading edition. Lines connect recorded points; they are not extra observations. The literal checks are listed separately below.</figcaption>
+  </figure>
+
+  <section class="field-lab memory-lab" aria-labelledby="memory-inspect-title">
+    <h2 id="memory-inspect-title">Read the result at the right decision</h2>
+    <p>The fixed target was at least <strong>5 reserve units after decision 15</strong>, not five at any time. The series begin at five after decision 0; that reading does not satisfy the later obligation.</p>
+    <div id="memory-controls" class="memory-controls" hidden>
+      <label for="memory-decision">Decision to inspect</label>
+      <input id="memory-decision" type="range" min="0" max="15" value="15" step="1">
+      <div class="memory-jumps" aria-label="Jump to a decision">
+        <button type="button" value="0">First reading</button>
+        <button type="button" value="5">Different actions</button>
+        <button type="button" value="15">Deadline</button>
+      </div>
+      <p id="memory-reading" class="memory-reading" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <details class="memory-values">
+      <summary>Read the 16 plotted decisions</summary>
+      <div class="memory-tablewrap" role="region" aria-label="Plotted decisions" tabindex="0">
+        <table id="memory-data" class="memory-table" data-deadline="15" data-target="5">
+          <caption>Reserve units after each zero-based decision</caption>
+          <thead><tr><th scope="col">Decision</th><th scope="col">Responsive priority</th><th scope="col">Responsive recency</th><th scope="col">Each memory-ignored control</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0</th><td>5</td><td>5</td><td>5</td></tr>
+            <tr><th scope="row">1</th><td>4</td><td>4</td><td>4</td></tr>
+            <tr><th scope="row">2</th><td>3</td><td>3</td><td>3</td></tr>
+            <tr><th scope="row">3</th><td>2</td><td>2</td><td>2</td></tr>
+            <tr><th scope="row">4</th><td>1</td><td>1</td><td>1</td></tr>
+            <tr><th scope="row">5</th><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">6</th><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">7</th><td>0</td><td>0</td><td>2</td></tr>
+            <tr><th scope="row">8</th><td>0</td><td>0</td><td>1</td></tr>
+            <tr><th scope="row">9</th><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">10</th><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">11</th><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">12</th><td>2</td><td>2</td><td>0</td></tr>
+            <tr><th scope="row">13</th><td>3</td><td>1</td><td>0</td></tr>
+            <tr><th scope="row">14</th><td>4</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">15</th><td>5</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p><a href="memory-trajectories.csv" download>Download plotted reserve CSV <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></a> · <a href="memory-development.csv" download>Download earlier profile scores CSV <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></a></p>
+  </section>
+
+  <section class="field-prose">
+    <h2>The cue only mattered if the rule used it</h2>
+    <p>Both selectors could show at most two complete prior experiences and 8,192 UTF-8 bytes. At decision 5, priority retained a stalled collection attempt and the fixed rule chose to clear; recency retained an inspection that signalled the obstruction, but the same rule did not act on that cue. It rested. The reserve readings of the responsive pair first differ at decision 13. This tests a particular authored rule, not whether one kind of memory is generally better.</p>
+    <details class="memory-values">
+      <summary>Check all seven endpoint results</summary>
+      <div class="memory-tablewrap" role="region" aria-label="Complete endpoint results" tabindex="0">
+        <table class="memory-table">
+          <caption>Seven saved conditions; 16 decisions per condition</caption>
+          <thead><tr><th scope="col">Condition</th><th scope="col">Final reserve units</th><th scope="col">Deadline met?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Responsive · priority</th><td>5</td><td>Yes</td></tr>
+            <tr><th scope="row">Responsive · recency</th><td>0</td><td>No</td></tr>
+            <tr><th scope="row">Memory ignored · priority</th><td>0</td><td>No</td></tr>
+            <tr><th scope="row">Memory ignored · recency</th><td>0</td><td>No</td></tr>
+            <tr><th scope="row">Literal check · clear path</th><td>5</td><td>Yes</td></tr>
+            <tr><th scope="row">Literal check · no clear</th><td>0</td><td>No</td></tr>
+            <tr><th scope="row">Literal check · all rest</th><td>0</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The two memory-ignored controls kept different experiences but followed identical actions and states. An initial expectation that only one control would recall a stalled collect was wrong: both did. The literal clear path is a check, not a second demonstration of the selector.</p>
+    </details>
+    <p>Do not pool this deadline with the earlier profile scores. Those four comparisons add reserve across decisions 0–15, measured in reserve-unit moments. Subtracting baseline from adaptive yields +4, 0, 0 and −1; those runs did not test priority versus recency.</p>
+  </section>
+
+  <section class="field-prose">
+    <h2>Try the comparison on a fixed tide</h2>
+    <p>Use the <a href="../docs/tools/standalone.html#genesis-ignite-compare-two-tide-policies">Genesis Ignite exercise</a> with matching ORIGIN source. Run the fixed and memory policies in separate directories at the same 16-hour horizon, replay both, and compare the deeds at zero-based moment 12 in <code>ignite-ledger.jsonl</code>. Both walkers encounter 380 mm. The fixed policy attempts the crossing and is refused; the memory policy waits. A wait is not a successful crossing. This is a separate, model-free exercise with a different world and metric.</p>
+  </section>
+
+  <aside class="field-source">
+    <h2>What the saved values can verify</h2>
+    <p>Source: <cite>Finite Memory and Delayed Obligations</cite>, 9 September 2026 website reading edition of an internally reviewed technical draft. The two CSV files contain website-derived plot values and profile scores, not underlying episode logs. The browser only looks up saved readings. This page does not replay the apparatus, independently reproduce the work, or provide evidence of model learning, survival, or a population effect.</p>
+  </aside>
+  <nav class="field-next" aria-label="Continue reading">
+    <a href="recall.html">Which past outcomes still count? <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+    <a href="index.html">More results</a>
+    <a href="../docs/libraries/recall-and-policy.html">Use your own encounter history</a>
+  </nav>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

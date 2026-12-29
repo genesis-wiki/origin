@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resolve a user request to a local guide, select the right reader and check the outcome before taking another action.">
+  <title>Use the guides from an agent · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="agents.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="agents.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="first-run.html">Run a world and check its history</a></li>
+<li><a href="agents.html" aria-current="page">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#load-only-what-the-task-needs">Load only what the task needs</a></li>
+<li class="docs-toc-depth-2"><a href="#decide-which-operation-is-authorized">Decide which operation is authorized</a></li>
+<li class="docs-toc-depth-2"><a href="#interpret-a-command-as-a-stream">Interpret a command as a stream</a></li>
+<li class="docs-toc-depth-2"><a href="#report-the-smallest-useful-evidence">Report the smallest useful evidence</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Get started</li><li aria-current="page">Use the guides from an agent</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="use-the-guides-from-an-agent">Use the guides from an agent</h1>
+<p>Resolve a user request to a local guide, select the right reader and check the outcome before taking another action.</p>
+<h2 id="load-only-what-the-task-needs">Load only what the task needs</h2>
+<p>The Markdown and indexes live in the same documentation directory. No server or remote search is needed. Use <code>llms.txt</code> for a short, grouped table of contents, or parse <code>manifest.json</code> to retrieve the pages in order. In schema version 1, each page has an <code>id</code>, relative <code>path</code>, <code>section</code>, <code>title</code> and <code>summary</code>. The entry page has ID <code>index</code>; page IDs are not commands.</p>
+<p>For example, from the documentation directory, this Python 3 block prints the page for receiving an export. Change the requested ID to read another page.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">manifest</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"</span><span class="s2">manifest.json</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"</span><span class="s2">utf-8</span><span class="s2">"</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span> <span class="n">manifest</span><span class="p">[</span><span class="s2">"</span><span class="s2">schemaVersion</span><span class="s2">"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span><span class="w">
+</span>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"</span><span class="s2">Unsupported documentation schema</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="n">pages</span> <span class="o">=</span> <span class="p">{</span><span class="n">page</span><span class="p">[</span><span class="s2">"</span><span class="s2">id</span><span class="s2">"</span><span class="p">]</span><span class="p">:</span> <span class="n">page</span> <span class="k">for</span> <span class="n">page</span> <span class="ow">in</span> <span class="n">manifest</span><span class="p">[</span><span class="s2">"</span><span class="s2">pages</span><span class="s2">"</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span><span class="n">selected</span> <span class="o">=</span> <span class="n">pages</span><span class="p">[</span><span class="s2">"</span><span class="s2">histories/handoff</span><span class="s2">"</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="n">selected</span><span class="p">[</span><span class="s2">"</span><span class="s2">path</span><span class="s2">"</span><span class="p">]</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"</span><span class="s2">utf-8</span><span class="s2">"</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></code></pre>
+<p>For a package or executable, search <code>catalog.json</code> by module-relative <code>directory</code> in <code>packages</code>. Follow the entry's <code>docs.id</code> into the manifest when present. Resolve the Markdown path relative to the documentation root, <strong>not</strong> to the source directory. Relative links inside an article start at that article's directory. Source paths written as code start at the module root unless stated otherwise.</p>
+<p>For example, to locate a library from its Go import path, use the same <code>root</code>, <code>pages</code> and <code>json</code> as above:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-python"><span class="n">catalog</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"</span><span class="s2">catalog.json</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"</span><span class="s2">utf-8</span><span class="s2">"</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span> <span class="n">catalog</span><span class="p">[</span><span class="s2">"</span><span class="s2">schemaVersion</span><span class="s2">"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span><span class="w">
+</span>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"</span><span class="s2">Unsupported source catalog</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="n">module</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">[</span><span class="s2">"</span><span class="s2">source</span><span class="s2">"</span><span class="p">]</span><span class="p">[</span><span class="s2">"</span><span class="s2">module</span><span class="s2">"</span><span class="p">]</span><span class="w">
+</span><span class="n">wanted</span> <span class="o">=</span> <span class="n">module</span> <span class="o">+</span> <span class="s2">"</span><span class="s2">/world/earth/grid</span><span class="s2">"</span><span class="w">
+</span><span class="n">row</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">catalog</span><span class="p">[</span><span class="s2">"</span><span class="s2">packages</span><span class="s2">"</span><span class="p">]</span><span class="w">
+</span>           <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"</span><span class="s2">directory</span><span class="s2">"</span><span class="p">]</span> <span class="o">==</span> <span class="n">wanted</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="n">module</span> <span class="o">+</span> <span class="s2">"</span><span class="s2">/</span><span class="s2">"</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"</span><span class="s2">kind</span><span class="s2">"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"</span><span class="s2">package</span><span class="s2">"</span> <span class="ow">or</span> <span class="n">row</span><span class="p">[</span><span class="s2">"</span><span class="s2">visibility</span><span class="s2">"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"</span><span class="s2">external</span><span class="s2">"</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">row</span><span class="p">[</span><span class="s2">"</span><span class="s2">docs</span><span class="s2">"</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"</span><span class="s2">No public package guide for this entry</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="n">guide</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"</span><span class="s2">docs</span><span class="s2">"</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">pages</span><span class="p">[</span><span class="n">guide</span><span class="p">[</span><span class="s2">"</span><span class="s2">id</span><span class="s2">"</span><span class="p">]</span><span class="p">]</span><span class="p">[</span><span class="s2">"</span><span class="s2">path</span><span class="s2">"</span><span class="p">]</span><span class="p">,</span> <span class="n">guide</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"</span><span class="s2">anchor</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="s2">"</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></code></pre>
+<p>This Python 3.9+ lookup should return the temperature comparison guide and its SOLIII library heading. <code>docs</code> can be null for internal implementation entries. A page can explain a whole family of related packages.</p>
+<p>The catalog describes source, not an installation. A directory named <code>cmd</code> can contain a helper for another program. Check <code>constrainedFiles</code>, <code>goDiscoveryIgnored</code> and the matching source before suggesting a build. The catalog's <code>sourceDigest</code> covers the module definition and inventoried Go files, <strong>not</strong> every asset in a release. It is not a publisher signature. Do not infer a download URL from a module identifier.</p>
+<h2 id="decide-which-operation-is-authorized">Decide which operation is authorized</h2>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Request, First action, Do not substitute">
+<table>
+<thead>
+<tr>
+<th scope="col">Request</th>
+<th scope="col">First action</th>
+<th scope="col">Do not substitute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Can you verify this run?”</td>
+<td>Identify the writer, history name, expected head, digest and rule revision. <a href="../histories/handoff.html">Check the incoming copy</a>.</td>
+<td>A new run, a screenshot or just one branch of a multi-history export.</td>
+</tr>
+<tr>
+<td>“What did it see then?”</td>
+<td>Read the existing history with the appropriate reader. For an installed Catchment history use <code>show --at</code>.</td>
+<td>Advancing the world or overwriting its state.</td>
+</tr>
+<tr>
+<td>“What if it chose differently?”</td>
+<td><a href="../histories/branch-and-compare.html">Fork a comparison</a> at the last unchanged step.</td>
+<td>Editing the journal to change the result.</td>
+</tr>
+<tr>
+<td>“Can I use this in my program?”</td>
+<td><a href="../runtime/interfaces.html">Choose an interface</a> by what must persist and who owns effects.</td>
+<td>Starting a server for an in-memory calculation.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An installed world, a standalone host, an older ledger and a task file are different inputs. If the writer is unknown, <a href="../histories/migrate-and-replay.html">identify the format</a> first. Reading a journal can execute rule code. A request to check a history does not grant permission to compile unknown code, contact a provider or continue a live run.</p>
+<h2 id="interpret-a-command-as-a-stream">Interpret a command as a stream</h2>
+<p>For the <a href="first-run.html">first run</a>, pass <code>--json</code> to <code>origin-world</code> and read one complete JSON object at a time. Preserve the process exit status separately. Do not stop at the first successful row.</p>
+<ol>
+<li><strong>Classify the operation.</strong> A <code>step</code> is progress. When advancing to a target, check for a terminal <code>end</code> with the expected step and reason. A short stream or an <code>error</code> calls for a read of the committed head before any retry.</li>
+<li><strong>Check the record.</strong> For an installed Catchment history, use a separate <code>show</code> process. Require a successful exit and a <code>view</code> with <code>ok: true</code> and <code>verified: true</code>. Compare the whole-history <code>head</code> and <code>digest</code> with the expected values when supplied. For a selected earlier view, also compare <code>step</code> with the requested step.</li>
+<li><strong>Interpret the action.</strong> A verified view can contain <code>state.outcome: &quot;denied&quot;</code>. That is a decision by the world, not a failed read or permission to retry. By contrast, <code>ok: false</code> and <code>code: &quot;invalid&quot;</code> describe a rejected command. Branch on structured fields, not diagnostic wording.</li>
+</ol>
+<p>For HTTP, <a href="../runtime/loopback-http.html">read the entire response</a> even after a successful status. For a native host, use that host's own completion and verification contract. The three cases above are not a universal JSON schema.</p>
+<h2 id="report-the-smallest-useful-evidence">Report the smallest useful evidence</h2>
+<p>Name the implementation, operation, world and history. Report the requested and observed step, the verified head, the digest and the action outcome when relevant. For a comparison, state what changed and what was held constant. Record a mismatch explicitly rather than replacing the expected value with the observed one.</p>
+<p>If a sender provides no independent reference, report that the record <strong>replays locally</strong>, not that it matches the sender's intended result. Keep private paths, raw journals and local access tokens out of a shared summary.</p>
+<p><a href="../index.html">Back to the documentation</a></p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="first-run.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Run a world and check its history</span></a>
+<a class="docs-next" rel="next" href="../histories/branch-and-compare.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Branch and compare Catchment</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A published CO₂ forcing example missed its reference band by about 0.0007 W/m². See what that means and check your own comparison without rounding at the boundary.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>The equation ran. It still missed. | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="limits.css">
+  <script src="../site.js" defer></script>
+  <script src="limits.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="field limits-page" tabindex="-1">
+    <header class="field-open">
+      <a class="field-back" href="index.html">All results</a>
+      <p class="field-kicker">Model checks</p>
+      <h1>The equation ran. It still missed.</h1>
+      <p class="field-lede">The printed inputs give about <strong>1.9443 W/m²</strong> of CO₂ forcing. That is about <strong>0.0007 W/m² below</strong> the lower edge of the published comparison band. A working calculation can reproduce a disagreement.</p>
+      <a class="limits-jump" href="#limits-check">Check your own numbers <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--jump" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.25v14.5m-5.5-5.5 5.5 5.5 5.5-5.5"/>
+</svg></span></a>
+    </header>
+
+    <figure class="field-plate limits-plate">
+      <picture>
+        <source media="(max-width: 540px)" srcset="limits-notebook-small.svg" width="340" height="340">
+        <img src="limits-notebook.svg" width="800" height="400" alt="Two scales centered on their references. The forcing mark falls just left of its allowed band; the freezing mark is far to the right of its band.">
+      </picture>
+      <figcaption>The two scales use different units. The shaded bands are acceptance criteria, not estimates of measurement uncertainty.</figcaption>
+    </figure>
+
+    <section class="field-lab limits-lab" id="limits-check" aria-labelledby="limits-check-heading">
+      <div class="limits-lab-head">
+        <h2 id="limits-check-heading">Does your value land in the band?</h2>
+        <p>Use a value and a reference for the same quantity, in the same unit. Enter the tolerance from your comparison, not one chosen after seeing the difference. The edges of the band count as inside.</p>
+      </div>
+      <noscript><p>The checker needs JavaScript. To do the same check on paper, subtract the reference from the value and compare the absolute difference with the allowed difference. The worked examples below give both bands and both differences.</p></noscript>
+      <div id="limits-tool" hidden>
+        <div class="limits-presets" role="group" aria-label="Load a comparison example">
+          <button type="button" data-limits-example="forcing">CO₂ forcing</button>
+          <button type="button" data-limits-example="freezing">Seawater freezing</button>
+          <button type="button" data-limits-example="edge">Exact edge (practice)</button>
+        </div>
+        <p id="limits-input-source" class="limits-input-source"></p>
+        <form id="limits-form" novalidate aria-describedby="limits-format">
+          <div class="limits-fields">
+            <div>
+              <label for="limits-value">Value to check</label>
+              <input id="limits-value" name="limits-value" autocomplete="off" spellcheck="false" required>
+            </div>
+            <div>
+              <label for="limits-reference">Reference value</label>
+              <input id="limits-reference" name="limits-reference" autocomplete="off" spellcheck="false" required>
+            </div>
+            <div>
+              <label for="limits-tolerance">Allowed difference</label>
+              <input id="limits-tolerance" name="limits-tolerance" autocomplete="off" spellcheck="false" required>
+            </div>
+            <div>
+              <label for="limits-unit">Unit <span>(optional)</span></label>
+              <input id="limits-unit" name="limits-unit" maxlength="16" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <p id="limits-format" class="limits-format">Enter plain numbers: up to 12 digits before the decimal point and up to 12 after it, with no commas, exponents or unit inside the number. The allowed difference must be zero or positive.</p>
+          <div class="limits-actions">
+            <button class="limits-submit" type="submit">Check difference</button>
+            <button type="reset">Restore loaded example</button>
+          </div>
+        </form>
+        <div class="limits-result" id="limits-result" data-limits-state="pending">
+          <p id="limits-verdict" class="limits-verdict" role="status" aria-atomic="true"></p>
+          <div id="limits-plot" class="limits-plot" hidden aria-hidden="true">
+            <svg viewBox="0 0 600 67" preserveAspectRatio="none" focusable="false">
+              <defs>
+                <pattern id="limits-allowed-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+                  <path d="M-1 1 1-1M0 7 7 0M6 8 8 6"></path>
+                </pattern>
+              </defs>
+              <rect id="limits-plot-band" x="300" y="15" width="0" height="32" fill="url(#limits-allowed-hatch)"></rect>
+              <path class="limits-plot-axis" d="M14 39H586 M14 34V44 M586 34V44"></path>
+              <path class="limits-plot-reference" d="M300 10V53"></path>
+              <path id="limits-plot-difference" class="limits-plot-difference" d="M300 56H300"></path>
+              <g id="limits-plot-mark" class="limits-plot-mark" transform="translate(300 0)">
+                <path d="M0 25 11 39 0 53-11 39Z"></path>
+              </g>
+            </svg>
+            <div class="limits-plot-key"><span><i class="limits-key-band"></i> Allowed band</span><span><i class="limits-key-line"></i> Reference</span><span><i class="limits-key-mark"></i> Your value</span></div>
+            <p>The ruler rescales. Read the verdict above for the exact numbers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="field-prose limits-prose" aria-labelledby="limits-forcing-heading">
+      <h2 id="limits-forcing-heading">A close miss in the printed example</h2>
+      <p>The reported CO₂ result is the change in global-mean net radiative forcing relative to a baseline. It is not the radiation arriving at the surface. The comparison uses the published simplified fit and the printed concentrations below. Methane and nitrous oxide are also inputs to the forcing routine; the reported number is the CO₂ component, not the sum of all three.</p>
+      <table class="limits-inputs">
+        <caption>Concentrations in the printed forcing example</caption>
+        <thead><tr><th scope="col">Gas</th><th scope="col">Baseline</th><th scope="col">Comparison</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">CO₂ (ppm)</th><td>278</td><td>399</td></tr>
+          <tr><th scope="row">CH₄ (ppb)</th><td>722</td><td>1,834</td></tr>
+          <tr><th scope="row">N₂O (ppb)</th><td>270</td><td>328</td></tr>
+        </tbody>
+      </table>
+      <dl class="limits-record">
+        <div><dt>Reference</dt><dd>1.95 W/m²</dd></div>
+        <div><dt>Allowed band</dt><dd>1.945–1.955 W/m²</dd></div>
+        <div><dt>Value minus reference</dt><dd>≈ −0.0057 W/m²</dd></div>
+      </dl>
+      <p>Subtract the reference from the output, then compare the magnitude of that error with 0.005 W/m². The displayed digits put the value below the band by about 0.0007 W/m². The source notes that rounding in the printed example might explain the disagreement, but its exact underlying inputs have not been verified. The result does not establish a corrected fit.</p>
+    </section>
+
+    <section class="field-prose limits-prose" aria-labelledby="limits-freezing-heading">
+      <h2 id="limits-freezing-heading">A fixed freezing point, a different kind of miss</h2>
+      <p>The ocean step uses a single freezing point of 271,350 mK. The documented standard-ocean surface comparison uses a TEOS-10 reference of −1.919 °C, represented here as 271,231 mK. This comparison is between a source constant and a stated reference, not a new measurement or a simulation of local seawater.</p>
+      <dl class="limits-record">
+        <div><dt>Reference</dt><dd>271,231 mK</dd></div>
+        <div><dt>Allowed band</dt><dd>271,229–271,233 mK</dd></div>
+        <div><dt>Value minus reference</dt><dd>+119 mK</dd></div>
+      </dl>
+      <p>That is 117 mK above the band. It tells you what the constant does on this comparison, not what freezing point to use at a particular salinity or pressure. A replay can remain repeatable while a constant inside it disagrees with a reference. The two checks answer different questions.</p>
+    </section>
+
+    <aside class="field-source limits-source" aria-labelledby="limits-source-heading">
+      <h2 id="limits-source-heading">Keep enough to repeat the check</h2>
+      <p>For your own check, retain the unrounded output, the inputs that produced it, the reference and its conditions, and the tolerance chosen before comparison. The browser compares the exact decimals you type. It cannot recover digits already rounded away, check the units, verify a reference, or run the native Go calculation.</p>
+      <p><a href="../docs/worlds/model-boundaries.html#reproduce-a-discrepancy-without-replaying-a-globe">Reproduce a discrepancy without replaying a globe</a> gives the native forcing example. In the separate source checkout, <code>docs/reference/earth-equation-findings.md</code> records both comparisons under “Printed CO2 forcing” and “Standard seawater freezing.” The implementations are <code>ForcingRelativeTo</code> in <code>world/earth/heat/profile/gases.go</code> and <code>SalineFreezingMK</code> in <code>world/earth/ocean/wetstep/state.go</code>.</p>
+    </aside>
+
+    <nav class="field-next" aria-label="Continue reading">
+      <a href="rounding.html">What a single rounding can change <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      <a href="index.html">More results</a>
+      <a href="../docs/worlds/model-boundaries.html">Interpret a model check</a>
+    </nav>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

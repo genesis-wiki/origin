@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Compare two solar pep-neutrino flux predictions on one fixed solar profile, then reproduce the comparison from source.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>One Sun, two pep estimates | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="sun.css">
+  <script src="../site.js" defer></script>
+  <script src="sun.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="field sun-field" tabindex="-1">
+    <header class="field-open">
+      <a class="field-back" href="index.html">All results</a>
+      <p class="field-kicker">Solar neutrinos</p>
+      <h1>One Sun, two <em>pep</em> estimates</h1>
+      <div class="sun-intro">
+        <p>On the same solar profile, the Solar Fusion III formula gives <strong>1.084</strong> versus the B23 model’s <strong>1.447</strong> × 10⁸ cm⁻² s⁻¹ at Earth. That is about a quarter lower. Neither number is a measurement.</p>
+        <a href="#sun-compare">Read the gap both ways <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--jump" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.25v14.5m-5.5-5.5 5.5 5.5 5.5-5.5"/>
+</svg></span></a>
+      </div>
+    </header>
+
+    <figure class="field-plate sun-hero">
+      <img src="sun-plate.svg" width="1200" height="600" alt="Copperplate-style illustration of a solar cross-section with a circular magnified view beside it.">
+      <figcaption><strong>Hold the star fixed.</strong> The engraving is schematic, not a map of where the neutrinos are produced.</figcaption>
+    </figure>
+
+    <section class="field-lab sun-compare" id="sun-compare" aria-labelledby="sun-compare-title">
+      <h2 id="sun-compare-title">Which number is the baseline?</h2>
+      <p class="sun-section-lede">B23 supplies the solar profile and its own tabulated pep prediction. Solar Fusion III equation (20) gives a second estimate on that profile by weighting the local pep-to-pp ratio by pp production.</p>
+      <div class="sun-comparison-sheet">
+        <div class="sun-choice-sheet">
+          <fieldset class="sun-choices field-controls" id="sun-choices" hidden>
+            <legend>Set the 100% reference</legend>
+            <label>
+              <input type="radio" name="sun-baseline" value="b23" checked>
+              <span>B23 model</span>
+            </label>
+            <label>
+              <input type="radio" name="sun-baseline" value="eq20">
+              <span>Solar Fusion III equation (20)</span>
+            </label>
+          </fieldset>
+          <p class="sun-choice-note">The gap is always <strong>0.363 × 10⁸ cm⁻² s⁻¹</strong>. What changes is the number you divide it by.</p>
+          <noscript><p class="sun-choice-note">With equation (20) as the reference instead, B23 is 33.5% higher.</p></noscript>
+        </div>
+        <div class="sun-chart" role="group" aria-label="Relative model fluxes" aria-describedby="sun-unit sun-plot-description">
+          <p id="sun-unit" class="sun-unit">Pep flux at Earth · values in × 10⁸ cm⁻² s⁻¹</p>
+          <p id="sun-plot-description" class="sun-unit">Bar lengths relative to B23 (100%).</p>
+          <div class="sun-bar-row">
+            <p><span>B23 model</span><strong id="sun-b23-value" data-flux="1.447">1.447</strong></p>
+            <svg aria-hidden="true" viewBox="0 0 1500 20" preserveAspectRatio="none" focusable="false">
+              <rect class="sun-bar-track" width="1500" height="20"/>
+              <rect id="sun-b23-bar" class="sun-bar-b23" width="1000" height="20"/>
+              <line class="sun-reference-tick" x1="1000" x2="1000" y1="0" y2="20" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="sun-bar-row">
+            <p><span>SF-III · equation (20)</span><strong id="sun-eq20-value" data-flux="1.084">1.084</strong></p>
+            <svg aria-hidden="true" viewBox="0 0 1500 20" preserveAspectRatio="none" focusable="false">
+              <rect class="sun-bar-track" width="1500" height="20"/>
+              <rect id="sun-eq20-bar" class="sun-bar-estimate" width="749.14" height="20"/>
+              <line class="sun-reference-tick" x1="1000" x2="1000" y1="0" y2="20" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="sun-axis" aria-hidden="true"><span>0</span><span>50%</span><span>100%</span><span>150%</span></div>
+          <p class="sun-gap" role="status" aria-atomic="true"><span id="sun-gap-subject">Equation (20) is </span><strong id="sun-gap-value">25.1% lower</strong><span id="sun-gap-object"> than B23.</span></p>
+        </div>
+      </div>
+      <p class="sun-browser-scope">Percentages use the rounded values shown. Changing the reference does not recalculate the star or tell you which prediction is better.</p>
+    </section>
+
+    <section class="field-prose sun-coverage" aria-labelledby="sun-coverage-title">
+      <h2 id="sun-coverage-title">The formula has a temperature range</h2>
+      <p>Only <strong>87.65% of the pp production weight</strong> is strictly between 10 and 16 million kelvin. The full-profile estimate also uses the formula outside that interval.</p>
+      <figure class="sun-weight-figure">
+        <svg aria-hidden="true" viewBox="0 0 10000 28" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <pattern id="sun-hatch" width="220" height="28" patternUnits="userSpaceOnUse">
+              <rect width="220" height="28" fill="#efd9c4"/>
+              <path d="M-220 28L0 0 M0 28L220 0 M220 28L440 0" stroke="#9a482d" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+            </pattern>
+          </defs>
+          <rect class="sun-bar-b23" width="8765" height="28"/>
+          <rect fill="url(#sun-hatch)" x="8765" width="1235" height="28"/>
+        </svg>
+        <figcaption><span><strong>87.65%</strong> within the strict interval</span><span><strong>12.35%</strong> outside or on its boundaries</span></figcaption>
+      </figure>
+      <p>Neither endpoint counts as in range. The report’s in-range flux contribution keeps the full-profile pp weight as its denominator. It is not an in-range-only flux estimate, and the weight split cannot tell you what caused the gap to B23.</p>
+    </section>
+
+    <aside class="field-source sun-source" id="sun-methods" aria-labelledby="sun-reproduce-title">
+      <h2 id="sun-reproduce-title">Reproduce the comparison</h2>
+      <p>From the source root, run the command below. It uses the bundled B23 AAG21 v1.2 profile, with no evolution run or ledger. The command does not accept a replacement profile.</p>
+      <pre><code>go run -mod=readonly ./hosts/solar/cmd/sun pep -json</code></pre>
+      <dl class="sun-report-fields">
+        <div><dt><code>b23_pep_model_flux</code></dt><dd>B23’s tabulated pep prediction.</dd></div>
+        <div><dt><code>sf_iii_eq20_full_profile_pep_flux</code></dt><dd>Equation (20) as printed, integrated over the full profile.</dd></div>
+        <div><dt><code>sf_iii_eq20_bracket_swap_full_profile_pep_flux</code></dt><dd>The same calculation with only the bracket changed.</dd></div>
+        <div><dt><code>pp_weight_fraction_t6_gt_10_lt_16</code></dt><dd>Share of full-profile pp weight strictly in range.</dd></div>
+      </dl>
+      <p>To test sensitivity, compare the two equation (20) fields. The printed factor is <code>1 + 0.02(T₆ − 16)</code>; the alternate is <code>1 + 0.02T₆</code>, where T₆ is in millions of kelvin. The alternate comes closer to B23. That is not a correction or a comparison against observations.</p>
+      <p><strong>Method and data:</strong> <a href="https://arxiv.org/html/2405.06470v2" rel="noreferrer noopener">Solar Fusion III, equation (20) (online)</a>; <a href="https://zenodo.org/records/10822316" rel="noreferrer noopener">B23 AAG21 v1.2 (online)</a>, by Yago Herrera and Aldo Serenelli, under CC BY 4.0. The page uses rounded results, not the source tables. The code and full credits are in <code>world/solar/star/pep_comparison.go</code> and <code>world/solar/sf3/data/README.md</code> in the source checkout.</p>
+    </aside>
+
+    <nav class="field-next" aria-label="Continue reading">
+      <a href="temperature.html">How weighting changes a temperature comparison <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      <a href="index.html">More results</a>
+      <a href="../docs/worlds/solar.html#use-or-compare-the-embedded-reference-data">Solar model guide</a>
+    </nav>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose how to run compiled resident offers before the first provider call, then preserve the right evidence for continuing on another machine.">
+  <title>Installation and call budgeting · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="installation-and-callbudget.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="installation-and-callbudget.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="interfaces.html">Runtime interfaces</a></li>
+<li><a href="cli.html">World CLI</a></li>
+<li><a href="loopback-http.html">Loopback HTTP</a></li>
+<li><a href="bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="installation-and-callbudget.html" aria-current="page">Installation and call budgeting</a></li>
+<li><a href="composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#decide-before-initializing-a-provider">Decide before initializing a provider</a></li>
+<li class="docs-toc-depth-2"><a href="#check-the-host-platform">Check the host platform</a></li>
+<li class="docs-toc-depth-2"><a href="#plan-and-reopen-ordinary-installations">Plan and reopen ordinary installations</a></li>
+<li class="docs-toc-depth-2"><a href="#enroll-the-guarded-world-and-save-p0">Enroll the guarded world and save P0</a></li>
+<li class="docs-toc-depth-2"><a href="#move-and-resume-with-a-retained-position">Move and resume with a retained position</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Interfaces</li><li aria-current="page">Installation and call budgeting</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="installation-and-call-budgeting">Installation and call budgeting</h1>
+<p>Choose how to run compiled resident offers before the first provider call, then preserve the right evidence for continuing on another machine.</p>
+<h2 id="decide-before-initializing-a-provider">Decide before initializing a provider</h2>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: If you need, Choose, Keep independently">
+<table>
+<thead>
+<tr>
+<th scope="col">If you need</th>
+<th scope="col">Choose</th>
+<th scope="col">Keep independently</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A plan selecting one or more compiled offers and verified progress through each world</td>
+<td><code>installation.InstallationCatalog.RunPlanned</code></td>
+<td>Every instance's <code>OperatorCut</code>, plus the same plan and compatible compiled offers</td>
+</tr>
+<tr>
+<td>To check world progress <strong>and</strong> a provider-entry ledger when a supported fresh world is restored</td>
+<td>Separate <code>installation/callbudget</code> enrollment</td>
+<td>The initial <code>Position</code> (P0), each confirmed successor, and any separately observed <code>WorkReceipt</code> values</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>RunPlanned</code> and direct supervision do not automatically count provider calls. <code>ExpectedCuts</code> checks local world progress; it cannot prove whether a provider was contacted. A budget counts synchronous provider <strong>entries</strong> at this boundary, not tokens, money, or upstream requests. It cannot see calls made in device setup or internal retries, cannot reconstruct earlier calls, and is not an exactly-once guarantee. If guard evidence matters, choose it before any setup that might contact the provider.</p>
+<p>The guard is for a fresh, static supervised world: a fixed roster, synchronous providers, no operating services, and no work grants. It is not a converter for an ordinary installed plan or an add-on for plans with unsupported features. For working offline examples of both paths, use <a href="composition-and-handoff.html#compose-separate-authors-locally">the resident composer</a>; the example guard handles one new static METRON installation, not a multi-domain plan.</p>
+<h2 id="check-the-host-platform">Check the host platform</h2>
+<p>Run, inspect, and resume an installation on Windows or non-Android Linux, on a local filesystem that supports native journal ownership. This applies to <code>RunPlanned</code> and <code>InspectPlanned</code> and to the guarded <code>CapturePosition</code>, <code>VerifyHandoff</code>, and <code>AdvanceFrom</code> paths. Even a read-only supervised inspection recovers the world journal on a staging copy to verify its contents.</p>
+<p>The Chronos backend reports <code>ErrJournalOwnershipUnsupported</code> where native ownership is unavailable; installation and inspection errors can wrap or report that failure. Do not infer corruption from this platform failure or bypass custody. Use a supported host and the retained evidence. <code>ExplainPlanned</code> does not open a store, and <a href="composition-and-handoff.html#verify-and-use-the-received-module">verifying a source ZIP</a> does not verify an installation.</p>
+<h2 id="plan-and-reopen-ordinary-installations">Plan and reopen ordinary installations</h2>
+<p>In the Go module, import <code>github.com/origin-realm/origin/installation</code>. An <code>InstallationOffer</code> has a world, resident profile, device profile, version, allowed phase range, <code>Assemble</code> function, and <code>Provider</code> factory. <code>Assemble</code> returns a fresh hosted realm and static supervision configuration without opening stores or contacting a provider. The <code>Provider</code> factory returns a fresh inert device for a configured <code>SelfID</code> and does not activate it. Change the offer version when behavior changes; a structural seal does not identify Go closures or external services.</p>
+<ol>
+<li>Use <code>installation.NewInstallationCatalog(offers...)</code> to register the compatible compiled offers. Pass an <code>origin-resident-installation/1</code> JSON document to <code>catalog.ExplainPlanned(document)</code> before using storage. Its <code>domains</code> array contains <code>instance</code>, <code>run_id</code>, <code>world</code>, <code>resident_profile</code>, <code>device_profile</code>, and <code>phase_limit</code> for each domain. A changed device name in the plan cannot register or execute a new implementation.</li>
+<li>Start with a dedicated absent or empty local directory and call <code>catalog.RunPlanned(ctx, directory, document, installation.PlannedOptions{CompletedCut: 1})</code>. The target counts <strong>completed phases per domain</strong>, not additional work. Go's zero value means the domain's plan limit, not a dry run. Retain every result <code>Cut</code> keyed by <code>Instance</code> outside the installation. An ordinary output has <code>manifest_digest</code> and <code>domains</code>, whose entries include <code>completed_phases</code>, <code>new_phases</code>, and <code>cut</code>.</li>
+<li>Use the same catalog, document and installation to continue. Supply the retained map as <code>ExpectedCuts</code> and the next absolute <code>CompletedCut</code>. The entire set must match before any domain advances. Without it an older self-consistent installation can look valid. Device factories may run even if no world advances; they are not read-only inspection.</li>
+<li>To inspect without creating devices or advancing, call <code>catalog.InspectPlanned(ctx, directory, document, supervision.OperatorAccess{})</code>. It checks the manifest and takes temporary local custody; ordinary inspection excludes private material. Do not treat <code>OperatorAccess</code> as user authentication.</li>
+</ol>
+<p>The domains advance in order, not in a transaction. A failed run or a failed save of the cut file can leave a verified earlier advance or an unauditable boundary. Inspect deliberately before retrying, and keep the previous independent cuts. If the installed manifest disagrees, match the original offer versions, plan and configuration or start a separate new installation; the library will not rewrite the old manifest. Do not remove a retained owner's sentinel or work around an unauditable cut.</p>
+<h2 id="enroll-the-guarded-world-and-save-p0">Enroll the guarded world and save P0</h2>
+<p>For an existing caller-owned Go operator, import <code>github.com/origin-realm/origin/installation/callbudget</code> and use the following sequence. Use ordinary local directories and one active writer; keep the independent records out of both stores and out of any restore operation that can roll both stores back together.</p>
+<ol>
+<li>Construct the same typed configuration and authorized <code>supervision.OperatorBinding</code> with <code>supervision.BindOperator</code>. Create the fresh world with <code>binding.Create(ctx, worldDir)</code>. Read <code>status, err := session.Status()</code>, check the error, retain <code>status.Cut</code>, and close the enrollment session.</li>
+<li>Call <code>callbudget.Create(budgetDir, binding, config, limit)</code> with a new, absent budget directory outside the world and a limit in provider entries. Use that returned handle with <code>ledger.CapturePosition(ctx, binding, worldDir, initialCut)</code>.</li>
+<li>Store the returned position as P0 outside both directories before preparing providers. The position contains <code>pin</code>, <code>ledger_digest</code>, <code>world_cut</code> and <code>resident_roster</code>; the pin alone does not identify progress. Do not use <code>CapturePosition</code> to manufacture a replacement for handoff evidence that was not retained.</li>
+</ol>
+<h2 id="move-and-resume-with-a-retained-position">Move and resume with a retained position</h2>
+<p>Stop the writer. Copy the world and ledger together at a clean phase boundary; give the receiver the latest position from the independent record, any independent receipts, and the compatible compiled configuration and offer. The receiving machine must not regenerate the expected position from the copy.</p>
+<ol>
+<li>With the rebuilt binding, call <code>callbudget.Open(budgetDir, retained.Pin)</code> and <code>ledger.VerifyHandoff(ctx, binding, worldDir, retained, receipts...)</code> before setting up any provider. A successful verification reads evidence; it does not invoke providers or reserve the next phase.</li>
+<li>Supply ready synchronous providers keyed by <code>spec.SelfID</code> as <code>map[spec.SelfID]oracle.Oracle</code>. Pass them to <code>ledger.AdvanceFrom(ctx, binding, worldDir, retained, providers, receipts...)</code>. It repeats the checks and advances at most one phase. A missing or nil roster device is refused before phase preparation and does not charge a call; correct the placement, not the retained position. A completed configuration needs no providers.</li>
+<li>After successful advancement, retain the returned next position as a new record. A verified completed phase has <code>progress.Completed == 1</code> and <code>progress.Replayed == true</code>; success at an already complete configuration can return the existing position without running a new phase.</li>
+</ol>
+<p>A matched old pair and old position may still verify if nothing newer survives. An independently retained newer position rejects the older pair; a newer receipt may contradict an old copy, but cannot prove a missing result. If the records conflict, the next phase would exhaust the limit, or a charged call has no verified local result, stop advancing and keep all stores and observations. Do not re-enroll the same world, select an older P0, resend a charge, or interpret an empty next-position file as success. <code>AdvanceNext</code> and bare-ticket <code>Reconcile</code> are not the position-checked handoff procedure.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="bridge-and-abi.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Bridge and ABI boundaries</span></a>
+<a class="docs-next" rel="next" href="composition-and-handoff.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Resident composition and source handoff</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

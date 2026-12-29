@@ -1,0 +1,37 @@
+ORIGIN  /  Site credits and included software
+
+The site is self-contained. Opening a guide, trying a rule, checking a
+comparison or playing the silent film does not require a remote service.
+GitHub and the two references in the solar study are links to other sites.
+
+Illustrations and film
+
+The harbor, field illustrations, chapter emblems and action marks are
+original drawings for ORIGIN. The winter engraving illustrates a setting,
+not an observed landscape. For the actual inputs, read the study caption.
+Where a chart uses earlier published figures, its article distinguishes
+those figures from a new simulation. The solar article credits the authors
+of the model data and identifies the equation used in the comparison.
+
+The order-queue film and poster illustrate a fixed comparison: shipping
+up to three or five orders per shift. The silent MP4 is a rendered work.
+It does not contain the animation tools. The site source includes the
+composition, its checks and rendering instructions in parts/motion/.
+Remotion 4.0.540, React, resvg, PyAV, Pillow and the encoding toolchain
+are build tools with their own terms. They are not needed to watch the film.
+
+Fonts
+
+Instrument Sans and Newsreader are included as local web fonts.
+Their copyright notices and the SIL Open Font License are in:
+  type/InstrumentSans-OFL.txt
+  type/Newsreader-OFL.txt
+
+Local rule evaluator
+
+The file rule/rule-glass/origin-preview.js contains the evaluator,
+the Go runtime and go.starlark.net. The full ORIGIN MIT notice,
+the Go and Starlark redistribution notices, and build input hashes
+are in its opening comment. Preserve the entire file, including that
+comment. The corresponding build entry is cmd/origin-world/previewkit/
+in the ORIGIN software source. The site source alone is not the Go tree.

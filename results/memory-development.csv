@@ -1,0 +1,5 @@
+profile,baseline_reserve_unit_moments,adaptive_reserve_unit_moments,adaptive_minus_baseline_reserve_unit_moments
+current,21,25,4
+shifted,32,32,0
+clustered,30,30,0
+sparse,15,14,-1

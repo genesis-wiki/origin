@@ -1,0 +1,317 @@
+.winter-page {
+  --winter-fire: #9a3f25;
+  --winter-frost: #e6ece3;
+}
+
+.winter-open-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 3vw, 2.5rem);
+  grid-column: 1 / -1;
+  align-items: center;
+  margin-block-start: clamp(.45rem, 1.2vw, .95rem);
+}
+
+.winter-open-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-block-size: 44px;
+  color: var(--sea);
+  font-size: .93rem;
+  font-weight: 650;
+  text-underline-offset: .23em;
+}
+
+.winter-open-links a:hover {
+  color: var(--winter-fire);
+}
+
+.winter-figure {
+  margin-block-end: clamp(2.2rem, 4.8vw, 4rem);
+}
+
+.winter-figure > figcaption {
+  display: grid;
+  gap: .65rem;
+}
+
+.winter-forcing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem clamp(1.2rem, 4vw, 3rem);
+  margin: 0;
+}
+
+.winter-forcing dt {
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.winter-forcing dd {
+  margin: .08rem 0 0;
+  color: var(--field-ink);
+  font: 600 1rem/1.3 var(--sans);
+}
+
+.winter-forcing dd span {
+  color: var(--muted);
+  font: 450 .78rem/1.3 var(--sans);
+}
+
+.winter-deck,
+.winter-limit {
+  max-inline-size: 68ch;
+  margin: 0 0 1.4rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.winter-limit {
+  margin: 1rem 0 0;
+  font-size: .91rem;
+}
+
+.winter-switch {
+  min-inline-size: 0;
+  margin: 0 0 .8rem;
+  padding: 0;
+  border: 0;
+}
+
+.winter-switch legend {
+  margin-block-end: .45rem;
+  padding: 0;
+  font-size: .83rem;
+  font-weight: 620;
+}
+
+.winter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.winter-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 44px;
+  padding: .6rem .8rem;
+  border: 1px solid var(--line);
+  color: var(--field-ink);
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 550;
+}
+
+.winter-options label:hover {
+  border-color: var(--field-ink);
+}
+
+.winter-options label:has(input:checked) {
+  border-color: var(--field-ink);
+  background: var(--winter-frost);
+}
+
+.winter-options input {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+  margin: 0;
+  accent-color: var(--field-ink);
+}
+
+.winter-branches {
+  border-block-start: 1px solid var(--field-ink);
+}
+
+.winter-branch {
+  --winter-path-ink: var(--sea);
+  display: grid;
+  align-items: start;
+  gap: .95rem;
+  min-inline-size: 0;
+  padding-block: clamp(1.1rem, 2.75vw, 2rem);
+  border-block-end: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.winter-shadow {
+  --winter-path-ink: var(--winter-fire);
+}
+
+.winter-branch-kind,
+.winter-moment {
+  margin: 0 0 .32rem;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.winter-branch h3,
+.winter-fate {
+  margin: 0;
+  font: 520 clamp(1.45rem, 1.2rem + .8vw, 2rem)/1.07 var(--serif);
+  text-wrap: balance;
+}
+
+.winter-branch-end {
+  border-inline-start: 2px solid var(--winter-path-ink);
+  padding-inline-start: .8rem;
+}
+
+.winter-path {
+  display: grid;
+  grid-template-columns: auto minmax(1rem, 1fr) auto;
+  align-items: center;
+  gap: .58rem;
+  max-inline-size: 24rem;
+  margin: .4rem 0 .45rem;
+  font-size: .94rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.winter-path-mark {
+  position: relative;
+  display: block;
+  height: 1rem;
+  color: var(--winter-path-ink);
+}
+
+.winter-path-mark::before,
+.winter-path-mark::after {
+  position: absolute;
+  top: 50%;
+  height: 0;
+  border-block-start: 1px solid currentColor;
+  content: "";
+}
+
+.winter-path-mark::before {
+  inset-inline: 0 1px;
+}
+
+.winter-path-mark > span {
+  position: absolute;
+  inset-inline-end: 1px;
+  top: calc(50% - .2rem);
+  width: .41rem;
+  height: .41rem;
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.winter-shadow .winter-path-mark::before {
+  inset-inline-end: 57%;
+}
+
+.winter-shadow .winter-path-mark::after {
+  inset-inline: 57% 1px;
+}
+
+.winter-path-note {
+  max-inline-size: 48ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: .93rem;
+  line-height: 1.45;
+}
+
+.winter-evidence-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-block-size: 44px;
+  color: var(--sea);
+  font-size: .93rem;
+  font-weight: 630;
+  text-underline-offset: .23em;
+}
+
+.winter-evidence-link:hover {
+  color: var(--winter-fire);
+}
+
+@media (min-width: 48rem) {
+  .winter-branch {
+    grid-template-columns: minmax(8rem, .9fr) minmax(0, 1.9fr) minmax(9rem, 1fr);
+    gap: clamp(.95rem, 2.55vw, 2.25rem);
+  }
+}
+
+.winter-input {
+  margin-block: .5rem .8rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.winter-input summary {
+  min-block-size: 44px;
+  padding: .65rem 0;
+  color: var(--sea);
+  font: 630 1rem/1.45 var(--sans);
+  cursor: pointer;
+}
+
+.winter-input pre {
+  margin-block: 0 1rem;
+}
+
+.winter-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 60rem) {
+  .winter-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 3.8fr) minmax(12rem, 1fr);
+  }
+
+  .winter-figure > figcaption {
+    align-content: center;
+    gap: 1rem;
+    padding-inline: clamp(1rem, 2.15vw, 2rem);
+    border-block-start: 0;
+    background: #ede7d9;
+  }
+
+  .winter-forcing {
+    display: grid;
+    gap: .7rem;
+  }
+
+  .winter-forcing div + div {
+    border-block-start: 1px solid var(--line);
+    padding-block-start: .6rem;
+  }
+
+  .winter-forcing dd span {
+    display: block;
+    margin-block-start: .15rem;
+  }
+}
+
+@media print {
+  .winter-page .winter-open-links,
+  .winter-page .winter-switch {
+    display: none;
+  }
+
+  .winter-page .winter-branches > .winter-branch[hidden] {
+    display: grid !important;
+  }
+
+  .winter-branch {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Change a cistern&#x27;s inflow on a branch, compare both resulting histories, and give another reader the rule files needed to replay it.">
+  <title>Edit a Starlark rule · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="edit-a-task.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="edit-a-task.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="choose.html">Choose how to change a world</a></li>
+<li><a href="edit-a-task.html" aria-current="page">Edit a Starlark rule</a></li>
+<li><a href="build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#start-in-an-empty-directory">Start in an empty directory</a></li>
+<li class="docs-toc-depth-3"><a href="#with-a-trusted-executable">With a trusted executable</a></li>
+<li class="docs-toc-depth-3"><a href="#with-a-full-source-checkout-instead">With a full source checkout instead</a></li>
+<li class="docs-toc-depth-2"><a href="#run-the-original-rule">Run the original rule</a></li>
+<li class="docs-toc-depth-2"><a href="#change-the-law-from-a-verified-cut">Change the law from a verified cut</a></li>
+<li class="docs-toc-depth-2"><a href="#read-the-two-outcomes-at-the-same-step">Read the two outcomes at the same step</a></li>
+<li class="docs-toc-depth-2"><a href="#send-the-branch-and-the-rules-that-make-it-replayable">Send the branch and the rules that make it replayable</a></li>
+<li class="docs-toc-depth-2"><a href="#verify-the-bundle-on-another-machine">Verify the bundle on another machine</a></li>
+<li class="docs-toc-depth-3"><a href="#optional-advance-a-separate-copy">Optional: advance a separate copy</a></li>
+<li class="docs-toc-depth-2"><a href="#compare-and-carry-both-futures-together">Compare and carry both futures together</a></li>
+<li class="docs-toc-depth-3"><a href="#verify-both-futures-after-transfer">Verify both futures after transfer</a></li>
+<li class="docs-toc-depth-2"><a href="#preview-the-rules-in-a-local-browser-page">Preview the rules in a local browser page</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>World design</li><li aria-current="page">Edit a Starlark rule</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="edit-a-starlark-rule">Edit a Starlark rule</h1>
+<p>Change a cistern's inflow on a branch, compare both resulting histories, and give another reader the rule files needed to replay it.</p>
+<h2 id="start-in-an-empty-directory">Start in an empty directory</h2>
+<p>Use PowerShell 7.3+ on Windows or Linux. Start a new session; you do not need a previous Catchment run. Use a local path without symlinks or junctions. If your system's temporary directory does not qualify, substitute a suitable absolute local path for <code>$work</code>.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$PSNativeCommandArgumentPassing</span> <span class="p">=</span> <span class="s1">'Standard'</span>
+<span class="nv">$work</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="p">(</span><span class="no">[IO.Path]</span><span class="p">:</span><span class="p">:</span><span class="n">GetTempPath</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="p">(</span><span class="s1">'origin-task-'</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">:</span><span class="p">:</span><span class="n">NewGuid</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'N'</span><span class="p">)</span><span class="p">)</span>
+<span class="nv">$null</span> <span class="p">=</span> <span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$work</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="nv">$library</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="s1">'histories'</span>
+<span class="nv">$original</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="s1">'original.star'</span>
+</code></pre>
+<p>Choose <strong>one</strong> way to create <code>original.star</code>:</p>
+<h3 id="with-a-trusted-executable">With a trusted executable</h3>
+<p>Run this from any directory. Enter the full path to your compatible <code>origin-world</code> executable, without surrounding quotes. This writes the rule directly into the new workspace; no source checkout or Go installation is needed.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$bin</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Item</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Read-Host</span> <span class="s1">'Full path to trusted origin-world executable'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span><span class="p">)</span><span class="p">.</span><span class="n">FullName</span>
+<span class="nv">$rule</span> <span class="p">=</span> <span class="sh">@'
+# origin-world: task-v1
+
+def advance(frame):
+    inflow = 1
+    phase = frame["phase"]
+    if phase == "initial":
+        stored = 0
+    else:
+        stored = frame["state"]["stored"]
+        if phase == "step":
+            stored = stored + inflow
+    return {
+        "state": {"stored": stored},
+        "view": {"stored": stored},
+        "actions": ["tick"],
+        "done": False,
+    }
+'@</span>
+<span class="nb">Set-Content</span> <span class="n">-LiteralPath</span> <span class="nv">$original</span> <span class="n">-Value</span> <span class="nv">$rule</span> <span class="n">-Encoding</span> <span class="n">utf8NoBOM</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</code></pre>
+<h3 id="with-a-full-source-checkout-instead">With a full source checkout instead</h3>
+<p>Start at the module root, next to <code>go.mod</code>. Use Go 1.23 or later (reference toolchain 1.26.7). The example at <code>docs/extend/task-v1-cistern.star</code> is supplied in source; the Windows executable does <strong>not</strong> include this template.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$name</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$IsWindows</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'origin-world.exe'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">'origin-world'</span> <span class="p">}</span>
+<span class="nv">$bin</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="nv">$name</span>
+<span class="n">go</span> <span class="n">-C</span> <span class="n">cmd</span><span class="p">/</span><span class="n">origin</span><span class="n">-world</span> <span class="n">build</span> <span class="n">-mod</span><span class="p">=</span><span class="n">readonly</span> <span class="n">-trimpath</span> <span class="n">-buildvcs</span><span class="p">=</span><span class="n">false</span> <span class="n">-o</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">bin</span><span class="s2">"</span> <span class="p">.</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'origin-world build failed'</span> <span class="p">}</span>
+<span class="nb">Copy-Item</span> <span class="n">-LiteralPath</span> <span class="s1">'./docs/extend/task-v1-cistern.star'</span> <span class="n">-Destination</span> <span class="nv">$original</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</code></pre>
+<h2 id="run-the-original-rule">Run the original rule</h2>
+<p>Both routes now have <code>$bin</code> and <code>$original</code> set. Read <code>original.star</code> before running it. The file is UTF-8 without a byte-order mark; the first line must be exactly <code># origin-world: task-v1</code>. In <code>advance(frame)</code>, this rule initializes the stock to zero, increments it by <code>inflow</code> on <code>step</code> and preserves it on <code>fork</code>. Keep that distinction when writing your own rule, or the fork itself could introduce the difference you meant to test after it.</p>
+<p>The frame carries <code>phase</code>, <code>step</code>, previous <code>state</code>, <code>action</code> and <code>data</code>. Return JSON-compatible <code>state</code> and <code>view</code> objects, a list of unique action names, and a Boolean <code>done</code>. Supply an empty action list only when done. This rule offers <code>tick</code>, the action the host tries when no input is given. The evaluator is bounded Starlark; it does not give rules file, network or model access.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="k">function</span> <span class="nb">Invoke-TaskWorld</span> <span class="p">{</span>
+    <span class="nv">$lines</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="nv">@args</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="p">(</span><span class="nv">$lines</span> <span class="n">-join</span> <span class="no">[Environment]</span><span class="p">:</span><span class="p">:</span><span class="n">NewLine</span><span class="p">)</span> <span class="p">}</span>
+    <span class="nv">$lines</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nb">ConvertFrom-Json</span> <span class="n">-InputObject</span> <span class="nv">$_</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$world</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-TaskWorld</span> <span class="n">list</span> <span class="p">-</span><span class="n">-root</span> <span class="nv">$library</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-rule</span> <span class="nv">$original</span><span class="p">)</span><span class="p">.</span><span class="n">worlds</span><span class="p">[</span><span class="n">0</span><span class="p">]</span><span class="p">.</span><span class="n">id</span>
+<span class="nv">$parent</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="s1">'--root'</span><span class="p">,</span> <span class="nv">$library</span><span class="p">,</span> <span class="s1">'--world'</span><span class="p">,</span> <span class="nv">$world</span><span class="p">,</span> <span class="s1">'--history'</span><span class="p">,</span> <span class="s1">'main'</span><span class="p">,</span> <span class="s1">'--trusted-rule'</span><span class="p">,</span> <span class="nv">$original</span><span class="p">)</span>
+<span class="nb">Invoke-TaskWorld</span> <span class="n">run</span> <span class="nv">@parent</span> <span class="p">-</span><span class="n">-to</span> <span class="n">2</span>
+<span class="nv">$before</span> <span class="p">=</span> <span class="nb">Invoke-TaskWorld</span> <span class="n">verify</span> <span class="nv">@parent</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$before</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$before</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">2</span> <span class="o">-or</span> <span class="nv">$before</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span> <span class="o">-ne</span> <span class="n">2</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'Expected the original rule to store two units at head 2'</span>
+<span class="p">}</span>
+</code></pre>
+<p>The world ID comes from the catalogue, not from the filename.</p>
+<h2 id="change-the-law-from-a-verified-cut">Change the law from a verified cut</h2>
+<p>Write a second file that changes only <code>inflow = 1</code> to <code>inflow = 3</code>. Even a comment or line-ending edit changes rule identity. Leave <code>original.star</code> and its history alone.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$changed</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="s1">'wider.star'</span>
+<span class="nv">$source</span> <span class="p">=</span> <span class="no">[IO.File]</span><span class="p">:</span><span class="p">:</span><span class="n">ReadAllText</span><span class="p">(</span><span class="nv">$original</span><span class="p">)</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$source</span><span class="p">.</span><span class="n">Contains</span><span class="p">(</span><span class="s1">'inflow = 1'</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Original rule has no inflow to replace'</span> <span class="p">}</span>
+<span class="no">[IO.File]</span><span class="p">:</span><span class="p">:</span><span class="n">WriteAllText</span><span class="p">(</span><span class="nv">$changed</span><span class="p">,</span> <span class="nv">$source</span><span class="p">.</span><span class="n">Replace</span><span class="p">(</span><span class="s1">'inflow = 1'</span><span class="p">,</span> <span class="s1">'inflow = 3'</span><span class="p">)</span><span class="p">,</span> <span class="no">[Text.UTF8Encoding]</span><span class="p">:</span><span class="p">:</span><span class="n">new</span><span class="p">(</span><span class="nv">$false</span><span class="p">)</span><span class="p">)</span>
+<span class="nv">$law</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Invoke-TaskWorld</span> <span class="n">list</span> <span class="p">-</span><span class="n">-root</span> <span class="nv">$library</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-rule</span> <span class="nv">$changed</span><span class="p">)</span><span class="p">.</span><span class="n">worlds</span><span class="p">[</span><span class="n">0</span><span class="p">]</span><span class="p">.</span><span class="n">id</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$law</span> <span class="o">-or</span> <span class="nv">$law</span> <span class="o">-eq</span> <span class="nv">$world</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Expected a different law ID'</span> <span class="p">}</span>
+<span class="nv">$change</span> <span class="p">=</span> <span class="p">@</span><span class="p">{</span> <span class="n">law</span> <span class="p">=</span> <span class="nv">$law</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Compress</span>
+
+<span class="nv">$cut</span> <span class="p">=</span> <span class="nb">Invoke-TaskWorld</span> <span class="n">fork</span> <span class="nv">@parent</span> <span class="p">-</span><span class="n">-at</span> <span class="n">2</span> <span class="p">-</span><span class="n">-name</span> <span class="n">wide</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-fork</span> <span class="nv">$changed</span> <span class="p">-</span><span class="n">-change</span> <span class="nv">$change</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$cut</span><span class="p">.</span><span class="n">parent_digest</span> <span class="o">-ne</span> <span class="nv">$before</span><span class="p">.</span><span class="n">digest</span> <span class="o">-or</span> <span class="nv">$cut</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span> <span class="o">-ne</span> <span class="n">2</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'The branch does not inherit the intended cut'</span>
+<span class="p">}</span>
+<span class="nv">$child</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="s1">'--root'</span><span class="p">,</span> <span class="nv">$library</span><span class="p">,</span> <span class="s1">'--world'</span><span class="p">,</span> <span class="nv">$world</span><span class="p">,</span> <span class="s1">'--history'</span><span class="p">,</span> <span class="s1">'wide'</span><span class="p">,</span>
+           <span class="s1">'--trusted-rule'</span><span class="p">,</span> <span class="nv">$original</span><span class="p">,</span> <span class="s1">'--trusted-fork'</span><span class="p">,</span> <span class="nv">$changed</span><span class="p">)</span>
+<span class="nb">Invoke-TaskWorld</span> <span class="n">run</span> <span class="nv">@child</span> <span class="p">-</span><span class="n">-to</span> <span class="n">3</span>
+<span class="nv">$wider</span> <span class="p">=</span> <span class="nb">Invoke-TaskWorld</span> <span class="n">verify</span> <span class="nv">@child</span>
+<span class="nv">$parentAfter</span> <span class="p">=</span> <span class="nb">Invoke-TaskWorld</span> <span class="n">verify</span> <span class="nv">@parent</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$wider</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$wider</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">3</span> <span class="o">-or</span> <span class="nv">$wider</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span> <span class="o">-ne</span> <span class="n">5</span> <span class="o">-or</span>
+    <span class="o">-not</span> <span class="nv">$parentAfter</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$parentAfter</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">2</span> <span class="o">-or</span> <span class="nv">$parentAfter</span><span class="p">.</span><span class="n">digest</span> <span class="o">-ne</span> <span class="nv">$before</span><span class="p">.</span><span class="n">digest</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'Expected five units in wide and no change to main'</span>
+<span class="p">}</span>
+</code></pre>
+<p>The original ID stays in <code>--world</code>. The edited rule's ID appears in <code>--change</code>; <code>--trusted-fork</code> selects the actual source bytes for that successor. This fork mode does not accept <code>--seen-parent</code>. Use a fresh library with no other writers. The <code>parent_digest</code> check is <strong>after</strong> the fork, so do not continue a child that fails it. A catalogued rule ID alone does not specify which saved cut to use.</p>
+<h2 id="read-the-two-outcomes-at-the-same-step">Read the two outcomes at the same step</h2>
+<p>Make an unchanged-law control as a child at step 2, setting no new law. This keeps <code>main</code> at the cut you verified.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nb">Invoke-TaskWorld</span> <span class="n">fork</span> <span class="nv">@parent</span> <span class="p">-</span><span class="n">-at</span> <span class="n">2</span> <span class="p">-</span><span class="n">-name</span> <span class="n">same</span><span class="n">-law</span>
+<span class="nv">$control</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="s1">'--root'</span><span class="p">,</span> <span class="nv">$library</span><span class="p">,</span> <span class="s1">'--world'</span><span class="p">,</span> <span class="nv">$world</span><span class="p">,</span> <span class="s1">'--history'</span><span class="p">,</span> <span class="s1">'same-law'</span><span class="p">,</span> <span class="s1">'--trusted-rule'</span><span class="p">,</span> <span class="nv">$original</span><span class="p">)</span>
+<span class="nb">Invoke-TaskWorld</span> <span class="n">run</span> <span class="nv">@control</span> <span class="p">-</span><span class="n">-to</span> <span class="n">3</span>
+<span class="nv">$same</span> <span class="p">=</span> <span class="nb">Invoke-TaskWorld</span> <span class="n">verify</span> <span class="nv">@control</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$same</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$same</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">3</span> <span class="o">-or</span> <span class="nv">$same</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span> <span class="o">-ne</span> <span class="n">3</span> <span class="o">-or</span>
+    <span class="nv">$wider</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span> <span class="p">-</span> <span class="nv">$same</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span> <span class="o">-ne</span> <span class="n">2</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'Expected three units in the control and a two-unit difference'</span>
+<span class="p">}</span>
+<span class="nv">$same</span><span class="p">,</span> <span class="nv">$wider</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">history</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="p">@</span><span class="p">{</span><span class="n">Name</span><span class="p">=</span><span class="s1">'stored'</span><span class="p">;</span> <span class="n">Expression</span><span class="p">=</span><span class="p">{</span><span class="nv">$_</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span><span class="p">}</span><span class="p">}</span><span class="p">,</span> <span class="n">digest</span>
+</code></pre>
+<p>Both children start with 2 units, then one gains 1 and the other gains 3. Comparing verified views at the same step is enough to test this one edit. It does not establish conservation or validate a model of real water flow.</p>
+<p>As a negative check, select the same branch without its successor source:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="p">{</span>
+    <span class="nv">$PSNativeCommandUseErrorActionPreference</span> <span class="p">=</span> <span class="nv">$false</span>
+    <span class="nv">$refusal</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">verify</span> <span class="p">-</span><span class="n">-root</span> <span class="nv">$library</span> <span class="p">-</span><span class="n">-world</span> <span class="nv">$world</span> <span class="p">-</span><span class="n">-history</span> <span class="n">wide</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-rule</span> <span class="nv">$original</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">1</span> <span class="o">-or</span> <span class="nv">$refusal</span><span class="p">.</span><span class="n">ok</span> <span class="o">-ne</span> <span class="nv">$false</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Expected a verification error'</span> <span class="p">}</span>
+    <span class="nv">$refusal</span><span class="p">.</span><span class="n">message</span>
+<span class="p">}</span>
+</code></pre>
+<p>Read the printed <code>message</code> yourself. The check passes only if <code>wide</code> first verified with both sources and the error now identifies the required successor rule (the law ID in <code>$law</code>, normally in a message about <code>--trusted-fork</code>). Exit 1 and <code>ok: false</code> are generic and do not establish why replay failed. An unrelated error does not confirm the dependency; if verification succeeds without the successor, it contradicts the check. In either case, investigate before carrying the branch. Selecting the edited rule alone selects a new world ID, not an update of <code>main</code>.</p>
+<h2 id="send-the-branch-and-the-rules-that-make-it-replayable">Send the branch and the rules that make it replayable</h2>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$destination</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="s1">'cistern-handoff'</span>
+<span class="nv">$carried</span> <span class="p">=</span> <span class="nb">Invoke-TaskWorld</span> <span class="n">carry</span> <span class="p">-</span><span class="n">-root</span> <span class="nv">$library</span> <span class="p">-</span><span class="n">-history</span> <span class="n">wide</span> <span class="p">-</span><span class="n">-references</span><span class="n">-only</span> <span class="p">-</span><span class="n">-allow</span><span class="n">-parent</span> <span class="n">main</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-rule</span> <span class="nv">$original</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-fork</span> <span class="nv">$changed</span> <span class="p">-</span><span class="n">-out</span> <span class="nv">$destination</span>
+<span class="nv">$carried</span><span class="p">.</span><span class="n">path</span>
+<span class="no">[ordered]</span><span class="p">@</span><span class="p">{</span>
+    <span class="n">world</span> <span class="p">=</span> <span class="nv">$world</span>
+    <span class="n">successor</span> <span class="p">=</span> <span class="nv">$law</span>
+    <span class="n">parent_head</span> <span class="p">=</span> <span class="nv">$parentAfter</span><span class="p">.</span><span class="n">head</span>
+    <span class="n">parent_digest</span> <span class="p">=</span> <span class="nv">$parentAfter</span><span class="p">.</span><span class="n">digest</span>
+    <span class="n">child_head</span> <span class="p">=</span> <span class="nv">$wider</span><span class="p">.</span><span class="n">head</span>
+    <span class="n">child_digest</span> <span class="p">=</span> <span class="nv">$wider</span><span class="p">.</span><span class="n">digest</span>
+<span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Compress</span>
+</code></pre>
+<p>Transfer the <strong>whole directory</strong> at <code>$carried.path</code> to an authorized reader, not its outer <code>--out</code> directory or just the files you recognize. The publication row gives the directory path; the next line is a JSON receipt you make from your replay results. Share that line separately over a trusted channel, along with the executable build used. The <code>main</code> prefix ends at the fork at step 2, where this example's original <code>main</code> also ends. <code>wide</code> ends at step 3. The unrelated <code>same-law</code> control is not included.</p>
+<p>The bundle includes <code>READ-ME.txt</code>, <code>histories</code>, the original rule as <code>task.star</code> and its successor as <code>task-2.star</code>. <code>--references-only</code> means no work book, <strong>not</strong> redaction: the files contain original rule text and committed history. Inspect what you are sharing. There is no executable in the bundle, and the bundle is unsigned.</p>
+<h2 id="verify-the-bundle-on-another-machine">Verify the bundle on another machine</h2>
+<p>Open a new PowerShell 7.3+ session. Use your own trusted <code>origin-world</code> executable matching the sender's build for your platform. Enter full paths without surrounding quotes. Make a fresh local copy of the directory that directly contains <code>READ-ME.txt</code>. Copy everything, including <code>owner.lock</code> files inside the history directories, and leave the received original unchanged.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$bin</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Item</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Read-Host</span> <span class="s1">'Full path to your trusted matching origin-world executable'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span><span class="p">)</span><span class="p">.</span><span class="n">FullName</span>
+<span class="nv">$received</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Item</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Read-Host</span> <span class="s1">'Full path to the received bundle directory'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span><span class="p">)</span><span class="p">.</span><span class="n">FullName</span>
+<span class="nv">$copy</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="p">(</span><span class="no">[IO.Path]</span><span class="p">:</span><span class="p">:</span><span class="n">GetTempPath</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="p">(</span><span class="s1">'origin-task-read-'</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">:</span><span class="p">:</span><span class="n">NewGuid</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'N'</span><span class="p">)</span><span class="p">)</span>
+<span class="nb">Copy-Item</span> <span class="n">-LiteralPath</span> <span class="nv">$received</span> <span class="n">-Destination</span> <span class="nv">$copy</span> <span class="n">-Recurse</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="nv">$library</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$copy</span> <span class="s1">'histories'</span>
+<span class="nv">$original</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$copy</span> <span class="s1">'task.star'</span>
+<span class="nv">$successor</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$copy</span> <span class="s1">'task-2.star'</span>
+
+<span class="nb">Get-Content</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$copy</span> <span class="s1">'READ-ME.txt'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="nb">Get-Content</span> <span class="n">-LiteralPath</span> <span class="nv">$original</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="nb">Get-Content</span> <span class="n">-LiteralPath</span> <span class="nv">$successor</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</code></pre>
+<p><strong>Review both rules before continuing.</strong> For this example they differ only in <code>inflow</code>, 1 versus 3. <code>READ-ME.txt</code> identifies the world, each rule file's SHA-256, and the bundled cuts. It is part of the received package, not an independent receipt. Stop if the sources are unexpected or you cannot decide whether to trust them.</p>
+<p>Paste the sender's separate one-line JSON receipt. Verify <code>main</code> using only <code>task.star</code> and verify <code>wide</code> using both rules in order. Keep the <strong>original</strong> world ID for both histories.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$expected</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Paste the separate one-line JSON receipt'</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">world</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">successor</span> <span class="o">-or</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">parent_head</span> <span class="o">-ne</span> <span class="n">2</span> <span class="o">-or</span>
+    <span class="nv">$expected</span><span class="p">.</span><span class="n">child_head</span> <span class="o">-ne</span> <span class="n">3</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">parent_digest</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">child_digest</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'The receipt does not describe this handoff'</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="nb">Invoke-ReceivedTask</span> <span class="p">{</span>
+    <span class="nv">$lines</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="nv">@args</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="p">(</span><span class="nv">$lines</span> <span class="n">-join</span> <span class="no">[Environment]</span><span class="p">:</span><span class="p">:</span><span class="n">NewLine</span><span class="p">)</span> <span class="p">}</span>
+    <span class="nv">$lines</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="nb">ConvertFrom-Json</span> <span class="n">-InputObject</span> <span class="nv">$_</span> <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$rootRule</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="s1">'--root'</span><span class="p">,</span> <span class="nv">$library</span><span class="p">,</span> <span class="s1">'--world'</span><span class="p">,</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">world</span><span class="p">,</span> <span class="s1">'--trusted-rule'</span><span class="p">,</span> <span class="nv">$original</span><span class="p">)</span>
+<span class="nv">$branch</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="s1">'--history'</span><span class="p">,</span> <span class="s1">'wide'</span><span class="p">,</span> <span class="s1">'--trusted-fork'</span><span class="p">,</span> <span class="nv">$successor</span><span class="p">)</span>
+<span class="nv">$main</span> <span class="p">=</span> <span class="nb">Invoke-ReceivedTask</span> <span class="n">verify</span> <span class="nv">@rootRule</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span>
+<span class="nv">$wide</span> <span class="p">=</span> <span class="nb">Invoke-ReceivedTask</span> <span class="n">verify</span> <span class="nv">@rootRule</span> <span class="nv">@branch</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$main</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$main</span><span class="p">.</span><span class="n">world</span> <span class="o">-cne</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">world</span> <span class="o">-or</span> <span class="nv">$main</span><span class="p">.</span><span class="nb">history </span><span class="o">-cne</span> <span class="s1">'main'</span> <span class="o">-or</span>
+    <span class="nv">$main</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">parent_head</span> <span class="o">-or</span> <span class="nv">$main</span><span class="p">.</span><span class="n">digest</span> <span class="o">-cne</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">parent_digest</span> <span class="o">-or</span>
+    <span class="nv">$main</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">law</span> <span class="o">-cne</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">world</span> <span class="o">-or</span> <span class="nv">$main</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span> <span class="o">-ne</span> <span class="n">2</span> <span class="o">-or</span>
+    <span class="o">-not</span> <span class="nv">$wide</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$wide</span><span class="p">.</span><span class="n">world</span> <span class="o">-cne</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">world</span> <span class="o">-or</span> <span class="nv">$wide</span><span class="p">.</span><span class="nb">history </span><span class="o">-cne</span> <span class="s1">'wide'</span> <span class="o">-or</span>
+    <span class="nv">$wide</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">child_head</span> <span class="o">-or</span> <span class="nv">$wide</span><span class="p">.</span><span class="n">digest</span> <span class="o">-cne</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">child_digest</span> <span class="o">-or</span>
+    <span class="nv">$wide</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">law</span> <span class="o">-cne</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">successor</span> <span class="o">-or</span> <span class="nv">$wide</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span> <span class="o">-ne</span> <span class="n">5</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'The copied histories do not match the expected cuts or rules'</span>
+<span class="p">}</span>
+<span class="nv">$main</span><span class="p">,</span> <span class="nv">$wide</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">world</span><span class="p">,</span> <span class="n">history</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="p">@</span><span class="p">{</span><span class="n">Name</span><span class="p">=</span><span class="s1">'stored'</span><span class="p">;</span> <span class="n">Expression</span><span class="p">=</span><span class="p">{</span><span class="nv">$_</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span><span class="p">}</span><span class="p">}</span><span class="p">,</span> <span class="n">digest</span>
+</code></pre>
+<p>A match means <code>main</code> reads <strong>head 2 / stock 2</strong>, and <code>wide</code> reads <strong>head 3 / stock 5</strong>, with the expected digests. This checks replay under the selected sources; it does not authenticate the sender. If it fails, stop and check the build, source bytes, and transfer. Do not edit the received files to make a check pass.</p>
+<p>To check that the successor is actually required, omit it while leaving all other selections unchanged:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="p">{</span>
+    <span class="nv">$PSNativeCommandUseErrorActionPreference</span> <span class="p">=</span> <span class="nv">$false</span>
+    <span class="nv">$refusal</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">verify</span> <span class="nv">@rootRule</span> <span class="p">-</span><span class="n">-history</span> <span class="n">wide</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">1</span> <span class="o">-or</span> <span class="nv">$refusal</span><span class="p">.</span><span class="n">ok</span> <span class="o">-ne</span> <span class="nv">$false</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Expected a verification error'</span> <span class="p">}</span>
+    <span class="nv">$refusal</span><span class="p">.</span><span class="n">message</span>
+<span class="p">}</span>
+</code></pre>
+<p>Read the printed <code>message</code> yourself. The check passes only if the complete selection verified first and the error now identifies the required successor rule (the law ID in <code>$expected.successor</code>, normally in a message about <code>--trusted-fork</code>). Exit 1 and <code>ok: false</code> alone are not enough. An unrelated failure does not confirm the dependency; success without the successor contradicts it. Do not advance another copy until you have resolved either result.</p>
+<h3 id="optional-advance-a-separate-copy">Optional: advance a separate copy</h3>
+<p>After the readback matches, copy the <strong>verified working copy</strong> again before advancing. Leave both the received original and the verification copy at their original heads.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$next</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="p">(</span><span class="no">[IO.Path]</span><span class="p">:</span><span class="p">:</span><span class="n">GetTempPath</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="p">(</span><span class="s1">'origin-task-next-'</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">:</span><span class="p">:</span><span class="n">NewGuid</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'N'</span><span class="p">)</span><span class="p">)</span>
+<span class="nb">Copy-Item</span> <span class="n">-LiteralPath</span> <span class="nv">$copy</span> <span class="n">-Destination</span> <span class="nv">$next</span> <span class="n">-Recurse</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="nv">$nextBranch</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="s1">'--root'</span><span class="p">,</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$next</span> <span class="s1">'histories'</span><span class="p">)</span><span class="p">,</span> <span class="s1">'--world'</span><span class="p">,</span> <span class="nv">$expected</span><span class="p">.</span><span class="n">world</span><span class="p">,</span> <span class="s1">'--history'</span><span class="p">,</span> <span class="s1">'wide'</span><span class="p">,</span>
+                <span class="s1">'--trusted-rule'</span><span class="p">,</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$next</span> <span class="s1">'task.star'</span><span class="p">)</span><span class="p">,</span> <span class="s1">'--trusted-fork'</span><span class="p">,</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$next</span> <span class="s1">'task-2.star'</span><span class="p">)</span><span class="p">)</span>
+<span class="nb">Invoke-ReceivedTask</span> <span class="n">run</span> <span class="nv">@nextBranch</span> <span class="p">-</span><span class="n">-to</span> <span class="n">4</span>
+<span class="nv">$advanced</span> <span class="p">=</span> <span class="nb">Invoke-ReceivedTask</span> <span class="n">verify</span> <span class="nv">@nextBranch</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$advanced</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$advanced</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">4</span> <span class="o">-or</span> <span class="nv">$advanced</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span> <span class="o">-ne</span> <span class="n">8</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'Expected the new copy to verify at head 4 with eight units'</span>
+<span class="p">}</span>
+<span class="nv">$advanced</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">history</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="p">@</span><span class="p">{</span><span class="n">Name</span><span class="p">=</span><span class="s1">'stored'</span><span class="p">;</span> <span class="n">Expression</span><span class="p">=</span><span class="p">{</span><span class="nv">$_</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">stored</span><span class="p">}</span><span class="p">}</span><span class="p">,</span> <span class="n">digest</span>
+</code></pre>
+<p>The extra step adds 3 only to the new copy, giving <strong>head 4 / stock 8</strong>. Its digest belongs to a different head; keep the sender's receipt for step 3 unchanged.</p>
+<h2 id="compare-and-carry-both-futures-together">Compare and carry both futures together</h2>
+<p>Use <code>fork-rules</code> to package both outcomes together. This works in a new PowerShell 7.3+ session: enter the full paths to a trusted compatible executable and two distinct <code>task-v1</code> files you have reviewed. Use your own files, or start at <a href="#start-in-an-empty-directory">the cistern setup</a> and use its <code>original.star</code> and <code>wider.star</code> files. The command does not open any existing history or take <code>--root</code>.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$pairBin</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Item</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Read-Host</span> <span class="s1">'Full path to trusted origin-world executable'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span><span class="p">)</span><span class="p">.</span><span class="n">FullName</span>
+<span class="nv">$pairOriginal</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Item</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Read-Host</span> <span class="s1">'Full path to the original .star file'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span><span class="p">)</span><span class="p">.</span><span class="n">FullName</span>
+<span class="nv">$pairRevision</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Item</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Read-Host</span> <span class="s1">'Full path to the revised .star file'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span><span class="p">)</span><span class="p">.</span><span class="n">FullName</span>
+<span class="nv">$pair</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="p">(</span><span class="no">[IO.Path]</span><span class="p">:</span><span class="p">:</span><span class="n">GetTempPath</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="p">(</span><span class="s1">'origin-rule-pair-'</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">:</span><span class="p">:</span><span class="n">NewGuid</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'N'</span><span class="p">)</span><span class="p">)</span>
+<span class="nv">$pairResult</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$pairBin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">fork</span><span class="n">-rules</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-original</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">pairOriginal</span><span class="s2">"</span> <span class="p">-</span><span class="n">-trusted</span><span class="n">-revision</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">pairRevision</span><span class="s2">"</span> <span class="p">-</span><span class="n">-at</span> <span class="n">4</span> <span class="p">-</span><span class="n">-steps</span> <span class="n">8</span> <span class="p">-</span><span class="n">-out</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">pair</span><span class="s2">"</span> <span class="p">|</span>
+    <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="nv">$pairResult</span><span class="p">.</span><span class="n">status</span> <span class="o">-ne</span> <span class="s1">'created'</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'The pair was not created'</span> <span class="p">}</span>
+<span class="nv">$pairResult</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">10</span> <span class="n">-Compress</span>
+</code></pre>
+<p>Use a new output path under an existing ordinary local parent, outside any history, installation, or pair. If creation leaves an incomplete directory, retry at a different path. <code>--steps 8</code> requests up to eight more steps on each side; a rule that finishes early can leave a shorter history. A successful run with this cut records <code>report.cut.step: 4</code>. <strong>For the cistern example</strong>, expect both heads at 12 and <code>report.public_view.first_observed_difference: 5</code>: stock 5 under <code>main</code> versus 7 under <code>changed</code>. For your own rules, choose a cut the original can reach and predict an observable difference before reading the report. <code>first_gap</code> can hide an earlier difference, and <code>unpaired_tail</code> is not compared. A change of law ID alone does not count as a change of public behavior.</p>
+<p>Send the whole <code>path</code> from the result and share its JSON receipt separately for comparison. A pair contains <code>original.star</code>, <code>revision.star</code>, <code>histories/</code>, <code>READ-ME.txt</code>, and <code>rule-futures.json</code>. Do not substitute <code>task.star</code> and <code>task-2.star</code> from a single-branch carry.</p>
+<h3 id="verify-both-futures-after-transfer">Verify both futures after transfer</h3>
+<p>Use a fresh local copy of the entire received pair, including the native lock files. In a new PowerShell 7.3+ session, enter the full paths to your trusted matching executable and the copied pair:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$bin</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Item</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Read-Host</span> <span class="s1">'Full path to trusted matching origin-world executable'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span><span class="p">)</span><span class="p">.</span><span class="n">FullName</span>
+<span class="nv">$receivedPair</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Item</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Read-Host</span> <span class="s1">'Full path to the copied rule pair'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span><span class="p">)</span><span class="p">.</span><span class="n">FullName</span>
+<span class="nb">Get-Content</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$receivedPair</span> <span class="s1">'original.star'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="nb">Get-Content</span> <span class="n">-LiteralPath</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$receivedPair</span> <span class="s1">'revision.star'</span><span class="p">)</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+</code></pre>
+<p>Review and trust both sources before running the verifier. It replays both histories, checks the native fork at the requested cut, and checks the completion record against replay. It does not advance either history, execute programs from the package, or authenticate the sender.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$read</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">verify</span><span class="n">-rules</span> <span class="p">-</span><span class="n">-trust</span><span class="n">-local</span><span class="n">-rules</span> <span class="p">-</span><span class="n">-at</span> <span class="n">4</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">receivedPair</span><span class="s2">"</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="nv">$read</span><span class="p">.</span><span class="n">status</span> <span class="o">-ne</span> <span class="s1">'verified'</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'The pair did not verify'</span> <span class="p">}</span>
+<span class="nv">$read</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">10</span>
+</code></pre>
+<p>Use the sender's expected cut in <code>--at</code> if it is not 4. Match <code>world</code>, <code>report.cut.step</code> and <code>report.cut.prefix</code>, and both <code>head</code> and <code>history_digest</code> values under <code>report.original</code> and <code>report.changed</code> with the separately supplied receipt. As a countercheck, use a wrong cut, such as <code>--at 5</code> for the cistern pair. The message must identify the actual cut and say that it differs from the requested step. An unrelated error or a changed completion record does not confirm the cut check.</p>
+<p>To continue <code>changed</code>, make another full copy and use its <code>READ-ME.txt</code> command with the original world ID and both sources. For this cistern pair the next step is <code>--to 13</code>; otherwise use the next step after your verified head. Replay the new head with ordinary <code>verify</code>, not <code>verify-rules</code>: the latter checks the pair at its delivered heads.</p>
+<h2 id="preview-the-rules-in-a-local-browser-page">Preview the rules in a local browser page</h2>
+<p>This is a source-built preview kit, not a feature automatically enabled on a website or supplied by the native executable. From a complete source tree containing <code>cmd/origin-world/previewkit</code> and <code>cmd/origin-world/wasm</code>, use Python 3.10+, a compatible Go toolchain, and the pinned dependencies already in your local Go module cache. With <code>$work</code> from the setup above, run from the source root:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$previewDir</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="s1">'browser-preview'</span>
+<span class="n">python</span> <span class="n">-B</span> <span class="n">cmd</span><span class="p">/</span><span class="n">origin</span><span class="n">-world</span><span class="p">/</span><span class="n">previewkit</span><span class="p">/</span><span class="n">build</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-out</span> <span class="p">(</span><span class="nb">Join-Path</span> <span class="nv">$previewDir</span> <span class="s1">'rule-glass'</span><span class="p">)</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'The local preview bundle did not build'</span> <span class="p">}</span>
+<span class="nb">Join-Path</span> <span class="nv">$previewDir</span> <span class="s1">'index.html'</span>
+</code></pre>
+<p>The builder creates <code>browser-preview/rule-glass</code> if needed. Save this page as the printed <code>index.html</code> path, next to <code>rule-glass</code>. Open the file directly in a browser that permits local classic scripts, WebAssembly and Blob-backed Workers. No site, server, or Node installation is needed. If the script or Worker is blocked, check the browser's file and Worker settings rather than treating it as a rule rejection.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-html"><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Preview two cistern rules<span class="p">&lt;</span><span class="p">/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Original rule <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"original"</span> <span class="na">type</span><span class="o">=</span><span class="s">"file"</span> <span class="na">accept</span><span class="o">=</span><span class="s">".star"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="p">/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Revised rule <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"revision"</span> <span class="na">type</span><span class="o">=</span><span class="s">"file"</span> <span class="na">accept</span><span class="o">=</span><span class="s">".star"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="p">/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"preview"</span><span class="p">&gt;</span>Preview<span class="p">&lt;</span><span class="p">/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">pre</span> <span class="na">id</span><span class="o">=</span><span class="s">"output"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="p">/</span><span class="nt">pre</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"./rule-glass/origin-preview.js"</span><span class="p">&gt;</span><span class="p">&lt;</span><span class="p">/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span><span class="w">
+  </span><span class="kd">const</span><span class="w"> </span><span class="nx">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#output"</span><span class="p">)</span><span class="p">;</span><span class="w">
+  </span><span class="kd">const</span><span class="w"> </span><span class="nx">decoder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TextDecoder</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nx">fatal</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">ignoreBOM</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span><span class="p">)</span><span class="p">;</span><span class="w">
+
+  </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#preview"</span><span class="p">)</span><span class="p">.</span><span class="nx">onclick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="kd">const</span><span class="w"> </span><span class="nx">original</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#original"</span><span class="p">)</span><span class="p">.</span><span class="nx">files</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="p">;</span><span class="w">
+      </span><span class="kd">const</span><span class="w"> </span><span class="nx">revision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#revision"</span><span class="p">)</span><span class="p">.</span><span class="nx">files</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="p">;</span><span class="w">
+      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">original</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="nx">revision</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">"Choose both rule files."</span><span class="p">)</span><span class="p">;</span><span class="w">
+      </span><span class="kd">const</span><span class="w"> </span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">decoder</span><span class="p">.</span><span class="nx">decode</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">original</span><span class="p">.</span><span class="nx">arrayBuffer</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span><span class="w">
+      </span><span class="kd">const</span><span class="w"> </span><span class="nx">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">decoder</span><span class="p">.</span><span class="nx">decode</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">revision</span><span class="p">.</span><span class="nx">arrayBuffer</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span><span class="w">
+      </span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">OriginPreview</span><span class="p">.</span><span class="nx">start</span><span class="p">(</span><span class="p">{</span><span class="nx">left</span><span class="p">,</span><span class="w"> </span><span class="nx">right</span><span class="p">,</span><span class="w"> </span><span class="nx">cut</span><span class="o">:</span><span class="w"> </span><span class="mf">4</span><span class="p">,</span><span class="w"> </span><span class="nx">steps</span><span class="o">:</span><span class="w"> </span><span class="mf">8</span><span class="p">}</span><span class="p">)</span><span class="p">.</span><span class="nx">result</span><span class="p">;</span><span class="w">
+      </span><span class="kd">const</span><span class="w"> </span><span class="nx">show</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">branch</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="nx">branch</span><span class="p">.</span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="nx">branch</span><span class="p">.</span><span class="nx">error</span><span class="p">,</span><span class="w"> </span><span class="nx">branch</span><span class="p">.</span><span class="nx">frames</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="nx">view</span><span class="w">
+      </span><span class="p">]</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">)</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span><span class="p">;</span><span class="w">
+      </span><span class="nx">output</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"First difference: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">firstDifference</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"Original: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">show</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">left</span><span class="p">)</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"Revision: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">show</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">right</span><span class="p">)</span><span class="w">
+      </span><span class="p">]</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">"\n"</span><span class="p">)</span><span class="p">;</span><span class="w">
+    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nx">output</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">;</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="p">;</span><span class="w">
+</span><span class="p">&lt;</span><span class="p">/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre>
+<p>Choose your <code>original.star</code> and <code>wider.star</code>. Expect <code>First difference: 5</code>, both branches at <code>limit</code>, and last public stocks of 12 and 28. To test a rejected request, set <code>cut: 33</code> in your page and reload; the bridge rejects it since <code>cut</code> must be 0-32. A source without the task marker on the right instead produces a <code>rejected</code> branch. The result can also report <code>ended</code> for a rule that finishes early. Its public <code>view</code> is exact JSON text; displaying it as text avoids changing large integers.</p>
+<p>The Worker applies default <code>tick</code> steps to the supplied text. It does not open a saved history, select native law identities, or produce a journal or verification receipt. A <code>null</code> difference means no shared public difference was observed, not that the rules or their private states agree. To save and verify a real history, use the native commands above.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="choose.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Choose how to change a world</span></a>
+<a class="docs-next" rel="next" href="build-a-go-world.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Build a local Go world</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

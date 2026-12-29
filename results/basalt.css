@@ -1,0 +1,178 @@
+.basalt-first-link {
+  margin: 0.95rem 0 0;
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+
+.basalt-first-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.15rem;
+  text-underline-offset: 0.2em;
+}
+
+.basalt-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.basalt-lab {
+  --basalt-foil: #eee9df;
+  --basalt-focus: #e2ebe3;
+  --basalt-stop: #842d24;
+  --basalt-return: #185048;
+}
+
+.basalt-controls {
+  margin: 1.45rem 0 0.7rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.basalt-controls[hidden],
+.basalt-reading[hidden] {
+  display: none;
+}
+
+.basalt-controls legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 650;
+}
+
+.basalt-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.basalt-options label,
+.basalt-options button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.15rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.basalt-options label:has(input:checked) {
+  border-color: var(--basalt-return);
+  background: var(--basalt-focus);
+}
+
+.basalt-options input {
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--basalt-return);
+}
+
+.basalt-options label:focus-within,
+.basalt-options button:focus-visible {
+  outline: 2px solid var(--basalt-return);
+  outline-offset: 2px;
+}
+
+.basalt-options button {
+  color: var(--basalt-return);
+}
+
+.basalt-reading {
+  min-height: 2.9em;
+  max-width: 62ch;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--basalt-return);
+}
+
+.basalt-witness {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-bottom: 1px solid var(--line);
+}
+
+.basalt-checkpoint-col {
+  width: 25%;
+}
+
+.basalt-witness caption {
+  padding: 0.9rem 0 0.65rem;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.basalt-witness th,
+.basalt-witness td {
+  padding: 0.75rem clamp(0.4rem, 2vw, 1rem);
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.basalt-witness th {
+  font-weight: 650;
+}
+
+.basalt-witness th span {
+  font-weight: 400;
+}
+
+.basalt-witness thead,
+.basalt-witness tfoot {
+  background: var(--basalt-foil);
+}
+
+.basalt-witness .basalt-focused {
+  background: var(--basalt-focus);
+}
+
+.basalt-witness .basalt-focused th {
+  box-shadow: inset 3px 0 0 var(--basalt-return);
+}
+
+.basalt-stop {
+  color: var(--basalt-stop);
+}
+
+.basalt-return {
+  color: var(--basalt-return);
+}
+
+.basalt-absent {
+  color: var(--ink);
+  font-style: italic;
+}
+
+#basalt-method {
+  scroll-margin-top: 5rem;
+}
+
+@media (max-width: 35rem) {
+  .basalt-witness {
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .basalt-checkpoint-col {
+    width: 28%;
+  }
+
+  .basalt-reading {
+    min-height: 0;
+  }
+}

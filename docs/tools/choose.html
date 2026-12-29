@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the right command for handing over work, checking a saved experiment, or building a typed Go host.">
+  <title>Choose a tool · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="choose.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="choose.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="choose.html" aria-current="page">Choose a tool</a></li>
+<li><a href="oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="hosts.html">Try a Go-hosted world</a></li>
+<li><a href="standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-3"><a href="#what-is-installed">What is installed?</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Tools</li><li aria-current="page">Choose a tool</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="choose-a-tool">Choose a tool</h1>
+<p>Find the right command for handing over work, checking a saved experiment, or building a typed Go host.</p>
+<p>If you want to install or run an ORIGIN world for the first time, start with <a href="../start/first-run.html">First run</a>. Use this page when you already know which job you want to do.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: I want to…, Use, Bring or keep">
+<table>
+<thead>
+<tr>
+<th scope="col">I want to…</th>
+<th scope="col">Use</th>
+<th scope="col">Bring or keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answer someone else's question and hand back work for review</td>
+<td><a href="oh.html#answer-a-question-in-a-local-ledger">Oh: work on one question</a></td>
+<td>The operator's local ledger, task ID, your declared seat and family, your current claim ticket, and a response file. A bundle is not write access.</td>
+</tr>
+<tr>
+<td>Send one exact text file for a colleague to check</td>
+<td><a href="oh.html#send-and-check-one-text-file">Oh: send one text file</a></td>
+<td>One shareable UTF-8 file, a trusted Oh executable, and the source tree's Python helper. The receiver needs Oh, not Python.</td>
+</tr>
+<tr>
+<td>Let two responders answer in turn without seeing the host save</td>
+<td><a href="private-shift.html">Bellquay private shift</a></td>
+<td>Matching <code>origin-world</code> executables and local folders already isolated by the operator. No web service or account is created.</td>
+</tr>
+<tr>
+<td>See whether a refused crossing changes the next decision</td>
+<td><a href="standalone.html#genesis-ignite-compare-two-tide-policies">Genesis Ignite</a></td>
+<td>Two isolated offline saves and their replay receipts.</td>
+</tr>
+<tr>
+<td>Ask a question, choose an assay and compare it with a waiting control</td>
+<td><a href="standalone.html#metron-desk-run-and-resume-an-assay">METRON desk</a></td>
+<td>Your own question and answers, a fresh world directory and a cut kept outside it.</td>
+</tr>
+<tr>
+<td>Reproduce the fixed Basalt Cove closure</td>
+<td><a href="standalone.html#closure-probe-check-basalt-cove">Closure probe</a></td>
+<td>Matching source and its bundled declaration; no writable installation.</td>
+</tr>
+<tr>
+<td>Authorize one phase of unfinished reservoir work</td>
+<td><a href="world-operators.html#tidewatch-authorize-one-paired-phase">Tidewatch operator</a></td>
+<td>A fresh or matching reservoir installation, a retained operator cut, and one explicit request per grant.</td>
+</tr>
+<tr>
+<td>Test camp decisions against weather you supply</td>
+<td><a href="world-operators.html#winter-lab-study-a-camp-with-your-own-weather">Winter Lab</a></td>
+<td>A weather file, your plans or a JSON-lines controller, and a separate journal for each comparison.</td>
+</tr>
+<tr>
+<td>Pause a deterministic sensory cell, or check a custom value contract</td>
+<td><a href="hosts.html">Go hosts</a></td>
+<td>A source-built example, its declared setup and its own saved artifacts.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="what-is-installed">What is installed?</h3>
+<p><code>origin-world</code> includes the Bellquay private-shift command. Oh is a separate executable; <code>genesis-ignite</code>, <code>metron-desk</code>, <code>closure-probe</code>, <code>tidewatch-operator</code>, <code>winter-lab</code>, <code>cell</code> and <code>hosted-values</code> are separate source-build targets. Do not assume they are installed alongside <code>origin-world</code>, available on a public server, or capable of opening one another's saves. These guides use the Go module root and Go 1.23 or later, with matching dependencies available, for source builds.</p>
+<p>A passing replay answers a question about one saved run with the matching rules. It does not transfer write authority, authenticate a participant, or turn an authored experiment into a measurement of the real world.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="../libraries/bounded-experiments.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Check a bounded experiment</span></a>
+<a class="docs-next" rel="next" href="oh.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Oh: answer a question and carry the evidence</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

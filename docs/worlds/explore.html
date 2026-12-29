@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a source tool or a Go library for comparing measured fields, settling a water ledger, or running a bounded physical model.">
+  <title>Explore Earth and solar models · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="explore.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="explore.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="explore.html" aria-current="page">Explore Earth and solar models</a></li>
+<li><a href="temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#use-the-local-go-source">Use the local Go source</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Worlds and models</li><li aria-current="page">Explore Earth and solar models</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="explore-earth-and-solar-models">Explore Earth and solar models</h1>
+<p>Choose a source tool or a Go library for comparing measured fields, settling a water ledger, or running a bounded physical model.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: I want to…, Start here, What I need">
+<table>
+<thead>
+<tr>
+<th scope="col">I want to…</th>
+<th scope="col">Start here</th>
+<th scope="col">What I need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compare my temperature fields, or replay a saved decision</td>
+<td><a href="temperature-history.html">Temperature comparisons</a></td>
+<td>Aligned CSVs for new measurements; no CSVs for the saved comparison</td>
+</tr>
+<tr>
+<td>Open an Earth archive from climate inputs</td>
+<td><a href="earth-data.html">Climate input packs</a></td>
+<td>A compatible base pack, or the source generator for a synthetic check; later archive families need additional matching packs</td>
+</tr>
+<tr>
+<td>Feed prescribed flows in batches without losing vapour carry</td>
+<td><a href="transport.html">Prescribed transport</a></td>
+<td>A finite grid, opening pressure and stocks, and complete ordered steps</td>
+</tr>
+<tr>
+<td>Settle liquid and heat on my own wet graph</td>
+<td><a href="climate-and-water.html">Wet-graph transfers</a></td>
+<td>Wet topology, liquid and floating loads, and sensible heat</td>
+</tr>
+<tr>
+<td>Evolve the Sun, inspect model data, or use orbital light in my model</td>
+<td><a href="solar.html">Solar and orbital tools</a></td>
+<td>Source and local Go; particular comparison workflows also require external materials</td>
+</tr>
+<tr>
+<td>Decide what a replay or reference check establishes</td>
+<td><a href="model-boundaries.html">Calculation boundaries</a> or <a href="model-boundaries.html#compare-two-short-hs94-runs">compare HS94 traces</a></td>
+<td>The specific fixture, recipe, quantities, and reference being compared</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These tools do not need the resident CLI, a provider, or a running ORIGIN service. For story and rules worlds, start with <a href="../start/first-run.html">First run</a> instead. A climate or stellar model is a research calculation on specified inputs, not a weather, climate, or eclipse forecast service.</p>
+<h2 id="use-the-local-go-source">Use the local Go source</h2>
+<p>The minimum declared Go version is 1.23. The source root is the directory containing the <code>github.com/origin-realm/origin</code> module's <code>go.mod</code>. The examples here run from that root, with scratch code and outputs outside it. A command that imports a package compiles its dependency graph, not every world or tool. An offline build needs the Go toolchain and any necessary dependencies already available locally.</p>
+<p>To use a package in your own module instead, place a new consumer folder next to your local ORIGIN source folder and use a local replacement. For example, if the source folder is named <code>origin</code>, the consumer's <code>go.mod</code> can be:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="nx">module</span><span class="w"> </span><span class="nx">example</span><span class="p">.</span><span class="nx">invalid</span><span class="o">/</span><span class="nx">world</span><span class="o">-</span><span class="nx">consumer</span><span class="w">
+</span><span class="w">
+</span><span class="k">go</span><span class="w"> </span><span class="mf">1.23</span><span class="w">
+</span><span class="w">
+</span><span class="nx">require</span><span class="w"> </span><span class="nx">github</span><span class="p">.</span><span class="nx">com</span><span class="o">/</span><span class="nx">origin</span><span class="o">-</span><span class="nx">realm</span><span class="o">/</span><span class="nx">origin</span><span class="w"> </span><span class="nx">v0</span><span class="mf">.0</span><span class="mf">.0</span><span class="w">
+</span><span class="w">
+</span><span class="nx">replace</span><span class="w"> </span><span class="nx">github</span><span class="p">.</span><span class="nx">com</span><span class="o">/</span><span class="nx">origin</span><span class="o">-</span><span class="nx">realm</span><span class="o">/</span><span class="nx">origin</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="p">.</span><span class="p">.</span><span class="o">/</span><span class="nx">origin</span><span class="w">
+</span></code></pre>
+<p>Save a standalone example as <code>main.go</code> in that consumer and run <code>go run -mod=readonly .</code> from there. The replacement is a filesystem path, not a version or service to fetch. For an offline run, set <code>GOWORK=off</code>, <code>GOTOOLCHAIN=local</code>, <code>GOPROXY=off</code>, and <code>GOSUMDB=off</code> in the chosen shell. If Go reports a missing dependency or a module graph that needs updating, resolve it in the consumer with the intended local inputs; do not switch source copies midway and treat the result as the same computation. Keep the applicable notices and data credits with any source or data you redistribute.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="../runtime/composition-and-handoff.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Resident composition and source handoff</span></a>
+<a class="docs-next" rel="next" href="temperature-history.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Compare gridded temperatures</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

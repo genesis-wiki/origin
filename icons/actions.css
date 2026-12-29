@@ -1,0 +1,176 @@
+/* One light stroke, always in the control's own ink. */
+.origin-action-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  inline-size: 1rem;
+  block-size: 1rem;
+  vertical-align: -.17em;
+  pointer-events: none;
+}
+
+.origin-action-icon--back { transform: scaleX(-1); }
+
+.folio .links .origin-action-icon,
+.folio .shelf .origin-action-icon,
+.mast #menu .origin-action-icon {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+/* Keep the original chapter number for speech, text fallback and print. */
+.folio .toc .origin-action-chapter-number {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.folio .toc .origin-action-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--sea, #176965);
+  vertical-align: middle;
+}
+
+.folio .toc a:is(:hover, :focus-visible) .origin-action-icon {
+  color: var(--accent, #b44722);
+}
+
+.mast #menu a:not([aria-current]):is(:hover, :focus-visible),
+.endmatter nav a:is(:hover, :focus-visible) {
+  color: var(--sea, #176965);
+}
+
+.mast #menu a[aria-current="page"] {
+  text-decoration-thickness: 2px;
+  text-underline-offset: .33em;
+}
+
+/* The authored text and native menu behavior do not depend on the pictogram. */
+.mast #menu-toggle .menu-icon:not(:empty) { display: inline-flex; }
+
+.mast #menu-toggle .menu-icon:not(:empty)::before,
+.mast #menu-toggle .menu-icon:not(:empty)::after,
+.mast #menu-toggle:not([aria-expanded="true"]) .origin-action-icon--close,
+.mast #menu-toggle[aria-expanded="true"] .origin-action-icon--menu {
+  display: none;
+}
+
+.mast #menu-toggle .origin-action-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+@media (max-width: 820px) {
+  .mast #menu-toggle:not([hidden]) + #menu a {
+    padding-inline: .7rem;
+    border-inline-start: 2px solid transparent;
+  }
+
+  .mast #menu-toggle:not([hidden]) + #menu a:is(:hover, :focus-visible, [aria-current="page"]) {
+    background: #e9eeea;
+  }
+
+  .mast #menu-toggle:not([hidden]) + #menu a[aria-current="page"] {
+    border-inline-start-color: currentColor;
+  }
+
+  .mast #menu-toggle:not([hidden]) + #menu a:focus-visible { outline-offset: -3px; }
+}
+
+.folio #film-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  text-align: start;
+}
+
+.folio #film-button:not([data-origin-action-state="pause"]) .origin-action-icon--pause,
+.folio #film-button[data-origin-action-state="pause"] .origin-action-icon--play {
+  display: none;
+}
+
+/* The docs controller makes these buttons at runtime. Empty CSS shapes
+   supply their decoration without changing labels, JS or clipboard behavior. */
+.docs :is(.docs-search-open, .docs-search-close, .docs-copy) {
+  --origin-action-line: 1.5px;
+  position: relative;
+  padding-inline-start: 2.05rem;
+}
+
+.docs .docs-search-open::before,
+.docs .docs-search-open::after,
+.docs .docs-search-close::before,
+.docs .docs-search-close::after,
+.docs .docs-copy::before,
+.docs .docs-copy::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.docs .docs-search-open::before {
+  inset-inline-start: .66rem;
+  inset-block-start: calc(50% - .36rem);
+  inline-size: .59rem;
+  block-size: .59rem;
+  border: var(--origin-action-line) solid currentColor;
+  border-radius: 50%;
+}
+
+.docs .docs-search-open::after {
+  inset-inline-start: 1.14rem;
+  inset-block-start: calc(50% + .12rem);
+  inline-size: .36rem;
+  border-block-start: var(--origin-action-line) solid currentColor;
+  transform-origin: left center;
+  transform: rotate(45deg);
+}
+
+.docs .docs-search-close::before,
+.docs .docs-search-close::after {
+  inset-inline-start: .62rem;
+  inset-block-start: calc(50% - .75px);
+  inline-size: .85rem;
+  border-block-start: var(--origin-action-line) solid currentColor;
+  transform: rotate(45deg);
+}
+
+.docs .docs-search-close::after { transform: rotate(-45deg); }
+
+.docs .docs-copy::before {
+  inset-inline-start: .64rem;
+  inset-block-start: calc(50% - .44rem);
+  inline-size: .52rem;
+  block-size: .59rem;
+  border-block-start: var(--origin-action-line) solid currentColor;
+  border-inline-start: var(--origin-action-line) solid currentColor;
+  border-start-start-radius: .08rem;
+}
+
+.docs .docs-copy::after {
+  inset-inline-start: .87rem;
+  inset-block-start: calc(50% - .22rem);
+  inline-size: .57rem;
+  block-size: .65rem;
+  border: var(--origin-action-line) solid currentColor;
+  border-radius: .08rem;
+}
+
+.docs :is(.docs-nav-panel, .docs-toc-panel) > summary::marker {
+  color: var(--sea, #176965);
+}
+
+@media print {
+  .origin-action-icon { display: none; }
+
+  .folio .toc .origin-action-chapter-number {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}

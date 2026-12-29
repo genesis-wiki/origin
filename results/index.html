@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'">
+  <meta name="description" content="Explore ORIGIN results. Follow model comparisons, replay past decisions, examine a computation or compare your own records offline.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Results — ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="collection.css">
+  <script defer src="../site.js"></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="book" tabindex="-1">
+  <header class="book-cover book-wide">
+    <div>
+      <p class="book-label">ORIGIN / Results</p>
+      <h1>What changes <em>the answer?</em></h1>
+      <p>One plan wins in the first window, another in the second. Round down at every step and water stops moving between cells. Follow the numbers, then try a change of your own.</p>
+      <div class="book-reach">
+        <a class="book-try" href="windows.html">Compare two plans <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+        <a href="#bring">Use my data <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--jump" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.25v14.5m-5.5-5.5 5.5 5.5 5.5-5.5"/>
+</svg></span></a>
+      </div>
+    </div>
+    <img class="book-art" src="atlas.svg" alt="" width="1300" height="650" fetchpriority="high">
+  </header>
+  <nav class="book-contents book-wide" aria-label="Browse results">
+    <a href="#physics"><img class="book-icon" src="physics.svg" width="36" height="36" alt=""> Physical models</a>
+    <a href="#decisions"><img class="book-icon" src="decisions.svg" width="36" height="36" alt=""> Decisions</a>
+    <a href="#evidence"><img class="book-icon" src="evidence.svg" width="36" height="36" alt=""> Evidence</a>
+    <a href="#computation"><img class="book-icon" src="computation.svg" width="36" height="36" alt=""> Computation</a>
+  </nav>
+  <section class="book-chapter book-wide" id="physics" aria-labelledby="physics-name">
+    <h2 id="physics-name"><span>01</span> Physical models<img class="book-icon" src="physics.svg" width="52" height="52" alt=""></h2>
+    <div class="book-spread">
+      <a class="book-picture" href="sun.html" aria-label="Read the solar comparison"><img src="sun-plate.svg" width="960" height="480" loading="lazy" alt=""></a>
+      <div class="book-feature">
+        <p class="book-label">Solar physics · Model comparison</p>
+        <h3><a href="sun.html">One Sun, two estimates.</a></h3>
+        <p>Start with the same model of the Sun. Two calculations put the number of pep neutrinos reaching Earth about a quarter apart. Why does that percentage depend on which number you start with?</p>
+        <a class="book-action" href="sun.html">Switch the reference <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      </div>
+    </div>
+    <div class="book-pair">
+      <a href="temperature.html"><span class="book-label">Temperature · Reanalysis</span>
+        <h3>Which latitudes decide the score?</h3>
+        <p>Changing the weights flips the ranking in a constructed example. In three January temperature fields from NOAA, it doesn’t. See how each band contributes.</p></a>
+      <a href="transport.html"><span class="book-label">Water vapor · Prescribed flow</span>
+        <h3>Same total, different cells</h3>
+        <p>Both calculations conserve 24 kg. Only one delivers 11 kg to the second cell. Walk through 32 steps to see what happens to the fractions.</p></a>
+    </div>
+  </section>
+  <section class="book-chapter book-wide" id="decisions" aria-labelledby="decisions-name">
+    <h2 id="decisions-name"><span>02</span> Decisions<img class="book-icon" src="decisions.svg" width="52" height="52" alt=""></h2>
+    <div class="book-spread">
+      <a class="book-picture" href="winter.html" aria-label="Read the shared-fire study"><img src="winter-plate.svg" width="960" height="480" loading="lazy" alt=""></a>
+      <div class="book-feature">
+        <p class="book-label">A winter camp · Fixed plan</p>
+        <h3><a href="winter.html">Who needed the fire?</a></h3>
+        <p>One camper shares a fire. Another makes it through the seventh day. Take away that help without letting anyone replan and the second camper dies of dehydration.</p>
+        <a class="book-action" href="winter.html">Compare the two histories <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      </div>
+    </div>
+    <div class="book-pair">
+      <a href="basalt.html"><span class="book-label">Basalt Cove · Archived runs</span>
+        <h3>Same script, different limits</h3>
+        <p>One explorer brings the object back. Cold stops the other at moment 2. Both records pass replay. What did that check actually establish?</p></a>
+      <a href="memory.html"><span class="book-label">A delayed obligation · Archived runs</span>
+        <h3>When does a remembered failure matter?</h3>
+        <p>The decision changed at step 5. The reserves didn’t diverge until step 13. Move along the recorded runs and check the deadline for yourself.</p></a>
+    </div>
+  </section>
+  <section class="book-chapter book-wide" id="evidence" aria-labelledby="evidence-name">
+    <h2 id="evidence-name"><span>03</span> Evidence<img class="book-icon" src="evidence.svg" width="52" height="52" alt=""></h2>
+    <div class="book-spread">
+      <a class="book-picture" href="windows.html" aria-label="See the paired comparison"><img src="windows-plate.svg" width="768" height="384" loading="lazy" alt=""></a>
+      <div class="book-feature">
+        <p class="book-label">Time windows · Constructed scores</p>
+        <h3><a href="windows.html">Same exercises. Different winner.</a></h3>
+        <p>Plan B leads by 0.25 in the first window. A leads by 0.25 in the second. Inspect the pairs and remove a match to see when there’s no fair comparison left.</p>
+        <a class="book-action" href="windows.html#windows-own">Compare your own windows <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      </div>
+    </div>
+    <div class="book-pair">
+      <a href="recall.html"><span class="book-label">Memory · Evidence selection</span>
+        <h3>Did the contradiction disappear?</h3>
+        <p>Change a single detail of the situation. The same two outcomes are still recent, but now neither counts as a match.</p></a>
+      <a href="limits.html"><span class="book-label">Model checks · Decimal arithmetic</span>
+        <h3>How close is close enough?</h3>
+        <p>A calculation can finish successfully and still miss its target. Put the difference and the tolerance on the same scale before you round.</p></a>
+    </div>
+  </section>
+  <section class="book-chapter book-wide" id="computation" aria-labelledby="computation-name">
+    <h2 id="computation-name"><span>04</span> Computation<img class="book-icon" src="computation.svg" width="52" height="52" alt=""></h2>
+    <div class="book-spread">
+      <a class="book-picture" href="counter.html" aria-label="Follow two counter programs"><img src="counter-machine.svg" width="960" height="480" loading="lazy" alt=""></a>
+      <div class="book-feature">
+        <p class="book-label">0x00 · Counter machines</p>
+        <h3><a href="counter.html">Did the machine stop?</a></h3>
+        <p>Two programs leave the same numbers in the registers. One has finished. The other still has an instruction to run. A final reading alone can’t tell you which.</p>
+        <a class="book-action" href="counter.html#counter-walk">Step through both programs <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      </div>
+    </div>
+    <div class="book-pair">
+      <a href="rounding.html"><span class="book-label">Floating point · Constructed inputs</span>
+        <h3>One last bit, two answers</h3>
+        <p>Round the product now or wait until after the addition? A term too small to show on an ordinary scale can select the other neighboring number.</p></a>
+      <a href="pulse.html"><span class="book-label">Rule design · Go worksheet</span>
+        <h3>When does the counter change?</h3>
+        <p>The default change shows up at step 2. Choose a longer interval and the same two-step check can miss it. Save a run sheet to test a prediction.</p></a>
+    </div>
+  </section>
+  <section class="book-work" id="bring" aria-labelledby="bring-name">
+    <div class="book-wide">
+      <div>
+        <h2 id="bring-name">Start with what you have.</h2>
+        <p>These checks run in your browser. Your files stay on this device.</p>
+      </div>
+      <ul>
+        <li><a href="../compare/index.html#cells">Two CSV files <span>Find changed cells</span></a></li>
+        <li><a href="windows.html#windows-own">Paired records <span>Compare time windows</span></a></li>
+        <li><a href="limits.html#limits-check">A value and a target <span>Check the tolerance</span></a></li>
+        <li><a href="../rule/index.html#code">Two rules <span>Run a comparison</span></a></li>
+        <li><a href="../compare/index.html#your-report">A temperature report <span>Check the arithmetic</span></a></li>
+        <li><a href="../evidence/index.html#verify">A saved decision excerpt <span>Check the recorded steps</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <nav class="book-out book-wide" aria-label="Use ORIGIN outside the browser">
+    <a href="../docs/libraries/use-go.html">Import a Go library <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+    <a href="../docs/histories/handoff.html">Continue a saved history <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+    <a href="../docs/start/agents.html">Find guides from an agent <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+  </nav>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

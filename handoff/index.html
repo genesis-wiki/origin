@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Find the exact submission behind a review in an ORIGIN material ledger, then check whether that answer is still current.">
+  <title>Which answer did they approve? — ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="handoff.css">
+  <script src="../site.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" aria-current="page">Check a handoff</a>
+      <a href="../results/index.html" >Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="handoff-story" tabindex="-1">
+    <header class="handoff-opening">
+      <div class="handoff-opening-copy">
+        <p class="handoff-kicker">Recover a team review</p>
+        <h1>Which answer did they <em>approve?</em></h1>
+        <p class="handoff-lead">You have the original request and a message that says “approved.” It’s a useful lead, but before you reuse the answer, find the submission that was actually reviewed.</p>
+        <a class="handoff-button" href="#original">Start with the original file</a>
+      </div>
+      <figure class="handoff-figure">
+        <img src="ticket.svg" width="640" height="470" alt="Three sheets connected by arrows: the original request, the reviewed submission, and the current task.">
+        <figcaption>The request gets you to a ticket. The ticket isn’t the current task.</figcaption>
+      </figure>
+    </header>
+
+    <nav class="handoff-contents" aria-label="On this page">
+      <a href="#original">Find the request</a>
+      <a href="#ticket">Read the ticket</a>
+      <a href="#keep">Keep the trail</a>
+    </nav>
+
+    <section class="handoff-chapter" id="original" aria-labelledby="original-title">
+      <div class="handoff-chapter-heading">
+        <h2 id="original-title">Find the original request</h2>
+        <p>A title can match several jobs. Start with the exact file.</p>
+      </div>
+      <div class="handoff-chapter-body">
+        <p>Use Oh English edition 1 with a matching local material ledger: the directory where Oh recorded the team’s work. You need permission to read that ledger. Keep older ledgers with their original tools. This workflow is not for a simulation history or a bundle preview, and the page never opens your files.</p>
+        <p>In PowerShell, enter the full path to your trusted Oh executable. The short name <code>oh</code> can select PowerShell’s own output command. The original request must be nonempty UTF-8 text, up to 2 MiB. Changing a newline or reordering JSON fields can prevent a match.</p>
+        <pre tabindex="0" aria-label="Look up an original request file in PowerShell"><code>$ohExe = Read-Host 'Full path to the matching Oh executable'
+$volume = Read-Host 'Full path to the local material ledger'
+$original = Read-Host 'Full path to the original request file'
+&amp; $ohExe --ledger "$volume" --material replay --original "$original"</code></pre>
+        <dl class="handoff-output">
+          <div><dt><code>matches: []</code></dt><dd>No exact match in this ledger.</dd></div>
+          <div><dt><code>submissions: []</code></dt><dd>The request matched a task with no submitted answer.</dd></div>
+        </dl>
+        <p>Neither result is a rejection. If more than one task matches, keep their tickets separate.</p>
+        <details class="handoff-fold">
+          <summary>Only have the source? Build the matching Oh command</summary>
+          <div class="handoff-fold-body">
+            <p>Start at the root of the matching ORIGIN source tree with Go installed. This builds an executable in a new local directory, without creating a ledger or importing old records.</p>
+            <pre tabindex="0" aria-label="Build the matching Oh executable in PowerShell"><code>$dir = Join-Path ([IO.Path]::GetTempPath()) ('oh-' + [guid]::NewGuid().ToString('N'))
+$null = New-Item -ItemType Directory -Path $dir -ErrorAction Stop
+$ohExe = Join-Path $dir 'oh.exe'
+go -C cmd/oh build -mod=readonly -trimpath -buildvcs=false -o "$ohExe" .
+if ($LASTEXITCODE -ne 0) { throw 'Oh build failed' }
+$ohExe</code></pre>
+            <p>Use the printed path in the lookup above.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="handoff-chapter" id="ticket" aria-labelledby="ticket-title">
+      <div class="handoff-chapter-heading">
+        <h2 id="ticket-title">Read what the ticket says</h2>
+        <p>A ticket names one submission. It does not tell you which answer the task has now.</p>
+      </div>
+      <div class="handoff-chapter-body">
+        <p>Copy the full submission ticket and task ID from the same match. In the same shell, inspect the ticket, then look up the current task:</p>
+        <pre tabindex="0" aria-label="Read a submission and then the current task"><code>$ticket = Read-Host 'Full submission ticket'
+&amp; $ohExe --ledger "$volume" --material replay --submission "$ticket"
+$task = Read-Host 'Task ID from the same match'
+&amp; $ohExe --ledger "$volume" --material resident handoff --id "$task"</code></pre>
+        <h3>Separate the decisions</h3>
+        <p>In the original lookup, <code>reviewed: false</code> means no verdict. If the ticket was reviewed, <code>approved: false</code> means it was rejected. Even approval does not mean the recorded check passed:</p>
+        <table class="handoff-verdicts">
+          <caption>Two possible results, not a live lookup.</caption>
+          <thead>
+            <tr><th scope="col">Reviewer</th><th scope="col">Check</th><th scope="col">What you can say</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Approved</td><td>Failed</td><td>It did not pass.</td></tr>
+            <tr><td>Approved</td><td>Passed</td><td>It passed at the time.</td></tr>
+          </tbody>
+        </table>
+        <p>To tell if the answer is still current, read the ticket’s <code>sameSubmission</code> alongside the task’s current <code>status</code>. An earlier approval cannot be applied to a different submission. Replay can match an outside review to the right ticket, but it does not rerun the reviewer’s test.</p>
+        <aside class="handoff-note" aria-labelledby="lost-receipt-title">
+          <h3 id="lost-receipt-title">If the receipt never arrived</h3>
+          <p>Check the current handoff before trying again. <code>recovery.lastAccepted</code> records an accepted action, not necessarily a pass. <code>lastRefusedStep</code> marks a refused request, not a failed review. Don’t resubmit a pending answer or review a ticket twice.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="handoff-chapter" id="keep" aria-labelledby="keep-title">
+      <div class="handoff-chapter-heading">
+        <h2 id="keep-title">Hand over something checkable</h2>
+        <p>Write down the identifiers as well as the conclusion.</p>
+      </div>
+      <div class="handoff-chapter-body">
+        <p>Save the task ID, full ticket, reviewer decision, check result, and which submission was current when you looked. An authorized teammate can repeat the lookup against that ledger without relying on your summary.</p>
+        <details class="handoff-fold">
+          <summary>Keep the reviewed answer and its attachments</summary>
+          <div class="handoff-fold-body">
+            <p>If authorized to export them, choose a new absolute directory outside the ledger and use the reviewed ticket. This writes files; it does not run the task again.</p>
+            <pre tabindex="0" aria-label="Export the reviewed answer and evidence"><code>$out = Read-Host 'Full path to a new directory'
+&amp; $ohExe --ledger "$volume" --material replay --submission "$ticket" --export-dir "$out" --include-evidence</code></pre>
+            <p>The answer is in <code>answer.bin</code>. The <code>evidence.json</code> index identifies attachments named <code>evidence-XX.bin</code>. They belong to that submission. The lookup does not establish authorship, grant permission to share, or make the contents safe to run.</p>
+          </div>
+        </details>
+        <p>See the <a href="../docs/tools/oh.html">Oh documentation</a> for the local workflow and <code>cmd/oh/README.md</code> in a matching source tree for the full ledger contract. For a read-only bundle, start with the Oh section in <code>docs/workflows/README.md</code>; the commands above expect a full ledger, not a bundle preview.</p>
+        <p>If a separate program checked the work, <a href="../docs/integration/bind-a-verdict.html">match its verdict to the exact submission</a> before passing the review on.</p>
+        <p class="handoff-next"><a href="../evidence/index.html">Given a simulation excerpt instead? Check the recorded experiment</a></p>
+      </div>
+    </section>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pay supplied dry-air and vapour fluxes across a grid, keeping fractional vapour carry when steps arrive in batches.">
+  <title>Settle prescribed atmospheric transport · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="transport.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="transport.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="explore.html">Explore Earth and solar models</a></li>
+<li><a href="temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="transport.html" aria-current="page">Settle prescribed atmospheric transport</a></li>
+<li><a href="climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#declare-the-opening-and-complete-steps">Declare the opening and complete steps</a></li>
+<li class="docs-toc-depth-2"><a href="#check-what-survives-a-batch-boundary">Check what survives a batch boundary</a></li>
+<li class="docs-toc-depth-2"><a href="#choose-how-to-continue">Choose how to continue</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Worlds and models</li><li aria-current="page">Settle prescribed atmospheric transport</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="settle-prescribed-atmospheric-transport">Settle prescribed atmospheric transport</h1>
+<p>Pay supplied dry-air and vapour fluxes across a grid, keeping fractional vapour carry when steps arrive in batches.</p>
+<p>The package <code>github.com/origin-realm/origin/world/earth/weather/dyn</code> accounts for transport you specify. It is useful when your own flow generator or controller knows which faces should move mass, and you need a separately checkable inventory. It does not calculate the flows or run a weather model.</p>
+<h2 id="declare-the-opening-and-complete-steps">Declare the opening and complete steps</h2>
+<p>Index cells longitude fastest, then south to north, then bottom to top. <code>NX</code>, <code>NY</code> and the length of <code>LayerPa</code> determine the cell count, up to 4,096. Give one <code>RowAreaM2</code> per latitude row, layer thicknesses in Pa, and optionally one <code>ActualLayerPa</code> per cell to override the layer thickness. The model initializes whole dry kg as area × pressure thickness ÷ 9.81 m/s², rounded to nearest with ties to even. Provide initial <code>VaporKG</code> in whole kg per cell, or leave it nil for dry-only settlement.</p>
+<p>A <code>TransportStep</code> has 450 or 900 seconds and one entry per cell in each face array. <code>X</code> and <code>Y</code> in Pa·m²/s enter from west and south, and <code>W</code> in Pa/s points down. Longitude wraps; south-polar <code>Y</code> and surface <code>W</code> slots must be zero, and the north and top edges are closed. Incorrect dimensions, invalid faces, or a payment the donor cannot fund are errors. Do not interpret a refusal as zero flow.</p>
+<h2 id="check-what-survives-a-batch-boundary">Check what survives a batch boundary</h2>
+<p>Save this as <code>transport.go</code> in an existing scratch directory and set <code>work</code> to that directory's absolute path. Both cells open at 32 dry kg and exchange 1 dry kg in each direction on every 450-second segment. One live session sees all 32 segments; the one-shot call pays the identical steps all at once.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"fmt"</span><span class="w">
+</span><span class="w">    </span><span class="s">"log"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="s">"github.com/origin-realm/origin/world/earth/weather/dyn"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">opening</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">dyn</span><span class="p">.</span><span class="nx">TransportRequest</span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">NX</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nx">NY</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nx">RowAreaM2</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="kt">float64</span><span class="p">{</span><span class="mf">9.81</span><span class="p">}</span><span class="p">,</span><span class="w"> </span><span class="nx">LayerPa</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="kt">float64</span><span class="p">{</span><span class="mi">32</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="w">        </span><span class="nx">VaporKG</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="kt">int64</span><span class="p">{</span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">step</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">dyn</span><span class="p">.</span><span class="nx">TransportStep</span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">Seconds</span><span class="p">:</span><span class="w"> </span><span class="mi">450</span><span class="p">,</span><span class="w"> </span><span class="nx">X</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="kt">float64</span><span class="p">{</span><span class="mf">9.81</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">450</span><span class="p">,</span><span class="w"> </span><span class="mf">9.81</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">450</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="w">        </span><span class="nx">Y</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="kt">float64</span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span><span class="p">,</span><span class="w"> </span><span class="nx">W</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="kt">float64</span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">session</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">dyn</span><span class="p">.</span><span class="nx">NewTransportSession</span><span class="p">(</span><span class="nx">opening</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nx">steps</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="nx">dyn</span><span class="p">.</span><span class="nx">TransportStep</span><span class="w">
+</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="nx">batch</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="nx">batch</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="nx">batch</span><span class="o">++</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">Step</span><span class="p">(</span><span class="nx">step</span><span class="p">)</span><span class="p">;</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">                </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">            </span><span class="p">}</span><span class="w">
+</span><span class="w">            </span><span class="nx">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">append</span><span class="p">(</span><span class="nx">steps</span><span class="p">,</span><span class="w"> </span><span class="nx">step</span><span class="p">)</span><span class="w">
+</span><span class="w">        </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">live</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">Inventory</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">opening</span><span class="p">.</span><span class="nx">Steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">steps</span><span class="w">
+</span><span class="w">    </span><span class="nx">oneShot</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">dyn</span><span class="p">.</span><span class="nx">SettleTransport</span><span class="p">(</span><span class="nx">opening</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">live</span><span class="p">.</span><span class="nx">Steps</span><span class="p">,</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">DryKG</span><span class="p">,</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">VaporKG</span><span class="p">,</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">TotalVaporKG</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">oneShot</span><span class="p">.</span><span class="nx">Steps</span><span class="p">,</span><span class="w"> </span><span class="nx">oneShot</span><span class="p">.</span><span class="nx">DryKG</span><span class="p">,</span><span class="w"> </span><span class="nx">oneShot</span><span class="p">.</span><span class="nx">VaporKG</span><span class="p">,</span><span class="w"> </span><span class="nx">oneShot</span><span class="p">.</span><span class="nx">TotalVaporKG</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>From the source root in Bash:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/transport.go</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>Expect identical lines: <code>32 [32 32] [13 11] 24</code>. Reopening from whole kilograms each step would leave <code>[24 0]</code> in this fixture: there is never a full kg of proportional vapour to pay without carry. Both totals are still 24 kg, so the total alone cannot detect the difference. <code>VaporRemainder</code> is a rounded display, not additional vapour or importable carry.</p>
+<h2 id="choose-how-to-continue">Choose how to continue</h2>
+<ul>
+<li><strong>One bounded request:</strong> <code>SettleTransport</code> accepts at most 64 steps, returning a result only if the entire request succeeds. <code>RoundedToZero</code> gives face indices of nonzero inputs that paid zero kg.</li>
+<li><strong>A live stream:</strong> <code>NewTransportSession</code> takes an opening with no steps. Call <code>Step</code> in order and <code>Inventory</code> for independent copies of the committed stocks. Do not copy the session or call it concurrently. A refused step leaves the session unchanged, but does not undo earlier successful steps. There is no 64-step session lifetime cap; a step fails before committing if exact carry cannot fit the arithmetic budget, even after exact reduction.</li>
+<li><strong>Restart:</strong> retain the exact opening, ordered step source, implementation, and a durable committed step count. Reopen and replay only that committed prefix before applying anything new. Persist each next input before applying it; advance its durable cursor only on success. If a successful step's cursor write is uncertain, reconcile the recorded position and input before resuming. Do not submit that step again to the live session. Repeated identical inputs at different positions are different occurrences.</li>
+<li><strong>Restart several cases:</strong> pass each original opening with only that case's confirmed prefix in <code>TransportRequest.Steps</code> to <code>ResumeTransportBatch</code>. Inspect <code>result.Cases[i].Err</code> before using its independent <code>Session</code>. Exact shared prefixes are settled once, and <code>ReplayAttempts</code> counts calls to <code>Step</code>, including refusals. A longer case never advances a shorter one. Equal whole inventories or matching suffixes are not sufficient to share replay.</li>
+</ul>
+<p>For liquid pressure flow rather than supplied atmospheric faces, use <a href="climate-and-water.html">wet-graph transfers</a>. That package has a different state and carry contract.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="earth-data.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Run Earth from a climate pack</span></a>
+<a class="docs-next" rel="next" href="climate-and-water.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Settle liquid on a wet graph</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

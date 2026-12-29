@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Validate your own monthly climate inputs and commit an Earth model day, or test the file path with a synthetic pack.">
+  <title>Run Earth from a climate pack · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="earth-data.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="earth-data.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="explore.html">Explore Earth and solar models</a></li>
+<li><a href="temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="earth-data.html" aria-current="page">Run Earth from a climate pack</a></li>
+<li><a href="transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#pick-the-input-route">Pick the input route</a></li>
+<li class="docs-toc-depth-2"><a href="#check-a-new-pipeline-at-five-degrees">Check a new pipeline at five degrees</a></li>
+<li class="docs-toc-depth-2"><a href="#prepare-your-own-forcing">Prepare your own forcing</a></li>
+<li class="docs-toc-depth-2"><a href="#reopen-only-the-matching-archive-family">Reopen only the matching archive family</a></li>
+<li class="docs-toc-depth-2"><a href="#locate-and-read-a-gridscale-patch-in-javascript">Locate and read a Gridscale patch in JavaScript</a></li>
+<li class="docs-toc-depth-2"><a href="#inspect-independently-pinned-clock-capsule-bytes">Inspect independently pinned clock capsule bytes</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Worlds and models</li><li aria-current="page">Run Earth from a climate pack</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="run-earth-from-a-climate-pack">Run Earth from a climate pack</h1>
+<p>Validate your own monthly climate inputs and commit an Earth model day, or test the file path with a synthetic pack.</p>
+<h2 id="pick-the-input-route">Pick the input route</h2>
+<ul>
+<li>For a <strong>new base archive</strong>, supply your own complete global forcing and geometry in the climate-pack format. The unversioned <code>soliii-globe</code> subcommands run the v1 model. They do not require an older archive.</li>
+<li>For a <strong>historical or later-family archive</strong>, keep the original generation, saved history, and bound inputs together. A base pack alone cannot start V2, V3, or Stable Earth. The source includes the implementation, not the historical bundle of global forcing, masks, terrain and opening states.</li>
+<li>For <strong>temperature CSVs</strong>, use <a href="temperature-history.html">temperature comparisons</a>. They are not convertible to a climate pack without additional physical inputs.</li>
+</ul>
+<h2 id="check-a-new-pipeline-at-five-degrees">Check a new pipeline at five degrees</h2>
+<p>Set <code>work</code> to an existing absolute output directory outside the checkout, and run from the source root in Bash. All output names below should be new. Run each line only after the previous one succeeds.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>./world/earth/ocean/cmd/climate-fixture<span class="w"> </span>-resolution<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/synthetic-pack</span><span class="s2">"</span><span class="w">
+</span>go<span class="w"> </span>build<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/soliii-globe</span><span class="s2">"</span><span class="w"> </span>./cmd/soliii-globe<span class="w">
+</span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/soliii-globe</span><span class="s2">"</span><span class="w"> </span>new<span class="w"> </span>-input<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/synthetic-pack</span><span class="s2">"</span><span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/earth</span><span class="s2">"</span><span class="w"> </span>-workers<span class="w"> </span><span class="m">1</span><span class="w">
+</span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/soliii-globe</span><span class="s2">"</span><span class="w"> </span>advance<span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/earth</span><span class="s2">"</span><span class="w"> </span>-from<span class="w"> </span><span class="m">0</span><span class="w"> </span>-until<span class="w"> </span><span class="m">1</span><span class="w"> </span>-workers<span class="w"> </span><span class="m">1</span><span class="w">
+</span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/soliii-globe</span><span class="s2">"</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/earth</span><span class="s2">"</span><span class="w"> </span>-day<span class="w"> </span><span class="m">1</span><span class="w"> </span>-workers<span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/day1.json</span><span class="s2">"</span><span class="w">
+</span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/soliii-globe</span><span class="s2">"</span><span class="w"> </span>verify<span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/earth</span><span class="s2">"</span><span class="w"> </span>-workers<span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/verify.json</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>The generator checks its own pack with the production reader and reports a 36 × 72 grid, 12 payloads and a manifest SHA-256. It deliberately includes edge cases, not observations. Use your validated pack in place of <code>synthetic-pack</code> to start a <strong>different new archive</strong> from your own data.</p>
+<p>Expect <code>day: 0</code> at birth and <code>day: 1</code> in the advance receipt and committed read. Compare <code>verify.json</code>'s <code>final.state_sha256</code> with the day-1 receipt and <code>source.manifest_sha256</code> with the exact input manifest bytes. <code>temperature.air_mk</code> is an absolute temperature; <code>sea_surface_anomaly_mm</code> is local freshwater-equivalent change since initialization, not observed sea level. A successful <code>verify</code> reproduces the archived calculation from the retained inputs. It does not validate the model against observations.</p>
+<p>If an advance is interrupted or returns an error, verify the committed head before selecting <code>-from</code>; a day may have committed even if writing an optional checkpoint failed. Do not overwrite a prior result or manually edit a manifest to get a replay to pass.</p>
+<h2 id="prepare-your-own-forcing">Prepare your own forcing</h2>
+<p>The full format and a 5-degree NumPy exporter are in <code>world/earth/ocean/README.md</code> in the source tree. The pack includes one <code>manifest.json</code> plus signed little-endian integer payloads with shapes, units, and exact-byte SHA-256 values. Use the exact file contract rather than renaming files from an older pack.</p>
+<ul>
+<li>At 5°, the geometry is 36 × 72, south to north, eastward from 0°. Centres are −87.5° + 5° × row and 2.5° + 5° × column. Geometry includes cell area, elevation, land fraction, raw ice fraction, and land-only elevation.</li>
+<li>At 0.5°, the world geometry is 360 × 720; monthly source fields are 120 × 180. The supplied climate-cell mapping must match the specified nearest native cells. It is not statistical downscaling.</li>
+<li>Supply all 12 months of temperature, precipitation, snowfall, evaporation, shortwave, wind speed and specific humidity. Encodings are mK, three water rates in kg/(m²·s) × 10⁹, mW/m², mm/s and kg/kg × 10⁷ respectively. Precipitation includes snowfall; evaporation retains its sign, positive for upward water loss. Convert accumulated water to a rate using its actual source duration. The v1 model repeats monthly forcing on a 365-day calendar; one model day is 86,400 s.</li>
+<li>Remap upstream with documented coverage, coordinates and units. The loader checks what the format can establish, not source provenance. Do not treat a missing observation as a zero or a passing manifest as evidence that your remap was correct.</li>
+</ul>
+<p>Go readers can call <code>ocean.Load(dir)</code> from <code>github.com/origin-realm/origin/world/earth/ocean</code> without creating an archive. Use cell ID <code>row*Grid.Cols+col</code> and zero-based month for <code>Inputs.At(cellID, month)</code>. These are stored integer values. Without a bound joint mask, v1's <code>raw_min_land_ice_upper_bound</code> is an upper bound, not measured overlap; its nearest-ocean runoff rule is not a river network.</p>
+<h2 id="reopen-only-the-matching-archive-family">Reopen only the matching archive family</h2>
+<p>Use <code>go run -mod=readonly ./cmd/soliii-globe -help</code> at the source root to identify your generation's verbs and flags. For V2, <code>new-v2</code> requires <code>-joint-mask</code>, <code>-coast</code>, and <code>-ice-support</code> as well as the base <code>-input</code> and <code>-out</code>. V3 adds terrain and, depending on the command, matching birth material and exact state digests. Stable recipes may also require separately pinned drainage material. Select a recipe at birth; do not change it when reopening an archive. If a required input or trusted digest is absent, use a new v1 pack or an independent component rather than claiming the historical run has been reproduced.</p>
+<p>The later <code>-read-out</code> publication options are not ordinary advance: v3-a and v3-b require a clean revision-stamped executable for that export. A source-only build can lack the stamp. A valid pack, a successful advance, and a published read artifact are separate checks. The native history and bound materials are the reopenable record; display cells and budget summaries are not checkpoints. For v1, <code>world/earth.Runner.Read</code> returns a verified committed <code>Frame</code>, and <code>Runner.Verify</code> replays the native archive. <code>world/earth/checkpoint</code> accelerates some reads; a checkpoint file alone cannot authorize a cut. <code>world/earth/readport</code> serves engineering frame views, and <code>world/earth/gridscale</code> is for grid display and sampling, not temperature-band validation.</p>
+<h2 id="locate-and-read-a-gridscale-patch-in-javascript">Locate and read a Gridscale patch in JavaScript</h2>
+<p>Use Gridscale for rendering or sampling a local surface reconstructed from minute-cell means. It is not the <a href="temperature-history.html">analysis grid for temperature fields</a>, and neither grid substitutes for the other. The shipped ES modules in <code>world/earth/gridscale/js</code> need Node 22 or later but no npm packages, network, or globe archive for coordinate lookup.</p>
+<p>From the source root in Bash, locate the same longitude on either side of the wrap:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">node<span class="w"> </span>--input-type<span class="o">=</span>module<span class="w"> </span>-e<span class="w"> </span><span class="s2">"import { locate } from './world/earth/gridscale/js/core.mjs'; console.log(locate(0, 180), locate(0, -180))"</span><span class="w">
+</span></code></pre>
+<p>Both addresses have <code>Row: 5399, Col: 0, X: 0, Y: 12145655808</code>. Arguments are latitude then longitude in degrees, both finite JavaScript numbers: latitude −90 to 90, longitude −540 to 540. If the values arrive as form or URL strings, reject missing or blank fields before converting them; <code>locate</code> does not coerce strings. Rows increase south, columns east, and <code>X</code> and <code>Y</code> are local integer ticks. An exact latitude boundary belongs to the minute north of it; a longitude boundary belongs to the minute east of it. Do not pass the south-to-north CSV row index here.</p>
+<p>To read actual surface values, use the Go package <code>github.com/origin-realm/origin/world/earth/gridscale</code> with an existing compatible snapshot. Call <code>world.Patch(row, col)</code> on the <code>*gridscale.World</code> and, after checking its error, write the returned patch with <code>encoding/json</code>. Go needs the complete neighborhood and, at a polar row, the full longitude ring. JavaScript cannot generate the patch from a height file or fetch missing neighbors. Set <code>patch_json</code> to the absolute path of your exported patch, then run this from the source root in Bash:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">node<span class="w"> </span>--input-type<span class="o">=</span>module<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$patch_json</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'NODE'
+import { readFile } from 'node:fs/promises'
+import { camera, locate, query } from './world/earth/gridscale/js/core.mjs'
+
+const patch = JSON.parse(await readFile(process.argv[2], 'utf8'))
+const lat = 90 - (patch.Row + 0.5) / 60
+const lon = (patch.Col + 0.5) / 60 - 180
+const sample = query(patch, lat, lon, 0.1)
+console.log(sample.Ground, sample.Levels.length, sample.Levels[sample.Selected])
+
+const unproject = camera(lat, lon, patch.Version)
+const nearby = unproject(0.1, 0)
+if (nearby) console.log(locate(...nearby))
+NODE</span><span class="w">
+</span></code></pre>
+<p>Expect a point value and 12 levels; <code>Selected</code> chooses a level for the requested 0.1 m scale, not a different point value. <code>H</code> is elevation in m, <code>S</code> is snow water equivalent in kg/m², and <code>P</code> is live plant carbon in kgC/m². <code>camera</code> maps east/north metres to coordinates on the visible hemisphere, or returns <code>null</code> beyond the projected disk. If a coordinate falls in another minute, obtain that minute's patch before querying it. Finer reconstructed spacing does not supply finer observational accuracy.</p>
+<p><code>query</code> reads <code>patch.Version</code> and verifies the parent geometry. Preserve that ID when moving patches between Go and JS: <code>kedu/grid/2</code> and <code>kedu/grid/1</code> use different sphere radii, and <code>camera</code> and <code>cellArea</code> default to version 2 if you omit it. The caller chooses the snapshot; the library does not advance time or infer a current state from an archive day. Keep opening-seal <code>t_us</code> as a decimal string and use Go for archive days outside JavaScript's safe integer range.</p>
+<h2 id="inspect-independently-pinned-clock-capsule-bytes">Inspect independently pinned clock capsule bytes</h2>
+<p>Use <code>earth.VerifyV3ClockCapsule</code> from <code>github.com/origin-realm/origin/world/earth</code> to check a V3 clock capsule in memory without opening an archive. Supply the exact capsule bytes and a 64-character lowercase hexadecimal SHA-256 pin obtained independently from a trusted source. Computing the pin from the bytes you just received would not check them against an independent expectation. In a Go function returning <code>error</code>, with <code>fmt</code> and the Earth package imported as <code>earth</code>:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="nx">info</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">earth</span><span class="p">.</span><span class="nx">VerifyV3ClockCapsule</span><span class="p">(</span><span class="nx">capsuleBytes</span><span class="p">,</span><span class="w"> </span><span class="nx">expectedSHA256</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Printf</span><span class="p">(</span><span class="s">"day=%d elapsed_us=%d bytes=%d\n"</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="nx">info</span><span class="p">.</span><span class="nx">PhysicalDay</span><span class="p">,</span><span class="w"> </span><span class="nx">info</span><span class="p">.</span><span class="nx">ElapsedMicroseconds</span><span class="p">,</span><span class="w"> </span><span class="nx">info</span><span class="p">.</span><span class="nx">SizeBytes</span><span class="p">)</span><span class="w">
+</span></code></pre>
+<p>On success, <code>V3ClockCapsuleInfo</code> also gives the schema, exact capsule digest, closing <code>StateSHA256</code>, and the digests and decoded sizes of the <code>Aion</code>, <code>World</code>, and <code>Moments</code> books. Elapsed microseconds are measured from the checked physical epoch, not UTC. The verifier rejects invalid pins, out-of-bounds bodies, pin mismatches, and malformed contents; there is no partial result to use on error.</p>
+<p>Success checks the capsule's canonical form, daily position, embedded book byte digests, and closing state against the compact receipt. It does not authenticate the sender, validate the books as journals, or check their binding to external static inputs. A metadata result is not evidence that the run can be replayed or resumed.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="temperature-history.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Compare gridded temperatures</span></a>
+<a class="docs-next" rel="next" href="transport.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Settle prescribed atmospheric transport</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pack your own closed line log as standard gzip and tell recovered bytes apart from a structurally inspected ORIGIN journal or a verified replay.">
+  <title>Archive and inspect records · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="archive-records.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="archive-records.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="archive-records.html" aria-current="page">Archive and inspect records</a></li>
+<li><a href="recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#carry-a-file-that-another-program-can-read">Carry a file that another program can read</a></li>
+<li class="docs-toc-depth-2"><a href="#recover-without-an-origin-runtime">Recover without an ORIGIN runtime</a></li>
+<li class="docs-toc-depth-2"><a href="#ask-a-native-journal-a-different-question">Ask a native journal a different question</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Go libraries</li><li aria-current="page">Archive and inspect records</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="archive-and-inspect-records">Archive and inspect records</h1>
+<p>Pack your own closed line log as standard gzip and tell recovered bytes apart from a structurally inspected ORIGIN journal or a verified replay.</p>
+<h2 id="carry-a-file-that-another-program-can-read">Carry a file that another program can read</h2>
+<p>Set up a <a href="use-go.html">separate Go module</a>. Take a closed regular file, such as your own JSON Lines maintenance record. Close its writer and keep it quiescent. The compressor checks framing and limits, not JSON semantics: use newline-terminated records; an unfinished final line is not a complete record. Pass absolute paths and a new destination. The limits bound the original bytes and compressed carrier independently.</p>
+<p>Save this as <code>main.go</code> in your consumer project. It archives once and emits the byte identities on standard output.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"context"</span><span class="w">
+</span><span class="w">    </span><span class="s">"encoding/hex"</span><span class="w">
+</span><span class="w">    </span><span class="s">"encoding/json"</span><span class="w">
+</span><span class="w">    </span><span class="s">"log"</span><span class="w">
+</span><span class="w">    </span><span class="s">"os"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="s">"github.com/origin-realm/origin/chronos"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nx">os</span><span class="p">.</span><span class="nx">Args</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="s">"usage: record-tools ABS_INPUT ABS_NEW_GZIP"</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">limits</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">chronos</span><span class="p">.</span><span class="nx">JournalArchiveLimits</span><span class="p">{</span><span class="nx">HistoryBytes</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="nx">CarrierBytes</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">identity</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">chronos</span><span class="p">.</span><span class="nx">ArchiveJournal</span><span class="p">(</span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w"> </span><span class="nx">os</span><span class="p">.</span><span class="nx">Args</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span><span class="w"> </span><span class="nx">os</span><span class="p">.</span><span class="nx">Args</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span><span class="w"> </span><span class="nx">limits</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">record</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kt">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="s">"history_bytes"</span><span class="p">:</span><span class="w">  </span><span class="nx">identity</span><span class="p">.</span><span class="nx">HistoryBytes</span><span class="p">,</span><span class="w">
+</span><span class="w">        </span><span class="s">"history_sha256"</span><span class="p">:</span><span class="w"> </span><span class="nx">hex</span><span class="p">.</span><span class="nx">EncodeToString</span><span class="p">(</span><span class="nx">identity</span><span class="p">.</span><span class="nx">HistorySHA256</span><span class="p">[</span><span class="p">:</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="w">        </span><span class="s">"carrier_bytes"</span><span class="p">:</span><span class="w">  </span><span class="nx">identity</span><span class="p">.</span><span class="nx">CarrierBytes</span><span class="p">,</span><span class="w">
+</span><span class="w">        </span><span class="s">"carrier_sha256"</span><span class="p">:</span><span class="w"> </span><span class="nx">hex</span><span class="p">.</span><span class="nx">EncodeToString</span><span class="p">(</span><span class="nx">identity</span><span class="p">.</span><span class="nx">CarrierSHA256</span><span class="p">[</span><span class="p">:</span><span class="p">]</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">json</span><span class="p">.</span><span class="nx">NewEncoder</span><span class="p">(</span><span class="nx">os</span><span class="p">.</span><span class="nx">Stdout</span><span class="p">)</span><span class="p">.</span><span class="nx">Encode</span><span class="p">(</span><span class="nx">record</span><span class="p">)</span><span class="p">;</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>Place your own log at <code>events.jsonl</code> in the project directory. For example, in Bash from that directory:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="o">(</span><span class="w">
+    </span><span class="nb">set</span><span class="w"> </span>-o<span class="w"> </span>noclobber<span class="w">
+    </span><span class="nv">GOWORK</span><span class="o">=</span>off<span class="w"> </span><span class="nv">GOTOOLCHAIN</span><span class="o">=</span><span class="nb">local</span><span class="w"> </span><span class="nv">GOPROXY</span><span class="o">=</span>off<span class="w"> </span>go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>.<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/events.jsonl</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/events.jsonl.gz</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>sender.json<span class="w">
+</span><span class="o">)</span><span class="w">
+</span></code></pre>
+<p>A successful call yields a gzip and a JSON record with the original and carrier lengths and their SHA-256 digests. With different input bytes, expect different identities; even the whitespace and line endings of the original enter its digest. Retain the JSON through a trusted channel separate from the carrier. Digests from the same untrusted source do not establish origin.</p>
+<p>If the command fails, the caller must not promote the output or its identity record: a created file may remain on failure. Check the source writer, complete record framing, file paths and both byte limits. Retry with fresh output names instead of taking a partial file to be a successful prior archive.</p>
+<h2 id="recover-without-an-origin-runtime">Recover without an ORIGIN runtime</h2>
+<p>A standard gzip reader can recover the original bytes, including line endings. Neither gzip recovery nor the two Go archive helpers acquire ORIGIN native journal custody; archive a regular file only after its writer has finished and the source is quiescent. For untrusted input, compare the carrier length and digest with the trusted record, bound decompression to the expected original size, and check the original length and digest before using the result. In Go, <code>chronos.MaterializeJournalArchive(ctx, source, destination, expected, limits)</code> enforces both pinned identities, the bounds and single-member framing, while writing to a fresh destination. <code>expected</code> is a <code>chronos.JournalArchiveIdentity</code>: convert each pinned hex digest to a 32-byte array and use the pinned counts rather than measuring the received file to invent its expected identity. Failure can leave an incomplete destination here too. Recovery proves byte correspondence, not event validity, authorship or authority to append.</p>
+<h2 id="ask-a-native-journal-a-different-question">Ask a native journal a different question</h2>
+<p>Path-based ORIGIN journal inspection uses a native ownership backend, even for a read-only call. Use Windows or Linux outside Android, on a filesystem that supports that backend. Other targets refuse ownership with <code>ErrJournalOwnershipUnsupported</code>. This applies to <code>chronos.InspectJournalWithEvidence</code>, <code>kernel.OpenVerifiedJournalHistory</code>, and <code>tekton/inspector.Open</code>; successful gzip extraction on another platform does not show that these APIs can inspect the result there.</p>
+<p>For a closed ORIGIN journal, <code>chronos.InspectJournalWithEvidence(path)</code> returns the parsed, detached ledger and <code>JournalEvidence{Bytes, SHA256}</code> from the same descriptor. It uses read ownership and refuses a conflicting owner; if it reports <code>ErrJournalNeedsRepair</code>, it leaves the tail untouched. Keep the original and resolve custody or recovery before drawing conclusions. Read-only inspection does not replay laws. For a native world and matching replay runtime, use <code>kernel.OpenVerifiedJournalHistory(path, replay)</code> for law-verified history, then <code>ReadHistoryPage</code> or <code>PrefixAnchor</code>. Copying bytes, parsing bytes, replaying laws and gaining write access are separate operations.</p>
+<p>When integrating stored native values, <code>proto/spec</code> defines the contract for current types such as <code>Prayer</code>, <code>Decree</code>, <code>Ark</code> and <code>Scroll</code>. Use each native validator where the call expects it, not an ad hoc JSON struct asserting equivalent semantics. For comparing allowed structured values, <code>spec.CanonicalBytes(value)</code> and <code>spec.CanonicalDigest(value)</code> work on the canonical value representation; that identity is not the byte digest of the gzip or journal, nor does canonical encoding verify an event. Preserve bytes and revision when the original representation matters.</p>
+<p>For a <strong>legacy</strong> chronicle, <code>github.com/origin-realm/origin/tekton/inspector</code> takes a different route: <code>inspector.Open(path)</code> reads a legacy chronicle; <code>Trace(seal,depth)</code> follows recorded causal ancestry, <code>Reconstruct(moment)</code> projects state from deltas and <code>Audit()</code> reports consistency findings. This uses the root package's <code>origin.Decree</code> with <code>origin.Moment</code> and <code>origin.Sigil</code>, not <code>spec.Decree</code> with a native event ID. Don't pass a generic gzip or assume the legacy view validates current world law. For supervised resident state and recorded progress, use <a href="inspect-managed-work.html">managed inspection</a> instead.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="exact-numbers.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Keep exact numbers across a boundary</span></a>
+<a class="docs-next" rel="next" href="recall-and-policy.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Learn from witnessed outcomes</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

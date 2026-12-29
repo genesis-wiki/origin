@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A two-cell experiment shows why conserving the total does not prove transport put the water vapor in the right place. Inspect every step and reproduce the native check.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Same total, different cells | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="transport.css">
+  <script src="../site.js" defer></script>
+  <script src="transport.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="field" tabindex="-1">
+    <header class="field-open">
+      <a class="field-back" href="index.html">All results</a>
+      <p class="field-kicker">Prescribed atmospheric transport</p>
+      <h1>Same total, different cells</h1>
+      <p class="field-lede">Both calculations still have 24 kg of water vapor after 32 steps. Keep the fractional carry and the two cells end at 13 and 11 kg. Drop it at every step and they stay at 24 and 0.</p>
+      <nav class="transport-entry" aria-label="Ways to check this result">
+        <a href="#transport-steps">Inspect the steps</a>
+        <a href="../docs/worlds/transport.html#check-what-survives-a-batch-boundary">Run the native check</a>
+      </nav>
+    </header>
+
+    <figure class="field-plate transport-plate">
+      <img class="transport-plate-wide" src="transport-plate.svg" width="960" height="480" alt="Two pairs of cells after 32 steps. With carry the 24 kilograms of water vapor split into 13 in cell A and 11 in B. Without carry all 24 stay in A.">
+      <div class="transport-plate-stacked" role="img" aria-label="After 32 steps with carry: 13 kilograms in cell A, 11 in B. Without carry: 24 in A, zero in B. Both have the same dry-air exchange and 24 kilograms of water vapor total.">
+        <p>After 32 steps <span>Final water vapor (kg)</span></p>
+        <div class="transport-crop"><img src="transport-plate.svg" width="960" height="480" alt=""></div>
+        <div class="transport-crop transport-crop-right"><img src="transport-plate.svg" width="960" height="480" alt=""></div>
+      </div>
+      <figcaption>The arrows show the same dry-air exchange in both cases. The bars partition the same 24 kg of water vapor between cells A and B.</figcaption>
+    </figure>
+
+    <section class="field-lab transport-lab" id="transport-steps" aria-labelledby="transport-steps-title">
+      <h2 id="transport-steps-title">Follow the missing kilogram</h2>
+      <p>Start at step 0 and advance twice. At step 1 the whole-kilogram readings match; at step 2, cell B has its first kilogram only in the row that kept the carry.</p>
+
+      <div class="transport-controls" id="transport-controls" hidden>
+        <label for="transport-slider">Completed 450-second steps</label>
+        <div class="transport-scrub">
+          <button id="transport-prev" type="button" aria-label="Previous step">−1</button>
+          <input id="transport-slider" type="range" min="0" max="32" step="1" value="32">
+          <button id="transport-next" type="button" aria-label="Next step">+1</button>
+        </div>
+        <div class="transport-jumps" role="group" aria-label="Jump to a step">
+          <button type="button" data-transport-jump="0">Start over</button>
+          <button type="button" data-transport-jump="16">Batch boundary</button>
+          <button type="button" data-transport-jump="32">Final step</button>
+        </div>
+        <span class="transport-visually-hidden" id="transport-announcement" role="status"></span>
+      </div>
+
+      <div class="transport-board">
+        <div class="transport-board-head">
+          <p>After step <strong id="transport-step">32</strong> of 32</p>
+          <p id="transport-dot-key" hidden>Each dot is 1 kg of vapor</p>
+        </div>
+
+        <div class="transport-ledgers">
+          <section class="transport-ledger" aria-labelledby="transport-live-title">
+            <h3 id="transport-live-title">Keep the fractions</h3>
+            <p>Keep one live session through both batches.</p>
+            <dl class="transport-stocks">
+              <div>
+                <dt>Cell A</dt>
+                <dd><span data-transport-whole="0">13</span> kg</dd>
+                <dd class="transport-marks" data-transport-marks="0" aria-hidden="true" hidden></dd>
+                <dd class="transport-carry">Carry: <span data-transport-carry="0">9/32</span> kg</dd>
+              </div>
+              <div>
+                <dt>Cell B</dt>
+                <dd><span data-transport-whole="1">11</span> kg</dd>
+                <dd class="transport-marks" data-transport-marks="1" aria-hidden="true" hidden></dd>
+                <dd class="transport-carry">Carry: <span data-transport-carry="1">23/32</span> kg</dd>
+              </div>
+            </dl>
+            <p class="transport-total">Whole vapor total <strong data-transport-total="0">24 kg</strong></p>
+          </section>
+
+          <section class="transport-ledger transport-ledger-drop" aria-labelledby="transport-drop-title">
+            <h3 id="transport-drop-title">Drop the fractions</h3>
+            <p>Reopen from whole kilograms before every step.</p>
+            <dl class="transport-stocks">
+              <div>
+                <dt>Cell A</dt>
+                <dd><span data-transport-whole="2">24</span> kg</dd>
+                <dd class="transport-marks" data-transport-marks="2" aria-hidden="true" hidden></dd>
+              </div>
+              <div>
+                <dt>Cell B</dt>
+                <dd><span data-transport-whole="3">0</span> kg</dd>
+                <dd class="transport-marks" data-transport-marks="3" aria-hidden="true" hidden></dd>
+              </div>
+            </dl>
+            <p class="transport-total">Whole vapor total <strong data-transport-total="1">24 kg</strong></p>
+          </section>
+        </div>
+      </div>
+      <p class="transport-method-note">Exact browser arithmetic for this two-cell example, not a live Go run. Carry is a pending fraction of a transfer, not another stock of water. Both cells always hold 32 kg of dry air.</p>
+      <noscript><p>The final readout is shown above. The explanation below walks through the first two steps without JavaScript.</p></noscript>
+    </section>
+
+    <section class="field-prose">
+      <h2>What the whole kilos leave out</h2>
+      <p>Both cells start with 32 kg of dry air. Only cell A starts with vapor: 24 kg. Every 450 seconds, 1 kg of dry air is sent in each direction across the two faces of a grid that wraps in longitude. In this fixture both dry-air payments fall at the end of the step. Each takes one thirty-second of its donor’s opening vapor, calculated before either receipt is added.</p>
+      <p>At step 1, cell A owes 24/32 kg of vapor. That is too little to pay a whole kilogram. Record the fraction and the next step adds another 24/32 kg: now A can send 1 kg and carry 16/32 forward. Throw away the fraction instead and the unpaid 24/32 repeats at every step. No water disappears; the transfer never happens.</p>
+      <p>The guide checks that a live session receiving two batches of 16 complete steps agrees with a single request containing all 32. Reopening each step from whole kilograms is a different calculation, not what batching does. At step 16, ask what would happen if you saved only the whole-kilogram readout and discarded the carry.</p>
+    </section>
+
+    <aside class="field-source transport-source" aria-labelledby="transport-source-title">
+      <h2 id="transport-source-title">Check your own batch boundary</h2>
+      <p>Use the <a href="../docs/worlds/transport.html#check-what-survives-a-batch-boundary">two-cell example in the transport guide</a>. Look for <code>32 [32 32] [13 11] 24</code> twice: the live session and the one-request result. For your own transport, check the cell-by-cell inventory as well as the total. To resume, keep the exact opening, ordered step inputs and committed step count; replay that prefix. Don’t restart from a stock report.</p>
+      <p>The published fixture provides the opening, flow, duration and final whole-kilogram results. Intermediate values and exact fractions here are recomputed from the single active payment per step. The implementation rules are in the separate source tree: <code>world/earth/weather/dyn/internal/drymass/ledger.go</code> schedules payments, and <code>world/earth/weather/dyn/internal/drymass/vapor.go</code> accounts for vapor and donor carry.</p>
+      <p>This is a check on accounting for supplied flows. It is not a weather forecast, a test of which flows are realistic, or a bound on transport error in other grids.</p>
+    </aside>
+    <nav class="field-next" aria-label="Continue reading">
+      <a href="pulse.html">Check the first step that differs <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      <a href="index.html">More results</a>
+      <a href="../docs/worlds/transport.html#choose-how-to-continue">Keep a live session or restart by replay</a>
+    </nav>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

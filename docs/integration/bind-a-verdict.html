@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use Oh --check-input to file an external verdict bound to one submission without rerunning the verifier.">
+  <title>Bind an external verdict to an exact Oh submission · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="bind-a-verdict.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="bind-a-verdict.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="bind-a-verdict.html" aria-current="page">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#select-the-filing-then-extract-its-bytes">Select the filing, then extract its bytes</a></li>
+<li class="docs-toc-depth-2"><a href="#emit-the-report-and-file-the-decision">Emit the report and file the decision</a></li>
+<li class="docs-toc-depth-2"><a href="#recover-without-repeating-the-work">Recover without repeating the work</a></li>
+<li class="docs-toc-depth-2"><a href="#use-the-protocol-the-question-was-filed-with">Use the protocol the question was filed with</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Integration</li><li aria-current="page">Bind an external verdict to an exact Oh submission</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="bind-an-external-verdict-to-an-exact-oh-submission">Bind an external verdict to an exact Oh submission</h1>
+<p>Run your own validator on an ordinary filing, then use <code>--check-input</code> to reject an approval whose report names different inputs. A filing here is an Oh submission in a local materials volume, <strong>not</strong> a Git commit or a working tree. For the human claim and review steps, see <a href="../tools/oh.html#review-what-was-actually-filed">Review what was actually filed</a>.</p>
+<h2 id="select-the-filing-then-extract-its-bytes">Select the filing, then extract its bytes</h2>
+<p>The operator supplies the authorized original writable volume and task ID. The submitter uses their own <code>task.claimRef</code> to file and gives the reviewer the volume, task ID and full <code>task.submissionRef</code> from the pending view. A claim reference and a selection ticket are not review tickets. The reviewer uses their own declared seat and a different model family from the submitter. Pass the task ID and <strong>submission</strong> ticket to your validator as run context; it needs no claim or write permission.</p>
+<p>In PowerShell, let <code>$ohExe</code> be the absolute path to the matching trusted executable, <code>$volume</code> the authorized volume, and <code>$taskId</code> and <code>$ticket</code> the handed-off identifiers. Do not discover the ticket by guessing from the content. A replacement can have identical bytes and a different ticket.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$local</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="s1">'--ledger'</span><span class="p">,</span> <span class="nv">$volume</span><span class="p">,</span> <span class="s1">'--material'</span><span class="p">)</span>
+<span class="nv">$pendingRaw</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">pending</span><span class="n">-review</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--submission=</span><span class="s2">$</span><span class="s2">ticket</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Stop: could not confirm the exact pending filing.'</span> <span class="p">}</span>
+<span class="nv">$pending</span> <span class="p">=</span> <span class="nv">$pendingRaw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$pending</span><span class="p">.</span><span class="n">task</span><span class="p">.</span><span class="n">task</span> <span class="o">-cne</span> <span class="nv">$taskId</span> <span class="o">-or</span> <span class="nv">$pending</span><span class="p">.</span><span class="n">task</span><span class="p">.</span><span class="n">submissionRef</span> <span class="o">-cne</span> <span class="nv">$ticket</span> <span class="o">-or</span>
+    <span class="nv">$pending</span><span class="p">.</span><span class="n">reviewGuide</span><span class="p">.</span><span class="n">mode</span> <span class="o">-cne</span> <span class="s1">'external'</span> <span class="o">-or</span>
+    <span class="nv">$pending</span><span class="p">.</span><span class="n">reviewGuide</span><span class="p">.</span><span class="n">inputMatchOption</span> <span class="o">-cne</span> <span class="s1">'--check-input'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'Stop: this packet does not select the ordinary input-match route.'</span>
+<span class="p">}</span>
+
+<span class="nv">$originalFile</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'New absolute path for the extracted original'</span>
+<span class="nv">$bodyFile</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'New absolute path for the extracted body'</span>
+<span class="nv">$originalHash</span> <span class="p">=</span> <span class="nv">$pending</span><span class="p">.</span><span class="n">submissionMaterial</span><span class="p">.</span><span class="n">originalSha256</span>
+<span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">extract</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span> <span class="p">-</span><span class="n">-kind</span> <span class="n">original</span> <span class="s2">"</span><span class="s2">--ref=</span><span class="s2">$</span><span class="s2">originalHash</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--out=</span><span class="s2">$</span><span class="s2">originalFile</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Stop: original extraction did not confirm.'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">extract</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span> <span class="p">-</span><span class="n">-kind</span> <span class="n">body</span> <span class="s2">"</span><span class="s2">--submission=</span><span class="s2">$</span><span class="s2">ticket</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--out=</span><span class="s2">$</span><span class="s2">bodyFile</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Stop: body extraction did not confirm.'</span> <span class="p">}</span>
+</code></pre>
+<p>These are the packet's <code>reviewGuide.takeOriginalCommand</code> and <code>reviewGuide.takeBodyCommand</code> in variable form. Choose different new files outside the volume. The original uses its content digest; the pending body uses the ticket, <strong>not</strong> <code>submissionMaterial.bodySha256</code>. Don't copy text from displayed JSON or re-save the extracted bytes in an editor.</p>
+<h2 id="emit-the-report-and-file-the-decision">Emit the report and file the decision</h2>
+<p>Have the validator hash the exact original and body bytes it reads for its checks, before any text normalization. Compare those hashes independently with <code>submissionMaterial.originalSha256</code> and <code>submissionMaterial.bodySha256</code>; don't have the validator echo hashes borrowed from the packet. Capture stdout directly as bytes in a regular file, with diagnostics separate, and save the process's actual exit code. <code>--stdout</code> expects the file path, not JSON text. The file must be at most 2 MiB and consist of one UTF-8 JSON object without a BOM; no banners, arrays, multiple objects, or text wrappers. Preserve even its whitespace as emitted.</p>
+<p>For approval, Oh requires exit <strong>0</strong> and these top-level report fields:</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Field, Required shape and meaning">
+<table>
+<thead>
+<tr>
+<th scope="col">Field</th>
+<th scope="col">Required shape and meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>taskId</code></td>
+<td>String exactly equal to <code>task.task</code>, not the question wording.</td>
+</tr>
+<tr>
+<td><code>submissionRef</code></td>
+<td>String exactly equal to the selected full <code>task.submissionRef</code>, 64 lowercase hexadecimal characters.</td>
+</tr>
+<tr>
+<td><code>originalSha256</code>, <code>bodySha256</code></td>
+<td>Two lowercase 64-hex SHA-256 strings, each matching the corresponding bound bytes. Neither identifies the filing.</td>
+</tr>
+<tr>
+<td><code>verifierSha256</code></td>
+<td>A lowercase 64-hex SHA-256 string. Report the verifier you actually used; Oh checks the spelling of the digest, not its provenance.</td>
+</tr>
+<tr>
+<td><code>engineSha256</code></td>
+<td>Optional; if present, the same digest format, not null.</td>
+</tr>
+<tr>
+<td><code>ok</code></td>
+<td>JSON boolean <code>true</code>, not a quoted string.</td>
+</tr>
+<tr>
+<td><code>checks</code></td>
+<td>A nonempty array of strings naming assertions; no empty or whitespace-only name. Oh does not check their uniqueness or meaning.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use the exact casing once per recognized field; a duplicate or case alias makes that field ambiguous. Extra unrecognized fields may be carried but are not interpreted by this gate.</p>
+<p>After independently reaching a positive verdict, set <code>$reviewer</code> and <code>$reviewFamily</code> to your declared identities, <code>$exitCode</code> and <code>$stdoutFile</code> to the captured run, and <code>$reason</code> to your actual nonblank review reason:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="p">-</span><span class="n">-write</span><span class="n">-receipt</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">review</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--submission=</span><span class="s2">$</span><span class="s2">ticket</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--by=</span><span class="s2">$</span><span class="s2">reviewer</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--family=</span><span class="s2">$</span><span class="s2">reviewFamily</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--exit=</span><span class="s2">$</span><span class="s2">exitCode</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--stdout=</span><span class="s2">$</span><span class="s2">stdoutFile</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--reason=</span><span class="s2">$</span><span class="s2">reason</span><span class="s2">"</span> <span class="p">-</span><span class="n">-check</span><span class="n">-input</span> <span class="p">-</span><span class="n">-approve</span>
+</code></pre>
+<p>A nonzero validator exit cannot pass. If the actual result warrants a negative decision on this filing, use <code>--reject</code> instead of <code>--approve</code>, with the actual exit code and original JSON stdout. The input-match approval gate need not pass for rejection; omit <code>--check-input</code> on that route. A rejected verdict means the filing did not earn approval, not that its claim was disproved. If the process never emitted a valid report object, don't invent one to force a verdict.</p>
+<h2 id="recover-without-repeating-the-work">Recover without repeating the work</h2>
+<ul>
+<li><strong>Stale ticket or changed prerequisite:</strong> stop; don't substitute the latest ticket, even if the body digest matches. Reopen the authorized pending packet and check the new filing before running or approving anything. A verdict on the earlier filing is not a verdict on its replacement.</li>
+<li><strong>Byte drift:</strong> compare the extracted files and the bytes hashed by the validator with the exact packet hashes. Use the original capture if it already matches; do not fix up stdout, normalize line endings, or copy expected hashes into a failed report. If the verifier really read different bytes, correct the input and rerun before approval.</li>
+<li><strong>Lost reply or nonzero Oh exit:</strong> those are not proof the review failed to record. <code>--write-receipt</code>, first after the executable, reports on stderr only on failure: <code>committed_rejected</code> and <code>committed_reply_failed</code> mean do not repeat; <code>unknown</code> or no diagnostic means check first; <code>not_started</code> means this call did not start a write. In the same volume run <code>resident handoff --id</code> with just the task ID flag and inspect <code>recovery</code>. Use <code>replay --submission</code> with the <strong>original</strong> full ticket to check its verdict and distinguish it from current task status. If no verdict was recorded and that exact filing is still pending, reuse the same report and actual exit if still applicable; don't rerun the validator just to recover the ledger state.</li>
+</ul>
+<p>When checking the archived review, compare your stdout file's hash with <code>externalReceipt.stdoutSha256</code>, not <code>ohOutputSha256</code> (the whole receipt digest). Replay checks the archived filing, report and receipt bindings; it does not execute the program or independently establish its identity, inputs, exit code or conclusions. A later handoff's <code>inputMatch.status: matches</code> compares only the four filing declarations. It can appear for a rejected report and does not prove <code>--check-input</code> was used when reviewing.</p>
+<h2 id="use-the-protocol-the-question-was-filed-with">Use the protocol the question was filed with</h2>
+<p>This gate applies only to unpinned external review in an explicit standalone ordinary materials volume, not Git, a continuation, or a mounted parent. For a native task follow the packet's native guide: Oh replays the built-in verifier, and the reviewer omits <code>--exit</code>, <code>--stdout</code>, <code>--contract</code> and <code>--check-input</code>. For a pinned external task use its existing contract instead: keep the real exit and stdout, but do not pass either <code>--check-input</code> or a replacement <code>--contract</code>. The supported fixed protocols are <code>counter.check/v1</code> and <code>counter.relay/v1</code>; both require exit 0 and <code>accepted: true</code> for approval, with <code>halts</code> or <code>nonhalts</code> in <code>verdict</code> (also <code>rule</code> for <code>counter.check/v1</code>).</p>
+<p>Implementation: <code>cmd/oh/resident_review_guide.go</code>, <code>cmd/oh/resident_input_match.go</code>, <code>cmd/oh/resident.go</code>, <code>worldpack/oh/resident/report.go</code>, and <code>worldpack/oh/resident/verify.go</code>.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="compare-your-rows.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Compare your own binary64 rows</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay a short stellar evolution, compare reaction models, or calculate top-of-atmosphere light for your own model.">
+  <title>Use solar evolution and orbital light · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="solar.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="solar.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="explore.html">Explore Earth and solar models</a></li>
+<li><a href="temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="solar.html" aria-current="page">Use solar evolution and orbital light</a></li>
+<li><a href="model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#run-one-stellar-step-and-verify-it">Run one stellar step and verify it</a></li>
+<li class="docs-toc-depth-2"><a href="#use-or-compare-the-embedded-reference-data">Use or compare the embedded reference data</a></li>
+<li class="docs-toc-depth-2"><a href="#calculate-light-for-a-separate-model">Calculate light for a separate model</a></li>
+<li class="docs-toc-depth-2"><a href="#use-the-engineering-commands-only-with-matching-inputs">Use the engineering commands only with matching inputs</a></li>
+<li class="docs-toc-depth-2"><a href="#map-eclipse-visibility-at-your-sites">Map eclipse visibility at your sites</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Worlds and models</li><li aria-current="page">Use solar evolution and orbital light</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="use-solar-evolution-and-orbital-light">Use solar evolution and orbital light</h1>
+<p>Replay a short stellar evolution, compare reaction models, or calculate top-of-atmosphere light for your own model.</p>
+<h2 id="run-one-stellar-step-and-verify-it">Run one stellar step and verify it</h2>
+<p>From the source root in Bash, set <code>work</code> to an existing absolute directory outside the checkout with no <code>sun</code> child.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>./hosts/solar/cmd/sun<span class="w"> </span>run<span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/sun</span><span class="s2">"</span><span class="w"> </span>-until<span class="w"> </span><span class="m">1</span><span class="w"> </span>-json<span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>./hosts/solar/cmd/sun<span class="w"> </span>verify<span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/sun</span><span class="s2">"</span><span class="w"> </span>-json<span class="w">
+</span></code></pre>
+<p>Expect <code>step: 1</code>, two frames including step 0, and the same <code>origin_root</code> in both reports. The archive and <code>solar.json</code> must agree on replay. The default new model is SF-III; use <code>-model v1</code> on a new run only if you want the earlier stellar recipe. For a resumed ledger, keep its recorded recipe. Each solar step represents 45.7 million years. A short run does not reach the calibrated endpoint, reproduce the orbital study, or compare the whole structure against the sky.</p>
+<p>Three independent ways to read the result:</p>
+<ul>
+<li><strong>History:</strong> verify the ledger and export. A missing or changed export is not a new physical result.</li>
+<li><strong>Scale:</strong> the initial model luminosity in this run is about 0.7213 times the nominal solar luminosity, <code>3.828e26</code> W. The model value is not a measurement of the young Sun.</li>
+<li><strong>Internal consistency:</strong> set R to the model radius in metres, T to the effective temperature in K, and L to the luminosity in W. The relative residual <code>abs(4*pi*R^2*5.670374419e-8*T^4/L - 1)</code> is expected within <code>3e-9</code> on the recorded fixture. Doubling R and quadrupling L would still satisfy this same relation. It cannot validate the scale.</li>
+</ul>
+<p>For a CNO-off experiment, <code>sun fork -from A -at N -out B</code> inherits through step N and switches CNO off for subsequent steps; use a fresh B. <code>sun calibrate</code> is a separate refit, not a verification step. To run the orbit host, first complete the stellar model through step 100; <code>sun orbit -out A -until N</code> advances the separate 100-Julian-year steps up to 210 and writes <code>insolation.json</code>. Verify both with <code>sun verify -out A -orbit</code>. Here <code>sun</code> denotes the same source command as above.</p>
+<h2 id="use-or-compare-the-embedded-reference-data">Use or compare the embedded reference data</h2>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>./hosts/solar/cmd/sun<span class="w"> </span>pep<span class="w"> </span>-json<span class="w">
+</span></code></pre>
+<p>No ledger is needed. <code>sf_iii_eq20_full_profile_pep_flux</code> is about 1.084 × 10⁸ cm⁻² s⁻¹ versus <code>b23_pep_model_flux</code> of 1.447 × 10⁸. B23 is a model prediction. The SF-III calculation weights local pep/pp ratios by pp production and uses equation (20)'s <code>1 + 0.02*(T6 - 16)</code>, where T6 is in millions of kelvin. The alternate bracket moves closer to B23 but is a sensitivity check, not a correction to the printed equation. The strict interval <code>10 &lt; T6 &lt; 16</code> accounts for about 0.8765 of the full-profile pp weight, not a new normalization.</p>
+<p>Call <code>sf3.Load()</code> from <code>github.com/origin-realm/origin/world/solar/sf3</code> to use the bundled AAG21 profiles and fluxes (<code>Points</code>, <code>Flux</code>) and BiSON inversions (<code>Sound</code>, <code>Density</code>) independently. Match inversion samples by radius, not row number. Reuse the credits and terms in <code>world/solar/sf3/data/README.md</code> with the archived tables and S-factors. Shared reaction inputs make B23 agreement a model comparison, not independent observational validation. The source does not ship opacity or equation-of-state tables.</p>
+<h2 id="calculate-light-for-a-separate-model">Calculate light for a separate model</h2>
+<p>Import <code>github.com/origin-realm/origin/world/solar/orbit</code>. For a daily mean at one latitude, <code>orbit.Daily(elements, orbit.NominalLuminosityW, latitudeDeg, modelDay)</code> returns W/m² including night. For modern opening elements use <code>orbit.Elements(orbit.Initial())</code>. The idealized year is 365 days, day 0 is January 1 midnight, and the equinox is at 79.5. Use signed north-positive latitude in degrees. A valid result is finite and nonnegative, and zero can mean polar night. It is not surface irradiance or an ephemeris.</p>
+<p>For light over an interval rather than a daily mean, combine <code>orbit.NewPointSun</code> with <code>github.com/origin-realm/origin/world/earth/heat/shortwave</code>. For example, using a circular orbit for a simple equatorial check:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="nx">point</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">orbit</span><span class="p">.</span><span class="nx">NewPointSun</span><span class="p">(</span><span class="nx">orbit</span><span class="p">.</span><span class="nx">Result</span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">ObliquityDeg</span><span class="p">:</span><span class="w"> </span><span class="mf">23.44</span><span class="p">,</span><span class="w"> </span><span class="nx">SemiMajorAxisAU</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">,</span><span class="w"> </span><span class="mi">1361</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="kd">const</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3600</span><span class="w"> </span><span class="c1">// Model noon at longitude zero.</span><span class="w">
+</span><span class="nx">dose</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">shortwave</span><span class="p">.</span><span class="nx">Integrate</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="nx">point</span><span class="p">.</span><span class="nx">CurvatureBound</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.001</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="kd">func</span><span class="p">(</span><span class="nx">elapsed</span><span class="w"> </span><span class="kt">float64</span><span class="p">)</span><span class="w"> </span><span class="kt">float64</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">point</span><span class="p">.</span><span class="nx">SignedFlux</span><span class="p">(</span><span class="nx">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">elapsed</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">dose</span><span class="p">.</span><span class="nx">IncidentJPerM2</span><span class="p">,</span><span class="w"> </span><span class="nx">dose</span><span class="p">.</span><span class="nx">RetainedJPerM2</span><span class="p">)</span><span class="w">
+</span></code></pre>
+<p>Use this inside a Go function that returns <code>error</code>, with <code>fmt</code> and the two imports above. Inputs here are 1-AU irradiance in W/m², coordinates in degrees, a 120-second interval, tolerance in J/m², and cooling in s⁻¹. Expect positive incident dose and a smaller positive retained dose. The sampler must stay signed below the geometric horizon; the integrator clips it. For a custom sampler, supply a valid curvature bound on the whole interval or the interpolation tolerance does not apply. Retained J/m² is not a body temperature: you still need the opening heat, exposed area, absorptance and sinks. No atmosphere, cloud, or terrain shade is calculated.</p>
+<h2 id="use-the-engineering-commands-only-with-matching-inputs">Use the engineering commands only with matching inputs</h2>
+<ul>
+<li><code>go run -mod=readonly ./hosts/solar/cmd/sun eclipse help</code> shows geometry, hindcast and sealed-ledger operations. The original research inputs, ledgers, and reproduction script are not included. Hindcast references are predictions and are not the same as historical ground observations. Do not use this as a forecast service.</li>
+<li><code>go run -mod=readonly ./hosts/solar/cmd/sky -history &quot;$orbit_history&quot;</code> expects the orbit's original <code>history.jsonl</code> through step 210 (set <code>orbit_history</code> to <code>A/orbit/history.jsonl</code> for the run above). In the report inspect <code>replay_209_to_210</code>, whose rows give angular distances and limits in degrees. Its optional independent comparison and archive modes need external data such as a local JPL reference and matching star rows/metadata; the short stellar smoke run does not produce those.</li>
+<li><code>go run -mod=readonly ./hosts/solar/cmd/sky-audit -steps-per-day 2 &lt; &quot;$step_210_json&quot; &gt; &quot;$work/sky-states.bin&quot;</code> is a research utility. Supply the original orbit <code>State</code> JSON at step 210, not a history envelope or a stellar frame. It writes 731 little-endian daily rows with Cartesian positions and velocities and the spin vector, not a user-readable sky report or a separate observational reference. Choose an unused output path.</li>
+</ul>
+<h2 id="map-eclipse-visibility-at-your-sites">Map eclipse visibility at your sites</h2>
+<p>Use <code>eclipse-map</code> to turn your station CSV into a GeoJSON point layer. Use UTF-8 without a BOM and the exact header <code>id,name,lat_deg,lon_deg,elevation_m</code>. Supply at least one site, with unique, nonempty IDs and no surrounding whitespace in IDs. Names cannot be blank; quote names containing commas. Use finite latitude in −90 to 90°, longitude in −180 to 180°, and WGS84 ellipsoid height in −500 to 10,000 m.</p>
+<p>With the reference Go 1.26.7 toolchain, run from the source root in Bash. Set <code>work</code> to a scratch directory and <code>sites</code> to your CSV's absolute path. Choose unused output paths.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>build<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>-buildvcs<span class="o">=</span><span class="nb">false</span><span class="w"> </span>-trimpath<span class="w"> </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/eclipse-map</span><span class="s2">"</span><span class="w"> </span>./cmd/eclipse-map<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+</span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/eclipse-map</span><span class="s2">"</span><span class="w"> </span>-date<span class="w"> </span><span class="m">2027</span>-02-06<span class="w"> </span>-dut1<span class="w"> </span>-0.15545<span class="w"> </span>-dut1-next<span class="w"> </span>-0.15637<span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$sites</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/eclipse.geojson</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>All three flags are required. <code>-date</code> is the UTC date of greatest eclipse, not the local date at a station; supported dates are 2026-01-01 through 2027-06-30. <code>-dut1</code> and <code>-dut1-next</code> are UT1−UTC in seconds at 00:00 UTC that day and the next, each in −0.9 to 0.9. The sample uses published predictions for those specific midnights. Supply your own values for a different date; there is no lookup. The model interpolates DUT1, assumes TAI−UTC = 37 s, and does not handle leap seconds.</p>
+<p>On exit 0, open the <code>FeatureCollection</code> in a GIS and check <code>status: &quot;unsealed_preview&quot;</code>. Coordinates are <code>[longitude, latitude]</code>. Filter <code>kind: &quot;site&quot;</code> and inspect <code>visibility</code> and, when present, <code>visible_start_utc</code> and <code>visible_end_utc</code>; <code>event_eclipse_type</code> applies to the whole event, not the site. <code>centerline_sample</code> points are not path edges, and <code>greatest</code> is not a local maximum. A horizon-limited interval may omit contacts; it does not guarantee a visible ring. If the command fails, do not use the output file. “No central eclipse found” does not rule out a partial eclipse: non-central events are not evaluated.</p>
+<p>The preview does not seal a ledger or establish accuracy bounds. It uses a flat geometric horizon and omits terrain, horizon dip, refraction, weather, and lunar limb relief. Do not use its timings for safety-critical decisions.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="climate-and-water.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Settle liquid on a wet graph</span></a>
+<a class="docs-next" rel="next" href="model-boundaries.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Interpret a model check</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

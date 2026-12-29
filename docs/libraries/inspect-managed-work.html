@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read a quiescent resident run, distinguish its verified prefix from completed work, and see how a bounded Go profile advances only against a retained cut.">
+  <title>Inspect and continue managed work · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="inspect-managed-work.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="inspect-managed-work.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="archive-records.html">Archive and inspect records</a></li>
+<li><a href="recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="inspect-managed-work.html" aria-current="page">Inspect and continue managed work</a></li>
+<li><a href="runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#open-the-evidence-that-matches-your-installation">Open the evidence that matches your installation</a></li>
+<li class="docs-toc-depth-2"><a href="#follow-a-complete-profile-not-just-an-api-name">Follow a complete profile, not just an API name</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Go libraries</li><li aria-current="page">Inspect and continue managed work</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="inspect-and-continue-managed-work">Inspect and continue managed work</h1>
+<p>Read a quiescent resident run, distinguish its verified prefix from completed work, and see how a bounded Go profile advances only against a retained cut.</p>
+<h2 id="open-the-evidence-that-matches-your-installation">Open the evidence that matches your installation</h2>
+<p>This is a host integration guide. It needs an absolute run directory and the matching <code>*kernel.HostedRealm</code> and <code>supervision.Config</code> that produced it. A directory of files alone is not a binding. Use Windows or Linux outside Android for this workflow: even read-only managed inspection opens a staged copy of the world journal through the native ownership backend. An unavailable backend is not evidence of journal corruption. Ordinary gzip readback has no such requirement; see <a href="archive-records.html">record recovery</a>. Start with a <a href="use-go.html">Go module using the source</a> and import these packages:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"context"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="s">"github.com/origin-realm/origin/nous/resident/supervision"</span><span class="w">
+</span><span class="w">    </span><span class="nx">residentview</span><span class="w"> </span><span class="s">"github.com/origin-realm/origin/tekton/resident"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></code></pre>
+<p>Use the following function in that host program. It requests the public operational view, not private attachments or raw records. The returned view can carry diagnostics alongside an error; check both.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kd">func</span><span class="w"> </span><span class="nx">inspectRun</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Context</span><span class="p">,</span><span class="w"> </span><span class="nx">directory</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">binding</span><span class="w"> </span><span class="nx">supervision</span><span class="p">.</span><span class="nx">InspectionBinding</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nx">supervision</span><span class="p">.</span><span class="nx">Inspection</span><span class="p">,</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">inspector</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">residentview</span><span class="p">.</span><span class="nx">Open</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">directory</span><span class="p">,</span><span class="w"> </span><span class="nx">binding</span><span class="p">,</span><span class="w"> </span><span class="nx">supervision</span><span class="p">.</span><span class="nx">OperatorAccess</span><span class="p">{</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">inspector</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">supervision</span><span class="p">.</span><span class="nx">Inspection</span><span class="p">{</span><span class="p">}</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">inspector</span><span class="p">.</span><span class="nx">Snapshot</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>Construct the binding with <code>InspectionBinding{Hosted: hosted, Config: config}</code> from this installation. With a quiescent existing directory the inspection takes custody, works on bounded captures, and releases custody without opening original journals for append or entering a provider. If the owner is live or unreconciled, it can report <code>custody-refused</code>. Do not remove an owner record or treat its age as release. Arrange a clean close through the actual operator or follow the matching recovery procedure before rereading. Keep the original files intact when binding or integrity is uncertain.</p>
+<p>Read the following fields separately; <code>residentview.Format(writer,view)</code> is also available for a human-readable report.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Evidence, Question it can answer">
+<table>
+<thead>
+<tr>
+<th scope="col">Evidence</th>
+<th scope="col">Question it can answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Files</code>, <code>Unknowns</code>, <code>Issues</code></td>
+<td>What was captured, and what was absent, refused or undetermined? An unknown prefix is not a verified empty history.</td>
+</tr>
+<tr>
+<td><code>StoredWorldPrefix</code>, <code>WorldPrefixVerified</code></td>
+<td>Which stored world prefix was identified, and did it replay against the matched binding?</td>
+</tr>
+<tr>
+<td><code>OperationsConsistent</code>, <code>Phases</code></td>
+<td>Do the operational records agree with that evidence, and what acknowledgments or holds are recorded?</td>
+</tr>
+<tr>
+<td><code>RecordedPhasesDone</code>, <code>ConfiguredLimitDone</code></td>
+<td>Have recorded phases completed, and has the configured limit separately been reached?</td>
+</tr>
+<tr>
+<td><code>ProviderEvidence</code>, <code>Services</code>, <code>Work</code></td>
+<td>What provider evidence or persisted service/work status is available, if any? A world prefix is not an invoice or proof of a fresh provider entry.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When already authorized for local private operator data, explicitly request both <code>TrustedOperator:true</code> and <code>IncludePrivate:true</code>. These are caller attestations, not authentication or a resident privilege. Only a verified private view permits <code>inspector.Event(index)</code> to retrieve a copied historical event by zero-based index. Do not present the private view as a provider's percept or a general shareable artifact. If you only need attempt records from a compatible store, <code>nous/resident/attemptstore.InspectAttemptHistory(directory, requests)</code> selects histories using the original structured requests. Neither inspection path grants new work.</p>
+<h2 id="follow-a-complete-profile-not-just-an-api-name">Follow a complete profile, not just an API name</h2>
+<p><code>github.com/origin-realm/origin/reservoirwork</code> binds a fixed two-resident reservoir objective to saved notes and explicit one-phase work grants. Use it as a finite reference when writing a separate profile; it does not grant work for an arbitrary directory, realm, task or catalogue. The inherited starting Ark and providers are offline fixtures, not a live export or a model-service benchmark.</p>
+<p>For a source-level exercise, use a <strong>new absolute directory path</strong> under a scratch directory you control. In an existing Go program with a non-nil context, run:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="nx">binding</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">reservoirwork</span><span class="p">.</span><span class="nx">NewBinding</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="nx">access</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">supervision</span><span class="p">.</span><span class="nx">OperatorAccess</span><span class="p">{</span><span class="nx">TrustedOperator</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span><span class="w">
+</span><span class="nx">report</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">binding</span><span class="p">.</span><span class="nx">Run</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">reservoirwork</span><span class="p">.</span><span class="nx">Operation</span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">Mode</span><span class="p">:</span><span class="w"> </span><span class="s">"create"</span><span class="p">,</span><span class="w"> </span><span class="nx">Directory</span><span class="p">:</span><span class="w"> </span><span class="nx">newAbsoluteDirectory</span><span class="p">,</span><span class="w"> </span><span class="nx">Access</span><span class="p">:</span><span class="w"> </span><span class="nx">access</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="nx">FixturePlan</span><span class="p">:</span><span class="w"> </span><span class="s">"fill-first"</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">report</span><span class="p">.</span><span class="nx">Operator</span><span class="p">.</span><span class="nx">Cut</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Errorf</span><span class="p">(</span><span class="s">"no verified current cut: %s"</span><span class="p">,</span><span class="w"> </span><span class="nx">report</span><span class="p">.</span><span class="nx">Goal</span><span class="p">.</span><span class="nx">Reason</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>This fragment uses <code>fmt</code>, <code>github.com/origin-realm/origin/reservoirwork</code> and <code>supervision</code>. A successful creation starts the fixed profile and makes initial content work, not a decision that both reservoirs have reached their target. Check <code>report.Operator.Progress</code> for a completed, replayed phase at a changed cut, and <code>report.Goal</code> for the goal evidence independently. In particular, <code>Goal.Members</code> carries per-body evidence and <code>RemainingPairedPhases</code> is not the same as <code>RemainingWorldSlots</code>. The counters in <code>reservoirwork.ServiceEnvelope</code> are bounded provider entries and pending liability slots, not tokens, money or wall time.</p>
+<p>Read a fresh report using <code>binding.Run(ctx, reservoirwork.Operation{Mode:&quot;inspect&quot;, Directory: dir, Access: access})</code>. When the goal allows fresh work and there is no pending correction or current grant, retain <code>*report.Operator.Cut</code>. Call <code>binding.Prepare(ctx,dir,cut,requestID,access)</code> with a fresh nonblank request ID to author a request. This step compares the retained cut with a fresh inspection but does not grant work.</p>
+<p>Submit the authored request using <code>reservoirwork.Operation{Mode:&quot;submit&quot;, Directory:dir, Cut:&amp;cut, Request:&amp;request, Access:access}</code>. Save the submitted request as authored and inspect the returned receipt and current cut. An authorized grant is not the work it allows. To act under that grant, pass the current cut and recorded grant ID to <code>Mode:&quot;continue&quot;</code>; <code>continue</code> takes no new request. An omitted grant ID serves the separate path for initial pending work, not permission to extend an existing grant. Inspect the progress and goal after each operation.</p>
+<p>A stale cut, changed request meaning, exhausted bounds, missing witness or unreconciled state is a reason to inspect again, not to mint another grant as a workaround. If an exact retry is required, retain the original request identity and content; don't rebuild it at a later cut to force acceptance. A recovery can change the cut without advancing a phase; <code>Report.Recovery</code> distinguishes that case. <code>Report.Error</code> and the returned error still matter even if a partial report exists. Resume only under the current verified cut and the profile's actual feasibility conditions.</p>
+<p>To understand where a provider's output turns into a world proposal, read <a href="recall-and-policy.html">recall and policy</a>. To interpret the world-only history under a host without supervision, see <a href="runtime-and-host.html">driving a Go host</a>.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="recall-and-policy.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Learn from witnessed outcomes</span></a>
+<a class="docs-next" rel="next" href="runtime-and-host.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Drive a trusted Go host</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

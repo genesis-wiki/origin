@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run two separately supplied resident offers in one local operator, or deliver only the Go libraries another project needs.">
+  <title>Resident composition and source handoff · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="composition-and-handoff.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="composition-and-handoff.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="interfaces.html">Runtime interfaces</a></li>
+<li><a href="cli.html">World CLI</a></li>
+<li><a href="loopback-http.html">Loopback HTTP</a></li>
+<li><a href="bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="composition-and-handoff.html" aria-current="page">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#compose-separate-authors-locally">Compose separate authors locally</a></li>
+<li class="docs-toc-depth-2"><a href="#operate-or-replace-an-offer">Operate, or replace an offer</a></li>
+<li class="docs-toc-depth-2"><a href="#exercise-a-guarded-handoff">Exercise a guarded handoff</a></li>
+<li class="docs-toc-depth-2"><a href="#send-source-with-the-right-profile">Send source with the right profile</a></li>
+<li class="docs-toc-depth-2"><a href="#verify-and-use-the-received-module">Verify and use the received module</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Interfaces</li><li aria-current="page">Resident composition and source handoff</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="resident-composition-and-source-handoff">Resident composition and source handoff</h1>
+<p>Run two separately supplied resident offers in one local operator, or deliver only the Go libraries another project needs.</p>
+<h2 id="compose-separate-authors-locally">Compose separate authors locally</h2>
+<p>Use Go 1.23 or newer. Start in the trusted source root with <code>installation/</code> and <code>tools/resident-composition/</code>. For these Bash examples, set <code>workspace</code> to a new absolute path outside the source tree; its parent must already exist. The settings prevent module downloads and use the local toolchain. Workspace generation and plan explanation do not open native journals. Use Windows or non-Android Linux with a filesystem that supports native journal ownership for the operator's <code>verify</code>, <code>run</code>, <code>inspect</code>, and <code>guard</code> examples.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="nb">export</span><span class="w"> </span><span class="nv">GOENV</span><span class="o">=</span>off<span class="w"> </span><span class="nv">GOTOOLCHAIN</span><span class="o">=</span><span class="nb">local</span><span class="w"> </span><span class="nv">GOWORK</span><span class="o">=</span>off<span class="w"> </span><span class="nv">GOPROXY</span><span class="o">=</span>off<span class="w">
+</span><span class="nb">export</span><span class="w"> </span><span class="nv">GONOPROXY</span><span class="o">=</span>none<span class="w"> </span><span class="nv">GOSUMDB</span><span class="o">=</span>off<span class="w"> </span><span class="nv">GOVCS</span><span class="o">=</span><span class="s1">'*:off'</span><span class="w"> </span><span class="nv">GOFLAGS</span><span class="o">=</span>-p<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">CGO_ENABLED</span><span class="o">=</span><span class="m">0</span><span class="w">
+</span><span class="nv">source_root</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">"</span><span class="w">
+</span>:<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">workspace</span><span class="p">:</span><span class="p">?Set workspace to an absolute path that does not exist</span><span class="si">}</span><span class="s2">"</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>./tools/resident-composition<span class="w"> </span>-source<span class="w"> </span><span class="s2">"</span><span class="nv">$source_root</span><span class="s2">"</span><span class="w"> </span>-destination<span class="w"> </span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>To try the optional guard below, add <code>-guarded</code> when generating a <strong>new</strong> workspace. The source selected with <code>-source</code> must contain <code>installation/callbudget</code> with the position API. If you received only the library ZIP, obtain a trusted composer separately and pass the extracted <code>host/source</code> directory to its <code>-source</code> argument.</p>
+<p>The generator writes <code>author-a/</code>, <code>author-b/</code>, <code>operator/</code>, and an empty <code>cache/</code>. It prints <code>Workspace:</code>, <code>Operator module:</code> and <code>Empty module cache:</code> with their actual paths. Each author has a separate module; the operator's imports and explicit Go replacements decide what it can run. For paths on one volume, replacements are relative to each module. Keep that layout if moving the workspace and source together; across volumes the ORIGIN replacement is absolute and must be adjusted if its source moves.</p>
+<p>From the operator directory, run the supplied check:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="nb">export</span><span class="w"> </span><span class="nv">GOMODCACHE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">/cache</span><span class="s2">"</span><span class="w">
+</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">/operator</span><span class="s2">"</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>.<span class="w"> </span>verify<span class="w"> </span>-source<span class="w"> </span><span class="s2">"</span><span class="nv">$source_root</span><span class="s2">"</span><span class="w"> </span>-directory<span class="w"> </span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">/verification</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>This verifies where Go resolves the original source and the two author imports. It runs each author alone and then both together, verifying cold continuation across processes and that repeating the same cut does not advance. Expect separate reports for <code>author-a</code>, <code>author-b</code>, and <code>combined</code> at phases 1 and 2, and <code>Uncompiled late offer refused; no installation was created.</code> Field Notebook observes; Intervention Lab prepares an unused sample and then measures <code>X=0</code>. The check verifies observed lab state and granted verbs, not just the authors' own report text. These are supplied offline examples; they do not exercise the final research-report phase or establish third-party authorship.</p>
+<h2 id="operate-or-replace-an-offer">Operate, or replace an offer</h2>
+<p>Run these Bash commands from the generated operator with fresh paths. In this example <code>$workspace</code> remains the absolute path from above; the cut files are siblings of the dedicated installation directory, not inside it. For rollback checks across machines, keep independent copies of those cuts as well.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>.<span class="w"> </span>explain<span class="w"> </span>-plan<span class="w"> </span>plans/combined.json<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>.<span class="w"> </span>run<span class="w"> </span>-plan<span class="w"> </span>plans/combined.json<span class="w"> </span>-directory<span class="w"> </span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">/installation</span><span class="s2">"</span><span class="w"> </span><span class="se">\
+</span><span class="w">  </span>-cut<span class="w"> </span><span class="m">1</span><span class="w"> </span>-save<span class="w"> </span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">/cut-one.json</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>.<span class="w"> </span>run<span class="w"> </span>-plan<span class="w"> </span>plans/combined.json<span class="w"> </span>-directory<span class="w"> </span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">/installation</span><span class="s2">"</span><span class="w"> </span><span class="se">\
+</span><span class="w">  </span>-cut<span class="w"> </span><span class="m">2</span><span class="w"> </span>-expect<span class="w"> </span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">/cut-one.json</span><span class="s2">"</span><span class="w"> </span>-save<span class="w"> </span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">/cut-two.json</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>.<span class="w"> </span>inspect<span class="w"> </span>-plan<span class="w"> </span>plans/combined.json<span class="w"> </span>-directory<span class="w"> </span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">/installation</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>Confirm the same <code>manifest_digest</code> in run and inspection and <code>completed_phases: 2</code> on both domains after the second run. If a run or save fails, don't proceed to the next command; inspect the existing store first. Ordinary runs do not count provider entries.</p>
+<p>To accept another author, obtain a trusted module that exports <code>Offer() installation.InstallationOffer</code>. In the <strong>operator's</strong> <code>go.mod</code>, replace the old author's requirement and replacement with the new module path and local root; in <code>main.go</code> change the corresponding author import and registration. The author's Go replacement alone does not affect the operator's build. Write a new plan using the offer's exact supported tuple and phase limit. Start with <code>explain</code> and use a fresh installation directory. <code>verify</code> is for the supplied two authors, not proof that your replacement's policy works.</p>
+<h2 id="exercise-a-guarded-handoff">Exercise a guarded handoff</h2>
+<p>Use an operator generated with <code>-guarded</code>. Set <code>positions</code> to an existing writable directory independent of both stores and not subject to the same rollback. Run the following from <code>operator/</code>, stopping at any failed command. Keep any existing P0/P1/P2 files; use new paths for a separate experiment.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="nv">store</span><span class="o">=</span><span class="s2">"</span><span class="nv">$workspace</span><span class="s2">/guarded-assay</span><span class="s2">"</span><span class="w">
+</span>:<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">positions</span><span class="p">:</span><span class="p">?Set positions to the independently retained directory</span><span class="si">}</span><span class="s2">"</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>.<span class="w"> </span>guard<span class="w"> </span>init<span class="w"> </span>-offer<span class="w"> </span>assay<span class="w"> </span>-directory<span class="w"> </span><span class="s2">"</span><span class="nv">$store</span><span class="s2">"</span><span class="w"> </span>-save<span class="w"> </span><span class="s2">"</span><span class="nv">$positions</span><span class="s2">/P0.json</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>.<span class="w"> </span>guard<span class="w"> </span>advance<span class="w"> </span>-offer<span class="w"> </span>assay<span class="w"> </span>-directory<span class="w"> </span><span class="s2">"</span><span class="nv">$store</span><span class="s2">"</span><span class="w"> </span><span class="se">\
+</span><span class="w">  </span>-expect<span class="w"> </span><span class="s2">"</span><span class="nv">$positions</span><span class="s2">/P0.json</span><span class="s2">"</span><span class="w"> </span>-save<span class="w"> </span><span class="s2">"</span><span class="nv">$positions</span><span class="s2">/P1.json</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>.<span class="w"> </span>guard<span class="w"> </span>advance<span class="w"> </span>-offer<span class="w"> </span>assay<span class="w"> </span>-directory<span class="w"> </span><span class="s2">"</span><span class="nv">$store</span><span class="s2">"</span><span class="w"> </span><span class="se">\
+</span><span class="w">  </span>-expect<span class="w"> </span><span class="s2">"</span><span class="nv">$positions</span><span class="s2">/P1.json</span><span class="s2">"</span><span class="w"> </span>-save<span class="w"> </span><span class="s2">"</span><span class="nv">$positions</span><span class="s2">/P2.json</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>.<span class="w"> </span>guard<span class="w"> </span>check<span class="w"> </span>-offer<span class="w"> </span>assay<span class="w"> </span>-directory<span class="w"> </span><span class="s2">"</span><span class="nv">$store</span><span class="s2">"</span><span class="w"> </span>-expect<span class="w"> </span><span class="s2">"</span><span class="nv">$positions</span><span class="s2">/P2.json</span><span class="s2">"</span><span class="w"> </span>-lab<span class="w">
+</span></code></pre>
+<p><code>init</code> creates <code>world/</code> and <code>budget/</code>, records zero <code>charged_calls</code> and saves P0 before invoking any provider. The example limit is six entries for two phases. At P2, the <code>assay</code> example has a measurement in <code>verified_lab.measurements</code>. <code>check</code> never advances; <code>-lab</code> is an explicit trusted local read of the laboratory state. <code>notebook</code> is the other compiled offer, not an interchangeable provider for an existing <code>assay</code> store.</p>
+<p>To test a handoff, stop after P1 and copy both directories to the receiving store with no active writer. Run <code>guard check</code> there with the independent P1, then <code>guard advance</code> there with P1 to a <strong>new</strong> P2 output. Supply <code>-receipts</code> on both commands if you have a separately retained JSON array of <code>WorkReceipt</code> values. Transfer the compatible operator separately from both stores. An empty output file or a refused check is not permission to send again; see <a href="installation-and-callbudget.html#move-and-resume-with-a-retained-position">the guarded recovery boundary</a>.</p>
+<h2 id="send-source-with-the-right-profile">Send source with the right profile</h2>
+<p>Use <code>origin-handoff</code> to select a set of packages for an offline Go dependency. If an authorized source tree is already local, a <code>replace</code> pointing to it is enough; do not make an archive just to satisfy the example.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Profile, Use it for, Inventory">
+<table>
+<thead>
+<tr>
+<th scope="col">Profile</th>
+<th scope="col">Use it for</th>
+<th scope="col">Inventory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>host</code></td>
+<td>Core root, <code>kernel</code>, <code>genesis</code>, <code>chronos</code> and <code>proto/spec</code> for a compiled Go host</td>
+<td><code>origin-source-handoff/1</code></td>
+</tr>
+<tr>
+<td><code>resident</code></td>
+<td>The host libraries plus <code>installation</code>, METRON and the call-budget packages</td>
+<td>New captures use <code>origin-source-handoff/2</code>. Earlier <code>/1</code> resident archives can be unpacked with their original pins for ordinary installation, not guarded continuation.</td>
+</tr>
+<tr>
+<td><code>research</code></td>
+<td>The host libraries plus <code>worldpack/pack</code>, <code>worldpack/timeline</code>, <code>world/earth/grid</code> and <code>world/earth/model</code></td>
+<td><code>origin-source-handoff/1</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The selected graph is for the recorded toolchain, OS and architecture without custom build tags or CGO. The archive does not carry the toolchain, the world CLI, the composer, executables, a native history or a dataset. None of the three profiles aims to export the full Bridge/authority/effect stack. For a guarded move, the <code>resident</code> source alone does not carry the world, budget, retained position, provider or operator.</p>
+<p>From the trusted module root, with the offline settings above, set <code>archive</code> to a new absolute ZIP path and <code>receiver</code> to a new absolute binary path in existing directories. This Bash example packs the resident profile and builds a separate receiver. On Windows use the corresponding executable filename ending in <code>.exe</code>.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>./cmd/origin-handoff<span class="w"> </span>pack<span class="w"> </span>-profile<span class="w"> </span>resident<span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$archive</span><span class="s2">"</span><span class="w">
+</span>go<span class="w"> </span>build<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>-trimpath<span class="w"> </span>-buildvcs<span class="o">=</span><span class="nb">false</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$receiver</span><span class="s2">"</span><span class="w"> </span>./cmd/origin-handoff<span class="w">
+</span></code></pre>
+<p>Record both stdout pins, labeled <code>archive SHA-256</code> and <code>inventory SHA-256</code>. Give the receiver the two pins from a trusted record independent of the ZIP, and a trusted copy of the receiver tool compatible with that inventory. An older receiver that understands only <code>/1</code> cannot unpack <code>/2</code>. Retain notices and provenance; if the revision matters, record it separately. Byte pins identify the delivered files, not their author, execution safety, or redistribution rights.</p>
+<h2 id="verify-and-use-the-received-module">Verify and use the received module</h2>
+<p>Use the matching Go/toolchain target. In Bash set <code>receiver</code> and <code>archive</code> to the local executable and ZIP, <code>received</code> to a new absolute directory whose parent exists, and <code>archive_sha</code> and <code>inventory_sha</code> to the expected 64-digit hex pins from the independent record.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="s2">"</span><span class="nv">$receiver</span><span class="s2">"</span><span class="w"> </span>unpack<span class="w"> </span>-archive<span class="w"> </span><span class="s2">"</span><span class="nv">$archive</span><span class="s2">"</span><span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$received</span><span class="s2">"</span><span class="w"> </span><span class="se">\
+</span><span class="w">  </span>-archive-sha256<span class="w"> </span><span class="s2">"</span><span class="nv">$archive_sha</span><span class="s2">"</span><span class="w"> </span>-inventory-sha256<span class="w"> </span><span class="s2">"</span><span class="nv">$inventory_sha</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>On success, inspect <code>host/inventory.json</code> and the <code>host/source/go.mod</code> in the output. A pin mismatch or unsupported inventory exits nonzero; get the correct ZIP, pins or compatible receiver rather than calculating new expected pins from the received archive. Unpack verifies structure and file content without taking native world journal ownership; it does not run or build the incoming source. The output <code>go.mod</code> is a projection for this dependency graph, not a copy of the full checkout's file. It keeps the original Go module identifier.</p>
+<p>In the consumer's separate module, add these directives to its own <code>go.mod</code>. The sample path assumes the consumer is a sibling of <code>origin-dependency</code>, the name chosen here for the extracted output directory. Adjust it to point exactly at <code>host/source</code>.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="nx">require</span><span class="w"> </span><span class="nx">github</span><span class="p">.</span><span class="nx">com</span><span class="o">/</span><span class="nx">origin</span><span class="o">-</span><span class="nx">realm</span><span class="o">/</span><span class="nx">origin</span><span class="w"> </span><span class="nx">v0</span><span class="mf">.0</span><span class="mf">.0</span><span class="w">
+</span><span class="w">
+</span><span class="nx">replace</span><span class="w"> </span><span class="nx">github</span><span class="p">.</span><span class="nx">com</span><span class="o">/</span><span class="nx">origin</span><span class="o">-</span><span class="nx">realm</span><span class="o">/</span><span class="nx">origin</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="p">.</span><span class="p">.</span><span class="o">/</span><span class="nx">origin</span><span class="o">-</span><span class="nx">dependency</span><span class="o">/</span><span class="nx">host</span><span class="o">/</span><span class="nx">source</span><span class="w">
+</span></code></pre>
+<p><code>v0.0.0</code> is a local placeholder, not a released version or a URL to fetch. Build your existing consumer with <code>go build -mod=readonly .</code> under offline settings and keep the received tree unchanged. Select libraries that are present in your profile. For instance, research consumers can implement a deterministic <code>pack.World</code>, use <code>timeline</code> for their own history, and call <code>grid.NewIndexedBands</code> with their own inputs. A calculation using <code>grid.NewIndexedBands</code> does not need native journal ownership; writing or verifying a persistent <code>timeline</code> does. Unpacking the source and building a consumer do not establish that its journal operations work on the target. A profile is not a runnable world package or a permission to load arbitrary authored code.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="installation-and-callbudget.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Installation and call budgeting</span></a>
+<a class="docs-next" rel="next" href="../worlds/explore.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Explore Earth and solar models</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

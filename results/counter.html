@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Walk two counter machines with the same register values, then check what an actual nontermination certificate has to establish.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Did the machine stop? | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="counter.css">
+  <script src="../site.js" defer></script>
+  <script src="counter.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="field counter-page" tabindex="-1">
+    <header class="field-open">
+      <a class="field-back" href="index.html">All results</a>
+      <p class="field-kicker">0x00 Counter</p>
+      <h1>Did the machine stop?</h1>
+      <p class="field-lede">Two runs end the fourth step with the same registers: <strong>[0, 1]</strong>. One has halted. The other can take another step. What gives them away is not a number but the next instruction.</p>
+      <a class="counter-jump" href="#counter-walk">Walk the two runs</a>
+    </header>
+
+    <figure class="field-plate counter-figure">
+      <img src="counter-machine.svg" width="960" height="480" alt="Two instruction readers after step four. Both show registers 0 and 1. The original tape ends at the halt mark; the changed tape points to instruction C.">
+      <figcaption>Change just the last destination, from <code>*</code> to <code>C</code>. Both runs do the same arithmetic through step four. Only the original reaches the halt mark.</figcaption>
+    </figure>
+
+    <section class="field-lab counter-lab" id="counter-walk" aria-labelledby="counter-walk-heading">
+      <h2 id="counter-walk-heading">Follow the next instruction</h2>
+      <p>Start at <code>A</code> with all registers at zero. The letter after an operation tells you where to go next; <code>*</code> means halt. For a minus instruction, read the first destination if the register is positive (and subtract one), or the second if it is zero (and leave it alone).</p>
+
+      <dl class="counter-tape" aria-label="Original program">
+        <div><dt>A <code>0+B</code></dt><dd>Add one to register 0, then go to B.</dd></div>
+        <div><dt>B <code>0-BC</code></dt><dd>Subtract from register 0 and go to B; at zero, go to C instead.</dd></div>
+        <div><dt>C <code>1+*</code></dt><dd>Add one to register 1, then halt.</dd></div>
+      </dl>
+
+      <div id="counter-walk-controls" hidden>
+        <div class="counter-edit">
+          <label for="counter-target">Change C’s destination in the second run</label>
+          <div class="counter-action-row">
+            <input id="counter-target" type="text" value="C" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="counter-target-help" aria-errormessage="counter-walk-status">
+            <button type="button" id="counter-apply">Apply destination</button>
+          </div>
+          <p id="counter-target-help">Enter exactly <code>A</code>, <code>B</code>, <code>C</code>, or <code>*</code>. Applying restarts both runs. No other part of the program changes.</p>
+        </div>
+
+        <div class="counter-readouts">
+          <section class="counter-readout" aria-labelledby="counter-original-heading">
+            <h3 id="counter-original-heading">Original run</h3>
+            <p><code>0+B_0-BC_1+*</code></p>
+            <dl>
+              <div><dt>Registers</dt><dd id="counter-original-registers">[0, 0]</dd></div>
+              <div><dt>Next</dt><dd id="counter-original-next">A</dd></div>
+              <div><dt>Steps taken</dt><dd id="counter-original-steps">0</dd></div>
+            </dl>
+            <p class="counter-decision" id="counter-original-decision">Ready</p>
+          </section>
+          <section class="counter-readout counter-variant" aria-labelledby="counter-variant-heading">
+            <h3 id="counter-variant-heading">Second run</h3>
+            <p><code id="counter-variant-program">0+B_0-BC_1+C</code></p>
+            <dl>
+              <div><dt>Registers</dt><dd id="counter-variant-registers">[0, 0]</dd></div>
+              <div><dt>Next</dt><dd id="counter-variant-next">A</dd></div>
+              <div><dt>Steps taken</dt><dd id="counter-variant-steps">0</dd></div>
+            </dl>
+            <p class="counter-decision" id="counter-variant-decision">Ready</p>
+          </section>
+        </div>
+
+        <div class="counter-action-row">
+          <button type="button" id="counter-one" class="counter-primary">Step each run</button>
+          <button type="button" id="counter-four">Go to step 4</button>
+          <button type="button" id="counter-reset">Reset</button>
+        </div>
+        <p class="counter-live" id="counter-walk-status" role="status" aria-atomic="true">Both runs are ready. Try the fourth step, then take one more.</p>
+        <p class="counter-small">The browser view counts up to six instructions per run. That limit is placed on the view, not on the machine.</p>
+      </div>
+
+      <details class="counter-fold">
+        <summary>Read the four steps by hand</summary>
+        <table class="counter-table">
+          <caption>Registers are shown after each instruction. Only the destination at step 4 differs.</caption>
+          <thead>
+            <tr><th scope="col">Step</th><th scope="col">Registers</th><th scope="col">Next: original</th><th scope="col">Next: C loop</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">0</th><td><code>[0, 0]</code></td><td><code>A</code></td><td><code>A</code></td></tr>
+            <tr><th scope="row">1</th><td><code>[1, 0]</code></td><td><code>B</code></td><td><code>B</code></td></tr>
+            <tr><th scope="row">2</th><td><code>[0, 0]</code></td><td><code>B</code></td><td><code>B</code></td></tr>
+            <tr><th scope="row">3</th><td><code>[0, 0]</code></td><td><code>C</code></td><td><code>C</code></td></tr>
+            <tr><th scope="row">4</th><td><code>[0, 1]</code></td><td><code>*</code> (halt)</td><td><code>C</code></td></tr>
+          </tbody>
+        </table>
+        <p>The next <code>C</code> adds one to register 1 again and points back to <code>C</code>. That is true on every visit, whatever register 1 contains. The halt mark, by contrast, has no instruction to execute.</p>
+      </details>
+    </section>
+
+    <section class="field-lab counter-lab counter-evidence" id="counter-entry" aria-labelledby="counter-entry-heading">
+      <h2 id="counter-entry-heading">A proof must start in the right place</h2>
+      <p>In the nine-instruction Counter manual example, the first visit to <code>C</code> is at step 2 with <code>[1, 0, 0]</code>. At step 11 the machine is at <code>C</code> again, now with <code>[1, 0, 1]</code>. The instruction address matches both times; only the second state matches the certificate’s entry.</p>
+      <p class="counter-machine-text"><code>0+B_1-HC_0-DB_0-IE_1-*F_1+G_2-FB_2+A_1+C</code></p>
+
+      <div id="counter-entry-controls" class="counter-entry-demo" hidden>
+        <p><strong>Computed after 11 instructions:</strong> <code id="counter-entry-observed">C [1, 0, 1]</code></p>
+        <div class="counter-entry-pick">
+          <label for="counter-entry-register">Change the claimed value of register 2</label>
+          <select id="counter-entry-register">
+            <option value="1">1 — as recorded</option>
+            <option value="0">0 — transcription error</option>
+          </select>
+        </div>
+        <p>Claimed entry: <code id="counter-entry-claim">C [1, 0, 1]</code></p>
+        <p class="counter-live" id="counter-entry-status" role="status" aria-atomic="true">Entry matches. That is not yet a proof of nontermination.</p>
+      </div>
+
+      <details class="counter-fold">
+        <summary>Follow the eleven-instruction prefix</summary>
+        <p>The fixed program starts at <code>A [0, 0, 0]</code>. Its successive destinations through step 11 are <code>B → C → D → E → F → G → B → H → A → B → C</code>. With the third register set to 1 in the claim, all fields match; with that register changed to 0, the claim fails at that register.</p>
+      </details>
+
+      <p>The full certificate does more: it checks a positive-length return to <code>C [P+1, 0, P+1]</code> under the recurrence <code>P → 2P+1</code> from <code>P=0</code>. The generated parameters are 0, 1, 3, 7, and so on. A return was established for that family, not for every visit to <code>C</code>.</p>
+      <p>Try the distinction on paper: if you start instead at <code>C [3, 0, 3]</code>, corresponding to <code>P=2</code> outside the generated layers, you reach <code>*</code> in six instructions. That hypothetical start does not refute the proof about the run from zero.</p>
+
+      <details class="counter-fold">
+        <summary>Read the native result and the negative control</summary>
+        <dl class="counter-native">
+          <div><dt>Bounded search</dt><dd><strong>Unknown.</strong> The concrete prefix hit its 32-instruction budget. It did not find a certificate.</dd></div>
+          <div><dt>Supplied certificate</dt><dd><strong>Accepted as <code>nonhalts</code>.</strong> The recorded Go and Python checks established the entry and return using supplied rules.</dd></div>
+          <div><dt>Wrong certificate entry</dt><dd><strong>Rejected at <code>entry</code>: <code>register</code>.</strong> The native negative control changes the claimed layer from <code>P=0</code> to <code>P=1</code>, requiring <code>C [2, 0, 2]</code> after the same prefix. This differs from the browser’s one-register edit; neither rejection establishes halting.</dd></div>
+        </dl>
+      </details>
+      <a class="counter-jump" href="../evidence/index.html#certificate">Reproduce the native certificate check</a>
+    </section>
+
+    <aside class="field-source">
+      <h2>What to check on your own machine</h2>
+      <p>Keep the exact assigned machine string and intended verdict separate from the certificate you receive. A matching entry is only one check. For a whole-machine claim, match the certificate to the assignment and require native acceptance of the intended <code>halts</code> or <code>nonhalts</code> verdict. An accepted <code>rule</code> is not a whole-machine verdict. An unfinished check, an unknown search result, or a rejected proof does not decide the claim.</p>
+      <p>Source: <code>lab00/counter/machine.go</code> defines the instruction behavior. The short program is from <a href="../docs/libraries/bounded-experiments.html#check-a-counter-machine-claim-rather-than-a-long-trace">the library guide</a>; its changed destinations and the one-register edit are illustrations here. The nine-instruction example and recorded comparison are documented in <code>cmd/oh/house/counter-manual.md</code> and <code>docs/research/counter.md</code> in the corresponding source. Native source entry points are <code>lab00/counter/cmd/counter</code>, <code>lab00/counter/checker.py</code>, and <code>lab00/counter/verify_claim.py</code>. This page executes only the two fixed instruction lists and the offered destination changes; it does not run Go, search for a proof, or check certificate files.</p>
+    </aside>
+
+    <nav class="field-next" aria-label="Continue reading">
+      <a href="basalt.html">Two endings that both pass replay <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      <a href="index.html">More results</a>
+      <a href="../docs/libraries/bounded-experiments.html#propose-with-python-then-check-in-a-separate-process">Use Counter from source</a>
+    </nav>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

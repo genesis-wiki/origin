@@ -1,0 +1,99 @@
+.memory-case .memory-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.memory-controls {
+  max-width: 43rem;
+  margin-block: 1.5rem;
+}
+
+.memory-controls[hidden] {
+  display: none;
+}
+
+.memory-controls label {
+  display: block;
+  font-weight: 650;
+}
+
+.memory-controls input {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  accent-color: var(--sea);
+}
+
+.memory-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.memory-jumps button {
+  min-height: 2.75rem;
+  border: 1px solid var(--ink);
+  padding: 0.45rem 0.8rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.memory-jumps button:hover,
+.memory-jumps button:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.memory-reading {
+  border-inline-start: 0.2rem solid var(--sea);
+  padding-inline-start: 0.9rem;
+  min-height: 3.6em;
+}
+
+.memory-values {
+  margin-block: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.memory-values summary {
+  padding-block: 0.75rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.memory-tablewrap {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.memory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.memory-table caption {
+  text-align: start;
+  padding-block: 0.5rem;
+}
+
+.memory-table th,
+.memory-table td {
+  border-block-end: 1px solid var(--line);
+  padding: 0.45rem 0.5rem;
+  text-align: start;
+}
+
+.memory-table tbody th {
+  font-weight: 550;
+}
+
+.memory-table tbody tr[aria-current="true"] {
+  outline: 2px solid var(--sea);
+  outline-offset: -2px;
+}

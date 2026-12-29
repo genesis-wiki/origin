@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verify both histories in a carried Catchment export, then continue the learner without changing the export.">
+  <title>Receive a history and continue it · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="handoff.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="handoff.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="handoff.html" aria-current="page">Receive a history and continue it</a></li>
+<li><a href="recover.html">Recover an interrupted history</a></li>
+<li><a href="migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#ask-the-sender-for-the-export-and-how-to-verify-it">Ask the sender for the export and how to verify it</a></li>
+<li class="docs-toc-depth-2"><a href="#verify-the-whole-export-with-a-bundle-receipt">Verify the whole export with a bundle receipt</a></li>
+<li class="docs-toc-depth-2"><a href="#manually-check-both-whole-heads">Manually check both whole heads</a></li>
+<li class="docs-toc-depth-2"><a href="#continue-only-the-verified-copy">Continue only the verified copy</a></li>
+<li class="docs-toc-depth-2"><a href="#what-the-end-to-end-example-checks">What the end-to-end example checks</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Histories</li><li aria-current="page">Receive a history and continue it</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="receive-a-history-and-continue-it">Receive a history and continue it</h1>
+<p>Verify both histories in a carried Catchment export, then continue the learner without changing the export.</p>
+<p>A history handoff is the record and the parts of its ancestry needed to reopen it. It is not a saved picture of a state and it does not include an executable. Use a trusted <code>origin-world</code> build of the sender's exact source revision on Windows or Linux. If you need to build it, use the source setup in <a href="../start/first-run.html">First run</a>. Don't run code from a received folder just because it contains a receipt.</p>
+<h2 id="ask-the-sender-for-the-export-and-how-to-verify-it">Ask the sender for the export and how to verify it</h2>
+<p>The sender stops writing before carrying. For a Catchment learner with <code>main</code> as direct parent, the sender can use the following from the same PowerShell shell as <a href="branch-and-compare.html">the branch walkthrough</a>, or point <code>$history</code> at another completed library with these history names. The destination must not exist.</p>
+<figure class="docs-plate">
+<img src="../../art/carry.svg" width="640" height="350" loading="lazy" alt="This export has the learner at step 7 and the parent through step 0. Only a copy continues to 16. The borrowed lesson is included, not the donor directory.">
+</figure>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$destination</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="s1">'carry-out'</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">carry</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">learner</span> <span class="p">-</span><span class="n">-references</span><span class="n">-only</span> <span class="p">-</span><span class="n">-allow</span><span class="n">-parent</span> <span class="n">main</span> <span class="p">-</span><span class="n">-out</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">destination</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Carry failed; do not send a partial result'</span> <span class="p">}</span>
+</code></pre>
+<p>Use the <code>path</code> from the successful <code>type: &quot;carried&quot;</code> record, not its enclosing output directory. Send that <strong>whole directory</strong>, including <code>histories/</code> and the files below it. Separately, through a trusted channel, send the exact source revision and either <a href="#verify-the-whole-export-with-a-bundle-receipt">a bundle receipt</a> or the world name and each <code>histories[]</code> entry's <code>history</code>, <code>head</code> and <code>digest</code> for <a href="#manually-check-both-whole-heads">manual verification</a>. In this example the leaf <code>learner</code> is at 7 and the direct-parent <code>main</code> is at 0. The entries label these scopes <code>full-head</code> and <code>dependency-prefix</code>, respectively. If using the <a href="#what-the-end-to-end-example-checks">example script</a>, the two manual pins are <code>handoff.learner_head</code> / <code>handoff.learner_digest</code> and <code>handoff.parent_head</code> / <code>handoff.parent_digest</code>. Do not send the resumed <code>recipient.digest</code> as the digest of this export.</p>
+<p>For another branch, use its own receipt; don't assume that it has the same two heads. For longer ancestry, supply <code>--allow-parent</code> for each ancestor in order, from direct parent to root, and identify each exported head separately. Default export scope for ancestors is the dependency prefix. For an authorized comparison requiring a direct parent's full head, the sender can explicitly select it with <code>--parent-head</code> naming that parent, but that is a different export. Review <strong>all</strong> the bytes being shared: <code>--references-only</code> limits what the exporter selects; it does not redact the selected record. This Catchment export leaves out the donor directory but contains the learner's borrowed lesson. A longer parent can help a comparison while disclosing more than the recipient needs.</p>
+<p>For either verification route, set the executable path in the recipient's own shell. Use the absolute path to your trusted build as <code>$bin</code> in PowerShell or <code>bin</code> in Bash. Do not point it at a file in the received bundle.</p>
+<h2 id="verify-the-whole-export-with-a-bundle-receipt">Verify the whole export with a bundle receipt</h2>
+<p>Use this instead of the manual head-by-head check if both sides have a matching <code>origin-world</code> build that supports <code>open --bundle</code> with <code>--receipt-for</code> and <code>--expect-receipt</code>. Build that revision using <a href="../start/first-run.html">First run</a> if needed. Do not assume an older executable that supports ordinary <code>open --bundle</code> also supports these receipt modes. The receipt modes check a native installed-world carry with portable inputs; they are not readers for arbitrary history directories, external rules, trusted-rule branches, or text excerpts.</p>
+<p><strong>Sender:</strong> In the shell used to carry, use the absolute <code>path</code> printed by <code>carry</code> (or <code>handoff.path</code> from the example script below) as <code>$bundle</code>. Select what you intend to share independently of what the bundle happens to contain: here, Catchment's <code>learner</code> at 7 and its <code>main</code> dependency at 0, in that order.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$bundle</span> <span class="p">=</span> <span class="s1">'ABSOLUTE_BUNDLE_PATH_FROM_CARRY'</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">open</span> <span class="p">-</span><span class="n">-bundle</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">bundle</span><span class="s2">"</span> <span class="p">-</span><span class="n">-receipt</span><span class="n">-for</span> <span class="s1">'catchment/learner:7:full-head/main:0:dependency-prefix'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'The intended export did not verify; do not send it'</span> <span class="p">}</span>
+</code></pre>
+<p>Require <code>ok: true</code> and <code>type: &quot;world-bundle-receipt-issued&quot;</code>. The reply lists <code>world</code> and each entry's <code>name</code>, <code>role</code>, <code>scope</code>, <code>head</code> and <code>digest</code> under <code>histories</code>, then gives a single <code>receipt_digest</code>. Send that receipt and the source revision separately through a trusted channel, not inside the export. Send the whole export as before. Do not substitute one history's digest, a script's continuation digest, or a hash of a manifest you have not verified. The shorthand <code>catchment/learner:7/main:0</code> issues the same receipt for this export; it is allowed only when all ancestors are dependency prefixes. If you deliberately carried a full <code>main</code> at 16, the selection must be <code>catchment/learner:7:full-head/main:16:full-head</code>. Do not change the intended scope just to get the command to pass.</p>
+<p><strong>Recipient:</strong> Copy the whole bundle to a fresh local directory and use its absolute path as <code>$copy</code>. Keep the original untouched. Set <code>$expectedReceipt</code> to the separately supplied <code>receipt_digest</code>, whose form is <code>sha256:</code> followed by 64 lowercase hex digits. Pass the bundle root containing <code>world-bundle.json</code>, <code>READ-ME.txt</code>, and <code>histories/</code>, not the <code>histories</code> subdirectory.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$bin</span> <span class="p">=</span> <span class="s1">'ABSOLUTE_PATH_TO_TRUSTED_ORIGIN_WORLD_EXE'</span>
+<span class="nv">$copy</span> <span class="p">=</span> <span class="s1">'ABSOLUTE_PATH_TO_YOUR_FRESH_COPY'</span>
+<span class="nv">$expectedReceipt</span> <span class="p">=</span> <span class="s1">'RECEIPT_DIGEST_FROM_SENDER'</span>
+<span class="nv">$matched</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">open</span> <span class="p">-</span><span class="n">-bundle</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">copy</span><span class="s2">"</span> <span class="p">-</span><span class="n">-expect</span><span class="n">-receipt</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">expectedReceipt</span><span class="s2">"</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="nv">$matched</span><span class="p">.</span><span class="n">ok</span> <span class="o">-ne</span> <span class="nv">$true</span> <span class="o">-or</span>
+    <span class="nv">$matched</span><span class="p">.</span><span class="nb">type </span><span class="o">-cne</span> <span class="s1">'world-bundle-receipt-matched'</span> <span class="o">-or</span>
+    <span class="nv">$matched</span><span class="p">.</span><span class="n">receipt_digest</span> <span class="o">-cne</span> <span class="nv">$expectedReceipt</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'The agreed bundle did not verify'</span> <span class="p">}</span>
+</code></pre>
+<p>In a new Bash shell, set the same three inputs and check the exit code and the same JSON fields:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="nv">bin</span><span class="o">=</span><span class="s1">'ABSOLUTE_PATH_TO_TRUSTED_ORIGIN_WORLD'</span><span class="w">
+</span><span class="nv">copy</span><span class="o">=</span><span class="s1">'ABSOLUTE_PATH_TO_YOUR_FRESH_COPY'</span><span class="w">
+</span><span class="nv">expected_receipt</span><span class="o">=</span><span class="s1">'RECEIPT_DIGEST_FROM_SENDER'</span><span class="w">
+</span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>open<span class="w"> </span>--bundle<span class="w"> </span><span class="s2">"</span><span class="nv">$copy</span><span class="s2">"</span><span class="w"> </span>--expect-receipt<span class="w"> </span><span class="s2">"</span><span class="nv">$expected_receipt</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>Use exactly one receipt option at a time, without <code>--no-browser</code> or <code>--exit-on-stdin-eof</code>. These modes finish after emitting a receipt or refusal; they do not start a browser or listener, read stdin, or advance the history. Ordinary <code>open --bundle</code> starts a read-only loopback JSON service, not a browser page or a receipt check. Use <code>--json</code> to get the startup line, then send a GET to its <code>url</code> with its <code>headers</code>.</p>
+<p>The command checks the bundle layout and replays the carried histories, including the required parent, before comparing the canonical manifest digest. It binds those names, roles, scopes, heads and history digests, not every byte of the surrounding package or a sender's identity. For example, receipt matching accepts a relocated copy. It refuses a separately valid full-parent export with the same learner when the expected receipt is for the shorter parent. It also refuses a missing parent or manifest and a later committed suffix not covered by the manifest. On a refusal, preserve the copy and contact the sender; do not edit the manifest or replace the trusted expectation with a new digest from the received files.</p>
+<h2 id="manually-check-both-whole-heads">Manually check both whole heads</h2>
+<p>Use this route when the sender supplied separate head–digest pairs, not to override a failed receipt match. Make a fresh local copy of the whole incoming directory. Keep the incoming export untouched. The following example accepts the two Catchment pins from the separate sender message; it does not trust a digest bundled with the received files. Set <code>$copy</code> to the directory you copied, not to <code>histories</code> or <code>catchment</code> inside it.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$bin</span> <span class="p">=</span> <span class="s1">'ABSOLUTE_PATH_TO_TRUSTED_ORIGIN_WORLD_EXE'</span>
+<span class="nv">$copy</span> <span class="p">=</span> <span class="s1">'ABSOLUTE_PATH_TO_YOUR_FRESH_COPY'</span>
+<span class="nv">$carried</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$copy</span> <span class="s1">'histories'</span>
+<span class="nv">$expectedLearner</span> <span class="p">=</span> <span class="s1">'LEARNER_DIGEST_FROM_SENDER'</span>
+<span class="nv">$expectedMain</span> <span class="p">=</span> <span class="s1">'PARENT_DIGEST_FROM_SENDER'</span>
+<span class="nv">$learner</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">carried</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">learner</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="nv">$learner</span><span class="p">.</span><span class="nb">type </span><span class="o">-cne</span> <span class="s1">'view'</span> <span class="o">-or</span> <span class="nv">$learner</span><span class="p">.</span><span class="n">verified</span> <span class="o">-ne</span> <span class="nv">$true</span> <span class="o">-or</span>
+    <span class="nv">$learner</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">7</span> <span class="o">-or</span> <span class="nv">$learner</span><span class="p">.</span><span class="n">digest</span> <span class="o">-cne</span> <span class="nv">$expectedLearner</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Learner does not match'</span> <span class="p">}</span>
+<span class="nv">$main</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">carried</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="nv">$main</span><span class="p">.</span><span class="nb">type </span><span class="o">-cne</span> <span class="s1">'view'</span> <span class="o">-or</span> <span class="nv">$main</span><span class="p">.</span><span class="n">verified</span> <span class="o">-ne</span> <span class="nv">$true</span> <span class="o">-or</span>
+    <span class="nv">$main</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="nv">$main</span><span class="p">.</span><span class="n">digest</span> <span class="o">-cne</span> <span class="nv">$expectedMain</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Parent does not match'</span> <span class="p">}</span>
+</code></pre>
+<p>In Bash, set <code>bin</code> to the trusted executable, <code>copy</code> to the absolute path of your fresh copy, and <code>carried=&quot;$copy/histories&quot;</code>. Run <code>&quot;$bin&quot; --json show --root &quot;$carried&quot; --world catchment --history learner</code> and the same command with <code>--history main</code>. Check both exit codes and the same fields. Check all named heads on a real export, using the actual names, heads and digests you were sent. A mismatched or unreadable history is a reason to stop, preserve the copy and check the transfer, not to rewrite it.</p>
+<p>There is deliberately no <code>--at</code>. That option selects a view, not a head: a longer <code>main</code> can support exactly the same learner yet violate the agreed handoff. <code>main</code> at step 0 is its committed genesis, not a missing file. It cannot show the control's step 7; ask for a separately authorized verified control history if you need the comparison. A successful replay says the committed record can be reconstructed with these rules. It does not identify the sender, establish that no further steps exist elsewhere, or authorize you to disclose or continue the record.</p>
+<h2 id="continue-only-the-verified-copy">Continue only the verified copy</h2>
+<p>After the whole-bundle receipt matches or both manual heads and digests match, advance <code>learner</code>, not <code>main</code>. In the same shell, use the same trusted executable and leave <code>$copy</code> (PowerShell) or <code>copy</code> (Bash) pointing to your verified copy. This runs the built-in Catchment rules locally; no model is needed.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$carried</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$copy</span> <span class="s1">'histories'</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">run</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">carried</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">learner</span> <span class="p">-</span><span class="n">-to</span> <span class="n">16</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Stop and inspect the saved head'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">carried</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">learner</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Cannot verify the continued learner'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">carried</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span>
+</code></pre>
+<p>With Bash, set <code>carried</code> to the copied bundle's <code>histories</code> directory and use the same <code>run</code> and <code>show</code> arguments with <code>&quot;$bin&quot;</code>. Require a verified learner at head 16 with a new digest and the same verified <code>main</code> pin at head 0. The advanced directory is a working history, not the unchanged export to which the old receipt applies. <code>run</code> may return a successful stop before the target; the subsequent <code>show</code> is the check of what actually committed. To check whether step 7 was preserved, compare the <code>state</code> and <code>events</code> from <code>show --at 7 --from 1 --to 7</code> on the continued copy and the untouched export. The full-head digests in those two views should differ. Keep the original head–digest pair as the handoff pin and label the new pair as your continuation.</p>
+<h2 id="what-the-end-to-end-example-checks">What the end-to-end example checks</h2>
+<p>From the source root, with the setup from <a href="../start/first-run.html">First run</a>, run <code>python -B scripts/check-backend.py --bin &quot;$bin&quot; --work (Join-Path $work 'handoff-check')</code> in PowerShell, or <code>python3 -B scripts/check-backend.py --bin &quot;$bin&quot; --work &quot;$work/handoff-check&quot;</code> in Bash. Use Python 3 and a new path whose parent exists. The script uses its own history library, not your three-step <code>$history</code>. It needs an absolute local work path through real directories, not symlinks or Windows reparse points.</p>
+<p>On exit 0 it prints one JSON receipt. <code>restarted_main</code> reports 3 to 16. <code>step_7.same_percept</code> is true, and its <code>main</code> and <code>learner</code> values are <code>collect/denied</code> and <code>rest/granted</code>. <code>handoff</code> gives the untouched export at 7 with its required parent at 0; <code>recipient</code> gives a different copy at 16. The check temporarily makes the source and export paths unavailable, opens and advances that copy, checks its earlier step and parent, then checks the source and export against their earlier file snapshots (<code>source_and_handoff_unchanged: true</code>). This tests portability for these records; the source script does not issue or match a bundle receipt. To check an actual transfer, use the receipt or both manual head–digest pairs from the sender. Do not use a successful example run in place of that check.</p>
+<p>If the script fails, keep its first <code>backend check failed: ...</code> diagnostic and the workspace, including any <code>source-parked</code> or <code>handoff-parked</code> directories left by interruption. Do not rerun in place or overwrite a remaining original. See <a href="recover.html">Recover an interrupted history</a> before using one of those directories.</p>
+<p>For the decision evidence, see <a href="branch-and-compare.html">Branch and compare</a>; for a standalone or older journal, <a href="migrate-and-replay.html">choose its own reader</a>.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="branch-and-compare.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Branch and compare Catchment</span></a>
+<a class="docs-next" rel="next" href="recover.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Recover an interrupted history</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare responses to the same tide, work through a local assay, or replay the fixed Basalt Cove closure.">
+  <title>Run a focused offline world experiment · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="standalone.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="standalone.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="choose.html">Choose a tool</a></li>
+<li><a href="oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="hosts.html">Try a Go-hosted world</a></li>
+<li><a href="standalone.html" aria-current="page">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#genesis-ignite-compare-two-tide-policies">Genesis Ignite: compare two tide policies</a></li>
+<li class="docs-toc-depth-2"><a href="#metron-desk-run-and-resume-an-assay">METRON desk: run and resume an assay</a></li>
+<li class="docs-toc-depth-2"><a href="#closure-probe-check-basalt-cove">Closure probe: check Basalt Cove</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Tools</li><li aria-current="page">Run a focused offline world experiment</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="run-a-focused-offline-world-experiment">Run a focused offline world experiment</h1>
+<p>Compare responses to the same tide, work through a local assay, or replay the fixed Basalt Cove closure.</p>
+<p>These are separate commands built from the Go source, not subcommands of <code>origin-world</code>. Run the examples from the module root with Go 1.23 or later and the module dependencies available. None of these examples needs a model account or a running world service.</p>
+<h2 id="genesis-ignite-compare-two-tide-policies">Genesis Ignite: compare two tide policies</h2>
+<p>Ask whether the walker tries the same crossing again after a refusal. The built-in cove exposes water depth, not its crossing threshold. <code>rules</code> is a fixed attempt policy; <code>memory</code> uses observed outcomes. The other actor, the net keeper, does not switch policies.</p>
+<p>This POSIX shell example uses two empty experiment directories outside the source:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="nv">study</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span><span class="w">
+</span>mkdir<span class="w"> </span><span class="s2">"</span><span class="nv">$study</span><span class="s2">/rules</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$study</span><span class="s2">/memory</span><span class="s2">"</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>./cmd/genesis-ignite<span class="w"> </span>run<span class="w"> </span>-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$study</span><span class="s2">/rules</span><span class="s2">"</span><span class="w"> </span>-policy<span class="w"> </span>rules<span class="w"> </span>-hours<span class="w"> </span><span class="m">16</span><span class="w"> </span>-interval<span class="w"> </span>1ms<span class="w"> </span>-replay-every<span class="w"> </span><span class="m">16</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>./cmd/genesis-ignite<span class="w"> </span>run<span class="w"> </span>-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$study</span><span class="s2">/memory</span><span class="s2">"</span><span class="w"> </span>-policy<span class="w"> </span>memory<span class="w"> </span>-hours<span class="w"> </span><span class="m">12</span><span class="w"> </span>-interval<span class="w"> </span>1ms<span class="w"> </span>-replay-every<span class="w"> </span><span class="m">16</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>./cmd/genesis-ignite<span class="w"> </span>run<span class="w"> </span>-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$study</span><span class="s2">/memory</span><span class="s2">"</span><span class="w"> </span>-hours<span class="w"> </span><span class="m">4</span><span class="w"> </span>-interval<span class="w"> </span>1ms<span class="w"> </span>-replay-every<span class="w"> </span><span class="m">16</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>./cmd/genesis-ignite<span class="w"> </span>replay<span class="w"> </span>-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$study</span><span class="s2">/rules</span><span class="s2">"</span><span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>./cmd/genesis-ignite<span class="w"> </span>replay<span class="w"> </span>-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$study</span><span class="s2">/memory</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>Check each command's exit status before interpreting the comparison. <code>-hours</code> is <strong>additional</strong> hours, so the memory arm finishes at the same horizon as the rules arm. <code>-interval</code> affects wall time, not the world's clock. An omitted policy on resume keeps the saved memory mode. To compare an alternative memory algorithm, start a third empty run with <code>-policy memory -memory-version 3</code>; an explicit incompatible policy or version on resume is rejected. The optional <code>-test-tide</code> fixture changes the depths presented, not the law.</p>
+<p>Compare <code>hour</code> records in <code>ignite-ledger.jsonl</code>. The first 12 have identical <code>deeds</code> in the comparison above. At zero-based <code>moment:12</code>, both encounter 380 mm: the rules walker attempts <code>cross</code> and is refused, while the memory walker chooses <code>wait</code>. Waiting isn't a successful crossing and records no crossing witness. Use <code>ignite-status.json</code> for action and denial counts and <code>ignite-recap.md</code> for the last complete ten-hour block.</p>
+<p>Keep <code>ignite-world.json</code>, <code>ignite-ledger.jsonl</code> and <code>ignite-replay.json</code> together. The replay command checks a saved prefix when present and rederives decisions and lessons; it does not repair or append. On interruption, check the durable boundary before deciding whether to continue: a partial hour is not an extra committed hour. Without a finite <code>-hours</code> you can stop an active experiment by creating its <code>STOP</code> file, then clear that same marker before resuming your own run. Don't point this command at another world or a linked directory. It only reads its own <code>genesis-ignite/offline-v1</code> history, not older Ignite formats or paid-model decisions.</p>
+<p>Use the comparison to distinguish <strong>policy behavior</strong> from <strong>world law</strong>. The built-in law is fixed, and a route reopening without any new observable hint need not be discovered by the walker. Replay here is same-implementation reproduction, not an external attestation or proof that the ledger and its receipt could not both have been replaced.</p>
+<h2 id="metron-desk-run-and-resume-an-assay">METRON desk: run and resume an assay</h2>
+<p>You answer each of the three local roles' prompts: the creator, researcher alpha and researcher beta. Use a question that separates an intervention from measurement, and have beta wait as a control. The program applies the built-in First Measure world, not a made-up prompt replica. Run in a terminal: offers and errors are on stderr, and stdout is the JSON continuation receipt.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$study</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="p">(</span><span class="no">[IO.Path]</span><span class="p">:</span><span class="p">:</span><span class="n">GetTempPath</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="p">(</span><span class="s2">"</span><span class="s2">metron-</span><span class="s2">"</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">:</span><span class="p">:</span><span class="n">NewGuid</span><span class="p">(</span><span class="p">)</span><span class="p">)</span>
+<span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$study</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nv">$world</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$study</span> <span class="s1">'world'</span>
+<span class="nv">$cut1</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$study</span> <span class="s1">'cut-1.json'</span>
+<span class="nv">$cut2</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$study</span> <span class="s1">'cut-2.json'</span>
+<span class="nv">$cut3</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$study</span> <span class="s1">'cut-3.json'</span>
+<span class="n">go</span> <span class="n">run</span> <span class="p">.</span><span class="p">/</span><span class="n">cmd</span><span class="p">/</span><span class="n">metron</span><span class="n">-desk</span> <span class="p">-</span><span class="n">-dir</span> <span class="nv">$world</span> <span class="p">-</span><span class="n">-to</span> <span class="n">1</span> <span class="p">&gt;</span> <span class="nv">$cut1</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Phase 1 did not return a valid cut.'</span> <span class="p">}</span>
+</code></pre>
+<p>In phase 1, enter your question when the creator is asked, for example &quot;Does setting X to two move Y, or only change the reading of X?&quot; Give each researcher the offered <code>WAIT</code>. A successful cut marks a safe stop.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="n">go</span> <span class="n">run</span> <span class="p">.</span><span class="p">/</span><span class="n">cmd</span><span class="p">/</span><span class="n">metron</span><span class="n">-desk</span> <span class="p">-</span><span class="n">-dir</span> <span class="nv">$world</span> <span class="p">-</span><span class="n">-to</span> <span class="n">2</span> <span class="p">-</span><span class="n">-expect</span> <span class="nv">$cut1</span> <span class="p">&gt;</span> <span class="nv">$cut2</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Phase 2 did not return a valid cut.'</span> <span class="p">}</span>
+</code></pre>
+<p>Give the creator <code>WAIT</code>, alpha <code>PREPARE</code>, and beta <code>WAIT</code> when offered. Read each delivered question and calibration. Preparation allocates a sample; it is not the assay. Then advance to the next target:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="n">go</span> <span class="n">run</span> <span class="p">.</span><span class="p">/</span><span class="n">cmd</span><span class="p">/</span><span class="n">metron</span><span class="n">-desk</span> <span class="p">-</span><span class="n">-dir</span> <span class="nv">$world</span> <span class="p">-</span><span class="n">-to</span> <span class="n">3</span> <span class="p">-</span><span class="n">-expect</span> <span class="nv">$cut2</span> <span class="p">&gt;</span> <span class="nv">$cut3</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Phase 3 did not return a valid cut.'</span> <span class="p">}</span>
+<span class="n">go</span> <span class="n">run</span> <span class="p">.</span><span class="p">/</span><span class="n">cmd</span><span class="p">/</span><span class="n">metron</span><span class="n">-desk</span> <span class="p">-</span><span class="n">-dir</span> <span class="nv">$world</span> <span class="p">-</span><span class="n">-inspect</span>
+</code></pre>
+<p>Give the creator <code>WAIT</code>, alpha the offered intervention ID (try <code>do_X_2</code> for the question above if offered), and beta <code>WAIT</code>. Each reply is one UTF-8 line ending in Enter. Check the committed outcome, not just the offer. If you are authorized to see both delivered lab views, read <code>observations</code> without advancing:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$reading</span> <span class="p">=</span> <span class="n">go</span> <span class="n">run</span> <span class="p">.</span><span class="p">/</span><span class="n">cmd</span><span class="p">/</span><span class="n">metron</span><span class="n">-desk</span> <span class="p">-</span><span class="n">-dir</span> <span class="nv">$world</span> <span class="p">-</span><span class="n">-inspect</span> <span class="p">-</span><span class="n">-operator</span><span class="n">-observations</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$reading</span><span class="p">.</span><span class="n">observations</span><span class="p">.</span><span class="s1">'self.metron.researcher.alpha'</span><span class="p">.</span><span class="n">observation</span>
+<span class="nv">$reading</span><span class="p">.</span><span class="n">observations</span><span class="p">.</span><span class="s1">'self.metron.researcher.beta'</span><span class="p">.</span><span class="n">observation</span>
+</code></pre>
+<p>Compare <code>measurements</code>, credits and calibration. A granted assay has a committed sample ID and new X and Y values; a waiting control has no new assay measurement. Match the decision to its event ID. <code>--operator-observations</code> attests you already have local operator access; it does not authenticate you or expose hidden case state. Inspection does not append decisions or run answer devices.</p>
+<p><code>--to</code> is an <strong>absolute</strong> target. With the world at phase 3, repeating <code>--to 3 --expect $cut3</code> reports <code>requests: 0</code> and <code>domains[0].new_phases: 0</code>. Supplying <code>$cut1</code> instead refuses before the first prompt. Keep each original cut independently of the world, never redirect output over the input receipt, and check the exit code before using a new receipt. <code>requests</code> counts local answer-device entries in that process, not paid calls or a durable usage ledger.</p>
+<p>Pass the unchanged full receipt to <code>--expect</code>, or pass the standalone native map from its <code>cuts</code> field, without wrapping it in another JSON object. In a build with synchronized-cut validation, a full <code>metron-desk-run/1</code> receipt must name one domain: the cut in <code>domains[0].cut</code> must match the cut under <code>domains[0].instance</code> in <code>cuts</code>, including both revisions and the whole history mark. Duplicate domain keys in the map and duplicate authoritative fields (including case variants) are refused rather than letting a later value win. This checks the receipt's two descriptions of the same cut, then the desk checks that cut against the installation; it is not authentication or proof that a receipt copied from a suspect save is trustworthy.</p>
+<p>An error beginning with <code>read retained cuts</code> means the supplied file was rejected before any prompt or continuation. Retrieve the intact, independently saved receipt; do not edit one cut to match the other or extract one side of a conflicting report to bypass the check. Omitting <code>--expect</code> checks only the installation's audited current position, not your independently retained cut.</p>
+<p>Continue with retained cuts to phase 6, then target phase 7 to make the final reports. The prompts supply the valid request ID, schema and query domain. Give each researcher's own compact JSON line (up to 1024 UTF-8 bytes), using observed sample IDs and exact rational predictions. A granted report has the right shape and binding; it isn't a verdict on your inference. EOF or an unoffered choice never selects a default. A held phase after interruption is <strong>not</strong> a safe pause: inspect, preserve the installation, and use a separate new study if there is no resumable cut. Do not delete or override the hold.</p>
+<h2 id="closure-probe-check-basalt-cove">Closure probe: check Basalt Cove</h2>
+<p>This source-only diagnostic runs a fixed authored closure and prints a witness. It does not load a personal save or produce an installation. From the source root:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>./cmd/closure-probe<span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>./cmd/closure-probe<span class="w"> </span>-tier4<span class="w">
+</span>go<span class="w"> </span>run<span class="w"> </span>./cmd/closure-probe<span class="w"> </span>-admit<span class="w">
+</span></code></pre>
+<p>The default declaration is <code>kosmos/aions/basalt-cove/aion.json</code>; if running a built executable elsewhere, pass <code>-aion</code> with the absolute path to that matching declaration. The default is tier 7; <code>-tier4</code> checks a distinct standing. <code>-admit</code> goes through the opening boundary edict with the probe's admission envelope, not a generic external user's ingress. <code>-verbose</code> prints every carved deed.</p>
+<p>Read <code>terminal</code>, <code>ledger</code>, <code>replay</code> and <code>envelope</code> together. The fixed declared paths compare history and state to golden values; the admitted path explicitly reports that it has no pinned golden run. Envelope refusal may be the expected terminal disposition rather than a command failure. The <code>why</code> lines show event roots for checked facts, not unverified narration. Success ends with <code>the world stands</code>. A nonzero exit is a failed witness; keep the diagnostic and check that the source and declaration match before trying again. Do not treat the probe as a model planner, a validator for arbitrary worlds, or a published certification service.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="hosts.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Try a Go-hosted world</span></a>
+<a class="docs-next" rel="next" href="../reference/commands.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Choose a source command</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

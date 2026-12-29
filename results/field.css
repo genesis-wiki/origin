@@ -1,0 +1,319 @@
+/* Loaded after site.css. Shared editorial layout, not an interaction skin. */
+.field {
+  --field-edge: clamp(1.125rem, 4.6vw, 5rem);
+  --field-wide: min(calc(100% - 2 * var(--field-edge)), 71rem);
+  --field-reading: min(calc(100% - 2 * var(--field-edge)), 42rem);
+  --field-gap: clamp(2.625rem, 6vw, 5.5rem);
+  --field-ink: #193a35;
+  --field-red: #a64327;
+  --field-plate-paper: #eeeadf;
+  display: flow-root;
+  color: var(--field-ink);
+}
+
+.field > :where(.field-open, .field-plate, .field-lab, .field-next) {
+  inline-size: var(--field-wide);
+  margin-inline: auto;
+}
+
+.field > :where(.field-prose, .field-source) {
+  inline-size: var(--field-reading);
+  margin-inline: auto;
+}
+
+.field > :where(.field-plate, .field-prose, .field-lab, .field-source, .field-next) {
+  margin-block: 0 var(--field-gap);
+  min-inline-size: 0;
+}
+
+.field-open {
+  padding-block: clamp(.625rem, 1.5vw, 1.375rem) clamp(1.5rem, 3.1vw, 2.625rem);
+}
+
+.field-open > .field-back,
+.field :where(.field-plate > figcaption, .field-prose, .field-source, .field-next) a {
+  color: var(--sea);
+  text-decoration-line: underline;
+  text-decoration-thickness: .07em;
+  text-underline-offset: .22em;
+}
+
+.field-open > .field-back:hover,
+.field :where(.field-plate > figcaption, .field-prose, .field-source, .field-next) a:hover {
+  color: var(--field-red);
+}
+
+.field-open > .field-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-block-size: 44px;
+  font: 600 .875rem/1.35 var(--sans);
+}
+
+.field-open > .field-kicker {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  margin: clamp(.5rem, 1.6vw, 1.25rem) 0 .65rem;
+  color: var(--field-red);
+  font: 650 .75rem/1.5 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.field-kicker::before {
+  content: "";
+  inline-size: .52em;
+  block-size: .52em;
+  flex: none;
+  background: currentColor;
+}
+
+.field-open > h1 {
+  margin: 0;
+  color: var(--field-ink);
+  font: 460 clamp(2.625rem, 1.4rem + 3.4vw, 5.125rem)/.99 var(--serif);
+  letter-spacing: -.036em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.field-open > h1 em {
+  color: var(--field-red);
+  font-weight: inherit;
+}
+
+.field-open > .field-lede {
+  max-inline-size: 52ch;
+  margin: .95rem 0 0;
+  color: var(--muted);
+  font: 450 clamp(1rem, .94rem + .36vw, 1.225rem)/1.5 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 60rem) {
+  .field-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4.3vw, 4.75rem);
+    align-items: end;
+  }
+
+  .field-open > :where(.field-back, .field-kicker) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .field-open > .field-lede {
+    margin-block: 0 .23em;
+  }
+}
+
+.field-plate {
+  border-block-start: 1px solid var(--field-ink);
+}
+
+.field-plate > :where(img, picture, svg, video, canvas),
+.field-plate > picture > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.field-plate > :where(img, picture, svg, video) {
+  background: var(--field-plate-paper);
+}
+
+.field-plate > figcaption {
+  border-block: 1px solid var(--line);
+  padding-block: .75rem;
+  color: var(--muted);
+  font: 400 .875rem/1.52 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+.field-plate > figcaption > p {
+  max-inline-size: 86ch;
+  margin: 0;
+}
+
+.field-plate > figcaption > p + p {
+  margin-block-start: .45em;
+}
+
+.field-plate > figcaption :where(b, strong) {
+  color: var(--field-ink);
+}
+
+.field-prose {
+  font: 400 clamp(1.2rem, 1.13rem + .26vw, 1.35rem)/1.53 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.field :where(.field-prose, .field-lab) > h2 {
+  margin: 0 0 .38em;
+  font: 470 clamp(2rem, 1.33rem + 2.1vw, 3.25rem)/1.02 var(--serif);
+  letter-spacing: -.027em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.field-prose > h3 {
+  margin: 1.3em 0 .36em;
+  font: 550 1.32em/1.13 var(--serif);
+}
+
+.field-prose > :where(p, ul, ol, dl, blockquote, pre) {
+  margin-block: 0 .9em;
+}
+
+.field-prose > :last-child,
+.field-source > :last-child {
+  margin-block-end: 0;
+}
+
+.field-prose > :where(ol, ul),
+.field-source > :where(ol, ul) {
+  padding-inline-start: 1.25em;
+}
+
+.field-prose li + li,
+.field-source li + li {
+  margin-block-start: .3em;
+}
+
+.field-prose > blockquote {
+  margin-inline: 0;
+  border-inline-start: 2px solid var(--field-red);
+  padding-inline-start: 1em;
+}
+
+.field :where(.field-prose, .field-source) code {
+  font: .77em var(--mono);
+}
+
+.field :where(.field-prose, .field-source) pre {
+  border-block: 1px solid var(--line);
+  padding: .9em .7em;
+  max-inline-size: 100%;
+  overflow: auto;
+  overflow-wrap: normal;
+  white-space: pre;
+  font: .77em/1.58 var(--mono);
+}
+
+.field :where(.field-prose, .field-source) pre code {
+  font: inherit;
+}
+
+.field-lab {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: clamp(1.125rem, 2.8vw, 2.25rem);
+}
+
+.field-source {
+  border-block-start: 1px solid var(--field-ink);
+  padding-block-start: 1.125rem;
+  color: var(--muted);
+  font: 400 .96rem/1.55 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+.field-source > :where(h2, h3) {
+  margin: 0 0 .68em;
+  color: var(--field-ink);
+  font: 550 1.53rem/1.1 var(--serif);
+}
+
+.field-source > :where(p, ul, ol, dl, pre) {
+  margin-block: 0 .75em;
+}
+
+.field-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .1rem clamp(1.35rem, 3.4vw, 3.25rem);
+  border-block-start: 1px solid var(--line);
+  padding-block-start: .55rem;
+  color: var(--field-ink);
+  font: 550 .98rem/1.35 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+.field-next > :where(h2, h3) {
+  flex-basis: 100%;
+  margin: .6rem 0 .35rem;
+  font: 500 1.55rem/1.1 var(--serif);
+}
+
+.field-next > a {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+}
+
+@media print {
+  .field {
+    --field-wide: 100%;
+    --field-reading: 100%;
+    --field-gap: 1.6rem;
+    --field-ink: #111;
+    --field-red: #111;
+    --field-plate-paper: transparent;
+    --sea: #111;
+    --muted: #333;
+    --line: #aaa;
+    display: block;
+  }
+
+  .field-open {
+    display: block;
+    padding-block: 0 1rem;
+  }
+
+  .field-open > .field-back,
+  .field > .field-next,
+  .field .field-controls {
+    display: none;
+  }
+
+  .field-open > h1 {
+    font-size: 29pt;
+  }
+
+  .field-open > .field-lede {
+    margin-block-start: .45rem;
+    font-size: 11pt;
+  }
+
+  .field-prose {
+    font-size: 11.5pt;
+  }
+
+  .field :where(.field-prose, .field-lab) > h2 {
+    font-size: 19pt;
+  }
+
+  .field :where(h1, h2, h3) {
+    break-after: avoid-page;
+  }
+
+  .field :where(p, li) {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .field-plate {
+    break-inside: avoid-page;
+  }
+
+  .field :where(.field-prose, .field-source) pre {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+}

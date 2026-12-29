@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project your own boolean encounters into evidence and advice, and decide separately whether and how to let a policy make an offered choice.">
+  <title>Learn from witnessed outcomes · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="recall-and-policy.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="recall-and-policy.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="archive-records.html">Archive and inspect records</a></li>
+<li><a href="recall-and-policy.html" aria-current="page">Learn from witnessed outcomes</a></li>
+<li><a href="inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#bring-an-ordered-encounter-history">Bring an ordered encounter history</a></li>
+<li class="docs-toc-depth-2"><a href="#revisit-a-temporary-refusal-with-a-bounded-gate">Revisit a temporary refusal with a bounded gate</a></li>
+<li class="docs-toc-depth-2"><a href="#keep-choice-proposal-and-effect-separate">Keep choice, proposal and effect separate</a></li>
+<li class="docs-toc-depth-2"><a href="#tell-a-provider-answer-from-provider-evidence">Tell a provider answer from provider evidence</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Go libraries</li><li aria-current="page">Learn from witnessed outcomes</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="learn-from-witnessed-outcomes">Learn from witnessed outcomes</h1>
+<p>Project your own boolean encounters into evidence and advice, and decide separately whether and how to let a policy make an offered choice.</p>
+<h2 id="bring-an-ordered-encounter-history">Bring an ordered encounter history</h2>
+<p>Use <a href="use-go.html">your own Go module</a> and import <code>github.com/origin-realm/origin/nous/memory</code>. You need neither network access nor a model. An encounter consists of a fixed-width window of boolean channels, oldest frame first, and an outcome if one was observed. For a maintenance decision a channel might encode a sensor condition or recent change. Choose those definitions and the harm label before building the history; the library receives only the bits and outcomes. Do not encode an unknown sensor reading as false without a domain convention that says those are equivalent. A nil <code>Harmful</code> encodes an <strong>unwitnessed outcome</strong>, not a harmless one.</p>
+<p>Given your own history and current window, the following helper emits a view for comparison or inspection. Save the input independently of the view.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"encoding/json"</span><span class="w">
+</span><span class="w">    </span><span class="s">"io"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="s">"github.com/origin-realm/origin/nous/memory"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">inspectEncounters</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="nx">io</span><span class="p">.</span><span class="nx">Writer</span><span class="p">,</span><span class="w"> </span><span class="nx">history</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="nx">memory</span><span class="p">.</span><span class="nx">Experience</span><span class="p">,</span><span class="w"> </span><span class="nx">current</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="p">[</span><span class="p">]</span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">view</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">memory</span><span class="p">.</span><span class="nx">Recall</span><span class="p">(</span><span class="nx">history</span><span class="p">,</span><span class="w"> </span><span class="nx">current</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">json</span><span class="p">.</span><span class="nx">NewEncoder</span><span class="p">(</span><span class="nx">out</span><span class="p">)</span><span class="p">.</span><span class="nx">Encode</span><span class="p">(</span><span class="nx">view</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>For example, in your input, <code>{&quot;window&quot;:[[false,true],[true,true]],&quot;harmful&quot;:false}</code> is a two-frame, two-channel witnessed harmless encounter. If a later encounter repeats exactly that window with <code>harmful:true</code>, asking about that window exposes opposing firsthand outcomes in <code>conflict</code> in chronological order. That does not imply it will predict one particular next result. To check if something similar occurred under other conditions, compare <code>other_conflict</code>: it can show a distinct window with the same ordered pattern of opposing outcomes. <code>recent</code> presents recent witnessed examples, including ones that do not match the query. An empty list or null in your reader is not positive evidence for either answer.</p>
+<p>Read <code>adaptive</code> and <code>legacy</code> separately. For the adaptive advice, <code>harmful</code> is the initial prediction at risk above one half; <code>decisive</code> marks support at odds of at least 3:1. <code>probe</code> means that a harmless observation <strong>of these cues</strong> would change a harmful prediction, not that trying it is safe or allowed. Record a witnessed outcome only after it actually happens. The predictor is a bounded model of cues and observed outcomes, not a safety classifier, an authority to act, or a proof of causation. Known opposite outcomes are a reason to recheck context or collect independently authorized evidence rather than assume the last outcome always wins.</p>
+<p>For repeated comparisons, use <code>memory.NewTimeline()</code>, append <code>Experience</code> values in chronological order, and call <code>View(window)</code> without appending the question. Use one in-memory timeline per subject and serialize calls that modify it. The history limit is 256 encounters; the rectangular window allows up to 16 frames, 32 channels and 45 total cells. The first encounter fixes its shape; do not mix histories that changed channel definitions without re-encoding the input coherently. Persist the underlying experiences with definitions, not the implementation's current weights or a Go pointer.</p>
+<p>If you already encode cues as a stable <code>[]bool</code>, <code>Adaptive.Predict</code> reads and <code>Adaptive.Witness</code> updates on an actual labeled observation. The first witness fixes the width; a mismatched prediction is neutral and a mismatched witness is ignored. Prefer <code>Recall</code> or validate widths yourself to catch input errors rather than reading a neutral answer as real evidence. <code>Interaction</code> and the older <code>Predicate</code> and <code>Consistency</code> structures in <code>nous/memory</code> are distinct learners or hypothesis checks, not persistent memory formats.</p>
+<h2 id="revisit-a-temporary-refusal-with-a-bounded-gate">Revisit a temporary refusal with a bounded gate</h2>
+<p>If your source copy includes <code>nous/memory/revisit</code>, use it to meter extra attempts at an action that the normal policy <strong>still</strong> suppresses because of an earlier temporary refusal. A memory prediction or <code>probe</code> is not eligibility. Mark the same action <code>revisit.Retryable</code> only when the caller knows it is safe, reversible, and repeatable. A permanent refusal, unknown eligibility, and an action already back on the normal path do not qualify.</p>
+<p>For example, a local importer can recheck a CSV only while a known missing-file error still suppresses the same read. Use the following Go helper only for trusted paths intended for ordinary files, never for a pipe, device, or read with non-repeatable effects. Pass the original cached error, not a new existence check. Supply your existing durable checkpoint writer.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"errors"</span><span class="w">
+</span><span class="w">    </span><span class="s">"io/fs"</span><span class="w">
+</span><span class="w">    </span><span class="s">"os"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="s">"github.com/origin-realm/origin/nous/memory/revisit"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">readDeferredCSV</span><span class="p">(</span><span class="nx">gate</span><span class="w"> </span><span class="o">*</span><span class="nx">revisit</span><span class="p">.</span><span class="nx">Gate</span><span class="p">,</span><span class="w"> </span><span class="nx">position</span><span class="w"> </span><span class="kt">uint64</span><span class="p">,</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="nx">cachedErr</span><span class="w"> </span><span class="kt">error</span><span class="p">,</span><span class="w"> </span><span class="nx">save</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">revisit</span><span class="p">.</span><span class="nx">Gate</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nx">eligibility</span><span class="w"> </span><span class="nx">revisit</span><span class="p">.</span><span class="nx">Eligibility</span><span class="w">
+</span><span class="w">    </span><span class="nx">miss</span><span class="p">,</span><span class="w"> </span><span class="nx">ok</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">cachedErr</span><span class="p">.</span><span class="p">(</span><span class="o">*</span><span class="nx">fs</span><span class="p">.</span><span class="nx">PathError</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">miss</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">miss</span><span class="p">.</span><span class="nx">Op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"open"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">miss</span><span class="p">.</span><span class="nx">Path</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+</span><span class="w">        </span><span class="nx">errors</span><span class="p">.</span><span class="nx">Is</span><span class="p">(</span><span class="nx">miss</span><span class="p">.</span><span class="nx">Err</span><span class="p">,</span><span class="w"> </span><span class="nx">fs</span><span class="p">.</span><span class="nx">ErrNotExist</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">errors</span><span class="p">.</span><span class="nx">Is</span><span class="p">(</span><span class="nx">miss</span><span class="p">.</span><span class="nx">Err</span><span class="p">,</span><span class="w"> </span><span class="nx">fs</span><span class="p">.</span><span class="nx">ErrPermission</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">eligibility</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">revisit</span><span class="p">.</span><span class="nx">Retryable</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="nx">granted</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">gate</span><span class="p">.</span><span class="nx">Consider</span><span class="p">(</span><span class="nx">position</span><span class="p">,</span><span class="w"> </span><span class="nx">eligibility</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">save</span><span class="p">(</span><span class="o">*</span><span class="nx">gate</span><span class="p">)</span><span class="p">;</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="nx">granted</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">nil</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">os</span><span class="p">.</span><span class="nx">ReadFile</span><span class="p">(</span><span class="nx">path</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>Create <code>gate := revisit.New(2, 1)</code> for a new stream and pass <code>&amp;gate</code>. With a cached missing-file error at position 10, there is no read and the first eligible position is saved. A permission error at position 11 does not count as eligible. At position 12, if the original miss still suppresses the ordinary read, the second eligible position grants one recheck. If the exporter has placed the CSV, the returned bytes are its contents. The boolean reports that a read was attempted, not that it succeeded. <code>gate.Spent()</code> is now 1 even if the file was still absent. Reusing position 12 does not spend or advance anything.</p>
+<p>Keep one serialized live gate for the whole ordered stream, not one per action key. Positions are positive and increasing; gaps do not count as opportunities. A zero interval or limit disables grants. Encode and restore <code>revisit.Gate</code> with <code>encoding/json</code> and persist progress even when no read is granted. If saving fails, do not act; reconcile which snapshot was committed before continuing. On restart, resume from the latest trusted snapshot rather than starting a new budget. The gate cannot detect a stale valid snapshot or guarantee exactly-once effects: a crash after saving can leave a grant spent without a read. It does not inspect current conditions, update ordinary policy from fresh outcomes, or guarantee a periodic recheck will catch a brief opening.</p>
+<h2 id="keep-choice-proposal-and-effect-separate">Keep choice, proposal and effect separate</h2>
+<p>For a resident selection your integration already prepared, <code>nous/resident</code> owns a validated request, percept and offer catalogue. <code>resident.ParsePolicyDocument(petition)</code> reads a sealed selection with <code>Instruction</code>, <code>Percept</code> and <code>Choices</code>; each choice has an exact <code>ID</code> and a description. A Go callback of type <code>localoracle.SelectPolicy</code> receives that document and should return exactly one offered ID or an error. Never turn an arbitrary generated string into a new action, verb or target. The host supplies those meanings.</p>
+<p>Use <code>localoracle.NewSelectionOracle(choose)</code> for a trusted in-process callback. The adapter does not isolate code, roll back effects, forcibly stop arbitrary Go, or accept content-writing requests. A separate guest built on the same policy can use <code>localoracle.ServeSelectionOnce(ctx, input, output, choose)</code> with the framed guest protocol, but that helper by itself is not confinement. The local process provider described in <code>nous/resident/localoracle/README.md</code> requires a matching provisioned Windows confinement profile and executable identity; don't assume the in-process adapter provides it, or silently substitute one route for the other.</p>
+<p>For a prepared <code>*resident.Attempt</code>, use <code>attempt.Propose(ctx, provider)</code>. Only submit via <code>attempt.Submit(ctx, channel)</code> on that runtime's submission channel if proposal status is <code>resident.StatusProposed</code> and no error occurred. A pending receipt says the submitted prayer was queued. It is not an event showing the choice was enacted. Check later world evidence for the result. An unoffered reply may give a stopped attempt; a callback error can leave it unknown. Preserve the original attempt and evidence rather than automatically invoking the provider again.</p>
+<h2 id="tell-a-provider-answer-from-provider-evidence">Tell a provider answer from provider evidence</h2>
+<p><code>nous/oracle</code> defines the <code>Oracle</code> interface and <code>Petition</code> / <code>Revelation</code> types. Its remote adapters need separate provider configuration and a compatible endpoint; importing one does not grant connectivity or credentials. When a configured adapter supplies an <code>ExchangeReceipt</code>, <code>oracle.AcceptAnswer(receipt, content, offeredIDs)</code> checks completion evidence and exact presence in the offered set. It does not make the answer correct, safe, or authorized in the world. <code>nous/seatbudget/meter.OpenMeter(dir,limitUSD)</code> configures a meter for an explicit account directory and decimal USD limit. Use <code>Totals</code> to distinguish settled from held nano-USD, and <code>Lookup(id)</code> to read an existing result without dispatching. <code>ErrUncertain</code> on a recorded reservation is not permission to call again. This store does not automatically cover every Oracle call and is not a provider invoice.</p>
+<p>For recovery and inspection of resident work, keep <code>nous/resident/attemptstore</code> and <code>nous/resident/supervision</code> records distinct from witnessed system outcomes; see <a href="inspect-managed-work.html">managed work</a>. <code>nous/resident/execution</code> is a host integration layer, not a generic policy entry point. In the source, <code>nous/resident/execution/cmd/execution-linux-launcher/main_linux_amd64.go</code> is a Linux amd64 helper for <code>execution.RunLinuxRestricted</code>, not a CLI for choosing a resident action or a recommended standalone command. Use the appropriate host integration and its prerequisites; a helper binary alone does not establish a supported or confined launch.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="archive-records.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Archive and inspect records</span></a>
+<a class="docs-next" rel="next" href="inspect-managed-work.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Inspect and continue managed work</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

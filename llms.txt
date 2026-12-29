@@ -1,0 +1,42 @@
+# ORIGIN
+
+> A local simulation engine, command-line tools and Go packages. This offline site includes a rule comparison and data checks. It does not install the native tools.
+
+## Navigate
+
+- [Read a guide from an agent](docs/start/agents.md): Resolve a request to one guide and inspect the outcome.
+- [Guides by task](docs/llms.txt): The full grouped list of local Markdown pages.
+- [Page manifest](docs/manifest.json): Resolve each page path from the docs directory.
+- [Source catalog](docs/catalog.json): Look up a package or executable by its directory and follow its guide ID.
+- [Results](results/index.html): Browse worked comparisons and their methods. Use the static text before deciding whether you need an interactive control.
+
+## Start with the material at hand
+
+- [A new simulation](docs/start/first-run.md): Make a history and read a previous step.
+- [A rule to change](docs/rules/choose.md): Choose an input, a rule or a host.
+- [A received history](docs/histories/handoff.md): Check the export before continuing a copy.
+- [An existing Go program](docs/libraries/use-go.md): Call the part you need.
+- [Temperature fields](docs/worlds/temperature-history.md): Compare aligned observations under separate weighting rules.
+
+## Connect another program
+
+- [A compressed log](docs/integration/receive-a-log.md): Check the received bytes with a separate record of what to expect.
+- [Numerical results](docs/integration/compare-your-rows.md): Compare your own binary64 rows across programs.
+- [An external review](docs/integration/bind-a-verdict.md): Associate a verifier’s answer with the specific submission it assessed.
+
+The examples of browser observations, native histories and data diagnostics are different kinds of records. A new run cannot verify somebody else's saved record.
+
+## Select a result by the question
+
+- [A ranking that reverses](results/windows.html): Compare two windows of constructed exercise summaries, or import your own. Check dates and unit IDs independently. Missing a pair can make a visible score difference inconclusive.
+- [What counts as close](results/limits.html): Give a value, a target and a preselected absolute tolerance in the same units. Checking decimals does not run a physical model.
+- [Contributions by latitude](results/temperature.html): Inspect contributions from 36 bands. Keep the constructed comparison separate from the NOAA reanalysis comparison.
+- [A transfer in two cells](results/transport.html): Compare the retained and discarded fractional carries in a prescribed calculation, not a forecast.
+- [Two solar estimates](results/sun.html): Inspect the calculation and its reference without assuming either number is an observation.
+- [A fixed winter plan](results/winter.html): Compare the recorded outcomes with and without assistance; the plan cannot adapt.
+- [Basalt Cove](results/basalt.html): Read two archived histories of a scripted task. Consult the linked current guide separately.
+- [Delayed effects](results/memory.html): Inspect the archived [reserve readings](results/memory-trajectories.csv) and [profile scores](results/memory-development.csv). The figures do not contain the original execution records.
+- [Choosing evidence](results/recall.html): Edit an illustrative encounter history and check which past results match a context.
+- [Machine or observer](results/counter.html): Distinguish a halt from a step limit. A matching entry alone does not establish the full certificate.
+- [One last bit](results/rounding.html): Inspect a constructed rounding boundary, not an error-rate estimate.
+- [A Go rule worksheet](results/pulse.html): Export predictions before running a native check. Predictions are not measurements.

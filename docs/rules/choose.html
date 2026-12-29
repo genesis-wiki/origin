@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Decide whether to change an input, write a new rule, build a host, or check whether a host declares the contracts your world needs.">
+  <title>Choose how to change a world · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="choose.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="choose.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="choose.html" aria-current="page">Choose how to change a world</a></li>
+<li><a href="edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#pick-the-smallest-change-that-answers-your-question">Pick the smallest change that answers your question</a></li>
+<li class="docs-toc-depth-2"><a href="#check-what-can-accept-your-input">Check what can accept your input</a></li>
+<li class="docs-toc-depth-2"><a href="#test-a-setting-without-writing-code">Test a setting without writing code</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>World design</li><li aria-current="page">Choose how to change a world</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="choose-how-to-change-a-world">Choose how to change a world</h1>
+<p>Decide whether to change an input, write a new rule, build a host, or check whether a host declares the contracts your world needs.</p>
+<h2 id="pick-the-smallest-change-that-answers-your-question">Pick the smallest change that answers your question</h2>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: What needs to change?, Use, What to keep">
+<table>
+<thead>
+<tr>
+<th scope="col">What needs to change?</th>
+<th scope="col">Use</th>
+<th scope="col">What to keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A setting the installed world already offers</td>
+<td>Start with the Catchment branch below.</td>
+<td>The verified parent and the exact change</td>
+</tr>
+<tr>
+<td>One small deterministic rule with JSON inputs and no outside services</td>
+<td><a href="edit-a-task.html">Edit a Starlark rule</a>. A compatible executable runs it; the example template comes from the source tree.</td>
+<td>Original and successor rule bytes, in order, and the history</td>
+</tr>
+<tr>
+<td>Your own world mechanics, written in Go</td>
+<td><a href="build-a-go-world.html">Build a local Go world</a>. The executable compiles and runs trusted Go source.</td>
+<td>The author directory, its inputs, and its matching histories</td>
+</tr>
+<tr>
+<td>A standalone application built on existing Go rules</td>
+<td><a href="build-a-catchment-host.html">Generate and adapt a Catchment host</a>. Build its own executable; it does not use the installed world's history format.</td>
+<td>The host build and source, its dependencies, and its own journal</td>
+</tr>
+<tr>
+<td>A Realm declaration that needs to match a host's installed contracts</td>
+<td><a href="prepare-a-worldpack.html">Check an Aion declaration</a>. A roster check does not run a world.</td>
+<td>The declaration and the intended host's roster</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If only the decision-maker changes, keep the law. A chooser selects a permitted action; the law settles it. Installed decision seats are wired into specific worlds, not supplied by adding a key to a world declaration. You do not need to add anything to the compiled catalogue to experiment locally.</p>
+<h2 id="check-what-can-accept-your-input">Check what can accept your input</h2>
+<ul>
+<li><strong>Compiled worlds.</strong> <code>cmd/origin-world/packs/installed.go</code> registers ten built-ins. Run <code>origin-world --json list</code> and look for the exact ID in the <code>catalog</code> row's <code>worlds</code>. An absent ID means it is not installed in that executable, not that a local rule is incompatible. See <a href="../reference/worlds.html">Installed worlds</a>.</li>
+<li><strong>Local Go.</strong> <code>new</code> writes a template. <code>run</code>, <code>show</code>, and <code>fork</code> with <code>--trusted-author</code> compile and execute Go you explicitly trust; even a read is not sandboxed. If source or compilation fails, check for <code>world.json</code>, the Go rule, and declared data files. The advisory exam in <code>open</code> can pass the checks it ran while reporting that <code>conserves</code> was absent and conservation was not checked. It is not an external package safety review.</li>
+<li><strong>Installation plans.</strong> <code>ExplainPlanned</code> matches caller-compiled <code>InstallationOffer</code> values by <code>world</code>, <code>resident_profile</code>, <code>device_profile</code>, and allowed <code>phase_limit</code>. A missing tuple or out-of-range limit reports <code>no matching offer</code>. A successful preflight assembles static configuration without opening stores, creating devices, calling providers, or running phases. It neither discovers offers nor certifies outside packages. See <a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a>.</li>
+</ul>
+<p>Service startup and recovery on an existing <code>supervision.Host</code> are a different boundary: <code>ServiceStatus</code> has <code>pending</code> and <code>revoked</code> fields, and pending work or revocation can hold recovery. That is not an installation eligibility check.</p>
+<h2 id="test-a-setting-without-writing-code">Test a setting without writing code</h2>
+<p>Follow <a href="../start/first-run.html">First run</a> through the three-step Catchment readback. Keep its PowerShell 7.3+ session, with <code>$bin</code> and <code>$history</code> set. The following uses the fresh <code>main</code> at head 3 and assumes no other writer is active. Call the child <code>shifted</code>; if you have already used that name, start in a fresh history root or use a new child name throughout.</p>
+<p>Catchment's <code>profile</code> selects one of four authored schedules. Change it from <code>current</code> to <code>shifted</code> at step 0; this is a new child, not a change to the running parent. The policy stays <code>adaptive</code>.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="k">function</span> <span class="nb">Read-Catchment</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Name</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$row</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="nv">$Name</span> <span class="p">-</span><span class="n">-at</span> <span class="n">3</span> <span class="p">|</span>
+        <span class="nb">ConvertFrom-Json</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$row</span><span class="p">.</span><span class="n">verified</span> <span class="o">-or</span> <span class="nv">$row</span><span class="p">.</span><span class="n">step</span> <span class="o">-ne</span> <span class="n">3</span> <span class="o">-or</span> <span class="nv">$row</span><span class="p">.</span><span class="n">head</span> <span class="o">-ne</span> <span class="n">3</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">throw</span> <span class="s2">"</span><span class="s2">Could not verify </span><span class="s2">$</span><span class="s2">Name at head 3</span><span class="s2">"</span>
+    <span class="p">}</span>
+    <span class="nv">$row</span>
+<span class="p">}</span>
+
+<span class="nv">$before</span> <span class="p">=</span> <span class="nb">Read-Catchment</span> <span class="n">main</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">fork</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-at</span> <span class="n">0</span> <span class="p">-</span><span class="n">-name</span> <span class="n">shifted</span> <span class="p">-</span><span class="n">-change</span> <span class="s1">'{"profile":"shifted"}'</span> <span class="p">-</span><span class="n">-to</span> <span class="n">3</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Fork did not reach step 3'</span> <span class="p">}</span>
+<span class="nv">$child</span> <span class="p">=</span> <span class="nb">Read-Catchment</span> <span class="n">shifted</span>
+<span class="nv">$after</span> <span class="p">=</span> <span class="nb">Read-Catchment</span> <span class="n">main</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$before</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">profile</span> <span class="o">-ne</span> <span class="s1">'current'</span> <span class="o">-or</span> <span class="nv">$after</span><span class="p">.</span><span class="n">digest</span> <span class="o">-ne</span> <span class="nv">$before</span><span class="p">.</span><span class="n">digest</span> <span class="o">-or</span>
+    <span class="nv">$child</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">profile</span> <span class="o">-ne</span> <span class="s1">'shifted'</span> <span class="o">-or</span> <span class="nv">$child</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">policy</span> <span class="o">-ne</span> <span class="nv">$before</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">policy</span> <span class="o">-or</span>
+    <span class="nv">$before</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">rain</span> <span class="o">-le</span> <span class="n">0</span> <span class="o">-or</span> <span class="nv">$child</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">rain</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="s1">'The readback does not show the expected schedule change on an unchanged parent'</span>
+<span class="p">}</span>
+</code></pre>
+<p>Step 3 corresponds to zero-based moment 2. In the current schedule it rains at that moment; in the shifted schedule the first rain is at moment 4. This check uses <code>state.rain</code>, not the resident's later water reserve, which can also depend on its actions.</p>
+<p>Trying <code>--at 1</code> instead of <code>--at 0</code> with a fresh child name must fail: <code>profile</code> is a start-only control. A refusal means the edit is not available at that cut. If you want a schedule the installed world does not offer, <a href="build-a-catchment-host.html">change the host's rain callback</a> rather than trying to put a new schedule in <code>--change</code>.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="../histories/migrate-and-replay.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Journal formats and migration</span></a>
+<a class="docs-next" rel="next" href="edit-a-task.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Edit a Starlark rule</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

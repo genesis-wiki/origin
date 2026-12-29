@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="List the worlds in your executable, pick one by its exact ID, and read or branch a saved run without confusing it with a separate model or host.">
+  <title>Explore installed worlds · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="worlds.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="worlds.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="commands.html">Choose a source command</a></li>
+<li><a href="worlds.html" aria-current="page">Explore installed worlds</a></li>
+<li><a href="worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#ask-the-executable-what-is-installed">Ask the executable what is installed</a></li>
+<li class="docs-toc-depth-2"><a href="#choose-a-world-by-the-decision-you-want-to-test">Choose a world by the decision you want to test</a></li>
+<li class="docs-toc-depth-2"><a href="#run-both-plates-from-the-same-starting-state">Run both plates from the same starting state</a></li>
+<li class="docs-toc-depth-2"><a href="#write-one-encounter-in-witness">Write one encounter in Witness</a></li>
+<li class="docs-toc-depth-2"><a href="#when-the-world-is-not-in-the-list">When the world is not in the list</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Reference</li><li aria-current="page">Explore installed worlds</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="explore-installed-worlds">Explore installed worlds</h1>
+<p>List the worlds in your executable, pick one by its exact ID, and read or branch a saved run without confusing it with a separate model or host.</p>
+<h2 id="ask-the-executable-what-is-installed">Ask the executable what is installed</h2>
+<p>Use the PowerShell variables from <a href="../start/first-run.html">First run</a>. For the examples that pass JSON to the executable, use PowerShell 7.3 or later with default native argument passing.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">list</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">list</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span>
+</code></pre>
+<p>Read the <code>catalog</code> row's <code>worlds</code>. The world ID selects its rule; the display name does not. For that ID, check its <code>histories</code>, <code>controls</code>, <code>seats</code>, and <code>steps</code> before calling <code>run</code> or <code>fork</code>. A seat is an offered role, not an active external model connection. Use <code>show</code> to verify an installed history and select an earlier state without moving the head. See <a href="../runtime/cli.html">World CLI</a> for exact selectors, output rows, and write failures.</p>
+<h2 id="choose-a-world-by-the-decision-you-want-to-test">Choose a world by the decision you want to test</h2>
+<p>These are the IDs in the compiled catalogue. Use your executable's <code>list</code> if it differs.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: ID, What to read, What you can change">
+<table>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">What to read</th>
+<th scope="col">What you can change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catchment</code></td>
+<td>Follow 16 steps of rainfall, collection, and refusals. Read <code>reserve</code>, <code>store</code>, <code>effort</code>, and the last <code>choice</code>, <code>outcome</code> and <code>reason</code>.</td>
+<td>Fork at step zero to set <code>policy</code> (<code>baseline</code> or <code>adaptive</code>) or <code>profile</code> (<code>current</code>, <code>shifted</code>, <code>clustered</code> or <code>sparse</code>). The <a href="../histories/branch-and-compare.html">Catchment comparison</a> separates a learned decision from a one-step intervention.</td>
+</tr>
+<tr>
+<td><code>cistern</code></td>
+<td>Follow six actions that fill, drain, wait, or try to overfill a vessel. Read <code>level</code>, <code>choice</code>, <code>outcome</code> and <code>reason</code>. A valid but denied action spends one turn without exceeding capacity.</td>
+<td>Set the next action with <code>--input '{&quot;choice&quot;:&quot;fill&quot;}'</code> on a one-step run, or <code>--change '{&quot;choice&quot;:&quot;fill&quot;}'</code> when forking. This is not the standalone host's declaration or attempt journal.</td>
+</tr>
+<tr>
+<td><code>bellquay</code></td>
+<td>In four turns, see Ren and Mira claim, attend, fulfil or withdraw from scheduled bell duties. Read <code>low_holder</code>, <code>low_status</code>, <code>high_holder</code>, <code>high_status</code> and <code>register</code>.</td>
+<td>Choose a public action such as <code>mira-claim-low</code> with the <code>choice</code> field of <code>run --input</code> or <code>fork --change</code>; a rejected choice still uses one turn. The public view is not either keeper's private record.</td>
+</tr>
+<tr>
+<td><code>press</code></td>
+<td>Count the remaining <code>ink</code> and <code>printed</code> sheets across up to 12 shifts, starting with 13 ink units.</td>
+<td>On a child history, set the Boolean <code>light_plate</code>. The ordinary shift does not accept manual run input.</td>
+</tr>
+<tr>
+<td><code>sensory</code></td>
+<td>Follow a model cell for 28 steps. Read <code>site</code>, <code>energy</code>, <code>signal</code>, <code>vigor</code>, <code>uptake</code> and <code>drawn</code> separately. The signal is a ligand, not food.</td>
+<td>Fork at step zero with <code>{&quot;policy&quot;:&quot;baseline&quot;}</code> or <code>{&quot;policy&quot;:&quot;adaptive&quot;}</code>. The installed shifting habitat is fixed; use the <a href="worldpacks.html">Go pack</a> for other scenarios and controls.</td>
+</tr>
+<tr>
+<td><code>tidewatch</code></td>
+<td>Step the authored tide rule for up to 64 watches and read <code>tide</code>, <code>stage</code> and <code>watches</code>.</td>
+<td>No adjustable controls or manual input. The point scale is part of the simulation, not measured tide heights or a local forecast.</td>
+</tr>
+<tr>
+<td><code>snowpass</code></td>
+<td>Follow a guided crossing through 60 five-day steps of generated weather. Inspect <code>alive</code>, <code>distance</code>, <code>score</code> and committed direction or blocked-step events.</td>
+<td>Set <code>direction</code> on a one-step run or on an ordinary fork for the next step only. On a fork you can instead set <code>route</code> to exactly all remaining space-separated moves through step 60. <code>Z</code> means stay. A changed step does not replan subsequent default actions. When an attempted move is blocked, the rule tries the current cell; if both are barred, dates advance without further travel. Use <a href="../runtime/cli.html">the CLI's replacement mode</a> to replace an already recorded input rather than changing the remaining route.</td>
+</tr>
+<tr>
+<td><code>witness</code></td>
+<td>Record a controller's observation, choice and observed result. Read <code>status</code>, <code>observation</code>, <code>choice</code>, <code>receipt</code>, <code>cognition</code> and encounter counts.</td>
+<td>Supply one input operation with its exact current cursor. Empty turns do not create observations; forks must be empty and cannot cut through an unfinished encounter. The ledger does not run the outside world or prove the truth of a reported observation.</td>
+</tr>
+<tr>
+<td><code>solar</code></td>
+<td>Track the SF3 star over 100 steps of 45.7 Myr. Read <code>luminosity_W</code>, <code>radius_m</code>, <code>alpha</code> and <code>daily_mean_TOA_W_m2</code> under fixed glacial orbital geometry.</td>
+<td>Fork to turn <code>cno</code> off (not back on), or set <code>alpha</code> from 1.01 to 2.99. Changing controls affects later steps, not the star's structure already saved at the cut.</td>
+</tr>
+<tr>
+<td><code>orbit</code></td>
+<td>Read <code>eccentricity</code>, <code>obliquity_deg</code>, <code>perihelion_deg</code> and <code>years_before_start</code> in a frozen ten-body integration, up to 210 steps of 100 Julian years backward.</td>
+<td>No adjustable controls or step input. This run changes the orbit; the <code>solar</code> world does not. See <a href="../worlds/solar.html">Solar evolution and orbital light</a> for model inputs and limits.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="run-both-plates-from-the-same-starting-state">Run both plates from the same starting state</h2>
+<p>Use a fresh history library under the work directory from First run. In this example the standard plate takes five sheets and leaves one unit of ink. The light plate uses two units per sheet, so its branch takes six sheets and also leaves one unit. Both histories record six shifts.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$plateHistory</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="s1">'plates'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-LiteralPath</span> <span class="nv">$plateHistory</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Choose a new history path.'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">run</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">plateHistory</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">press</span> <span class="p">-</span><span class="n">-history</span> <span class="n">standard</span> <span class="p">-</span><span class="n">-to</span> <span class="n">6</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Read the saved head before retrying.'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">fork</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">plateHistory</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">press</span> <span class="p">-</span><span class="n">-history</span> <span class="n">standard</span> <span class="p">-</span><span class="n">-at</span> <span class="n">0</span> <span class="p">-</span><span class="n">-name</span> <span class="n">light</span> <span class="p">-</span><span class="n">-change</span> <span class="s1">'{"light_plate":true}'</span> <span class="p">-</span><span class="n">-to</span> <span class="n">6</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Check whether the child was created before retrying.'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">plateHistory</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">press</span> <span class="p">-</span><span class="n">-history</span> <span class="n">standard</span> <span class="p">-</span><span class="n">-other</span> <span class="n">light</span> <span class="p">-</span><span class="n">-at</span> <span class="n">6</span> <span class="p">-</span><span class="n">-keys</span> <span class="s2">"</span><span class="s2">ink,printed</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Paired reading failed.'</span> <span class="p">}</span>
+</code></pre>
+<p>Check the <code>paired-view</code> row: each side should have head 6 and a different history digest. Compare <code>parent.state</code> and <code>child.state</code>; the light plate changing output does not mean it changed the parent. On an interrupted write, <a href="../histories/recover.html">inspect the saved history</a> before reusing a name.</p>
+<h2 id="write-one-encounter-in-witness">Write one encounter in Witness</h2>
+<p>The outer input object has one <code>event</code> string; that string contains the operation as JSON. This example records one Boolean observation, then explicitly skips the offered action. It does not contact an external system. Use PowerShell 7.3 or later with default native argument passing and the same <code>$work</code> and <code>$bin</code> setup.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$witnessHistory</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$work</span> <span class="s1">'encounters'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-LiteralPath</span> <span class="nv">$witnessHistory</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Choose a new history path.'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">run</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">witnessHistory</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">witness</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-to</span> <span class="n">1</span> <span class="p">-</span><span class="n">-input</span> <span class="s1">'{"event":"{\"op\":\"observe\",\"at\":0,\"frames\":[[false]],\"reading\":\"recent\"}"}'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Check the saved cursor before choosing.'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">witnessHistory</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">witness</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Observation read failed.'</span> <span class="p">}</span>
+</code></pre>
+<p>Continue only if the saved <code>head</code> is 1, <code>state.status</code> is <code>offered</code>, and <code>state.observation.id</code> is 1. Use the observed ID, not the number of encounters, to choose.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">run</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">witnessHistory</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">witness</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span> <span class="p">-</span><span class="n">-to</span> <span class="n">2</span> <span class="p">-</span><span class="n">-input</span> <span class="s1">'{"event":"{\"op\":\"choose\",\"at\":1,\"observation\":1,\"choice\":\"skip\"}"}'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Check the saved cursor before retrying.'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">witnessHistory</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">witness</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span>
+</code></pre>
+<p>Look for head 2, <code>state.status: &quot;closed&quot;</code>, and <code>state.choice.kind: &quot;skip&quot;</code>. To record an actual external action, <code>choose</code> with <code>act</code> instead records a pending request; the controller later supplies <code>settle</code> with the <code>state.choice.request</code> value as <code>request</code>, the current <code>at</code> cursor, and <code>result</code> of <code>success</code>, <code>failure</code>, or <code>unseen</code>. Match the cursor and pending request before writing; a successful write of a choice does not mean the action ran.</p>
+<h2 id="when-the-world-is-not-in-the-list">When the world is not in the list</h2>
+<ul>
+<li><code>winter</code> is not an installed ID. The installed <code>snowpass</code> world does not read or migrate the older winter experiment; its weather and default route are generated. The source command <code>winter-lab</code> takes its own weather and run files.</li>
+<li>Standalone Catchment, Cell, Cistern, and Sun commands do not add worlds to <code>list</code>. Their files and verification procedures belong to their own hosts. For example, use <a href="../rules/build-a-catchment-host.html">a standalone Catchment host</a> to change the rain schedule itself.</li>
+<li>Earth climate packs and temperature histories belong to the <a href="../worlds/explore.html">Earth and solar model tools</a>. They are not mounted by <code>origin-world list</code> or <code>run</code>.</li>
+<li>Reservoir, Realm additions, and Oh are not installed worlds. Start with <a href="worldpacks.html">native Go packs</a> for the first two, or <a href="commands.html">source commands</a> for Oh and other separate tools. An <a href="../rules/build-a-go-world.html">author's Go world</a> uses an explicit trusted local entry and need not appear in the compiled catalogue.</li>
+</ul>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="commands.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Choose a source command</span></a>
+<a class="docs-next" rel="next" href="worldpacks.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Use native Go world packs</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

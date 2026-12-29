@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Change four conditions and see which witnessed outcomes the same encounter history can show you.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Same history, different evidence | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="recall.css">
+  <script src="../site.js" defer></script>
+  <script src="recall.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="field" tabindex="-1">
+    <header class="field-open">
+      <a class="field-back" href="index.html">All results</a>
+      <p class="field-kicker">Encounter history</p>
+      <h1>Same history, different evidence</h1>
+      <p class="field-lede">One bit can hide a contradiction from an exact-match view without removing either observation. <a class="recall-inline-link" href="#recall-lab">Change the bit yourself.</a></p>
+    </header>
+
+    <figure class="field-plate">
+      <img src="recall-plate.svg" width="1120" height="560" alt="A four-encounter ledger with a bracket selecting encounters 2 and 3, the latest harmful and harmless outcomes for window 01 / 11. A second window differs by one bit and has no exact pair.">
+      <figcaption><p><strong>Same record, new question.</strong> For <code>01 / 11</code>, encounters 2 and 3 form an exact conflict. Ask about <code>11 / 11</code> instead: that pair drops out of the exact view, but stays in the recent view.</p></figcaption>
+    </figure>
+
+    <section id="recall-lab" class="field-lab recall-lab" aria-labelledby="recall-title">
+      <h2 id="recall-title">Look through a different window</h2>
+      <p class="recall-intro" id="recall-action">Try changing channel A in the older frame from 0 to 1. Watch the exact match and the recent witnesses separately.</p>
+
+      <div class="recall-workbench">
+        <div class="recall-question">
+          <h3>Window in question</h3>
+          <p class="recall-window-value" id="recall-query-value">01 / 11</p>
+          <p class="recall-small">Older frame / newer frame. In this imagined valve log, A means filter alarm on, B means pressure above a threshold, and harm means a jam.</p>
+          <fieldset class="recall-controls" id="recall-controls" aria-describedby="recall-action" hidden>
+            <legend class="recall-visually-hidden">Change the four bits in the window</legend>
+            <div class="recall-bit-grid">
+              <span aria-hidden="true"></span>
+              <span class="recall-bit-heading" aria-hidden="true">A</span>
+              <span class="recall-bit-heading" aria-hidden="true">B</span>
+              <span class="recall-frame" aria-hidden="true">Older</span>
+              <label class="recall-bit">
+                <input id="recall-older-a" type="checkbox" aria-label="Older frame, channel A: filter alarm on">
+                <span aria-hidden="true"></span>
+              </label>
+              <label class="recall-bit">
+                <input id="recall-older-b" type="checkbox" aria-label="Older frame, channel B: pressure above threshold" checked>
+                <span aria-hidden="true"></span>
+              </label>
+              <span class="recall-frame" aria-hidden="true">Newer</span>
+              <label class="recall-bit">
+                <input id="recall-newer-a" type="checkbox" aria-label="Newer frame, channel A: filter alarm on" checked>
+                <span aria-hidden="true"></span>
+              </label>
+              <label class="recall-bit">
+                <input id="recall-newer-b" type="checkbox" aria-label="Newer frame, channel B: pressure above threshold" checked>
+                <span aria-hidden="true"></span>
+              </label>
+            </div>
+            <p class="recall-small">0 = no; 1 = yes. Checking a box asks a question; it does not add an encounter.</p>
+          </fieldset>
+          <noscript><p class="recall-small">The default example is shown below. The editor and the window controls require JavaScript.</p></noscript>
+        </div>
+
+        <div class="recall-readouts">
+          <p class="recall-visually-hidden" id="recall-summary" role="status"></p>
+          <section class="recall-lens" aria-labelledby="recall-conflict-title">
+            <h3 id="recall-conflict-title">Exact conflict <code>conflict</code></h3>
+            <p>Latest harmful and latest harmless encounters for these exact four bits, in encounter order.</p>
+            <p id="recall-conflict-note" class="recall-empty" hidden></p>
+            <ol id="recall-conflict" class="recall-witnesses">
+              <li><span>Encounter 2 <code>01 / 11</code></span><strong class="recall-harmful">Harmful</strong></li>
+              <li><span>Encounter 3 <code>01 / 11</code></span><strong class="recall-harmless">Harmless</strong></li>
+            </ol>
+          </section>
+          <section class="recall-lens" aria-labelledby="recall-recent-title">
+            <h3 id="recall-recent-title">Recent witnesses <code>recent</code></h3>
+            <p>Up to two of the latest witnessed encounters, whatever the window.</p>
+            <p id="recall-recent-note" class="recall-empty" hidden></p>
+            <ol id="recall-recent" class="recall-witnesses">
+              <li><span>Encounter 2 <code>01 / 11</code></span><strong class="recall-harmful">Harmful</strong></li>
+              <li><span>Encounter 3 <code>01 / 11</code></span><strong class="recall-harmless">Harmless</strong></li>
+            </ol>
+          </section>
+          <section class="recall-lens" aria-labelledby="recall-other-title">
+            <h3 id="recall-other-title">Conflict elsewhere <code>other_conflict</code></h3>
+            <p>Among other windows whose opposing outcomes come in the same order as the exact pair, this shows the pair whose second witness came latest.</p>
+            <p id="recall-other-note" class="recall-empty">No different window has the same order of opposing outcomes.</p>
+            <ol id="recall-other" class="recall-witnesses" hidden></ol>
+          </section>
+        </div>
+      </div>
+
+      <div class="recall-record">
+        <details class="recall-applied" open>
+          <summary>Applied history</summary>
+          <p id="recall-count" class="recall-small">4 encounters · 3 witnessed · limit 256</p>
+          <p id="recall-history-empty" class="recall-small" hidden>No encounters.</p>
+          <table class="recall-table" id="recall-history-table">
+            <thead>
+              <tr><th scope="col">Entry</th><th scope="col">Window</th><th scope="col">Outcome</th></tr>
+            </thead>
+            <tbody id="recall-history">
+              <tr><th scope="row">1</th><td><code>01 / 11</code></td><td class="recall-harmless">Harmless</td></tr>
+              <tr><th scope="row">2</th><td><code>01 / 11</code></td><td class="recall-harmful">Harmful</td></tr>
+              <tr><th scope="row">3</th><td><code>01 / 11</code></td><td class="recall-harmless">Harmless</td></tr>
+              <tr><th scope="row">4</th><td><code>01 / 11</code></td><td class="recall-unwitnessed">Unwitnessed</td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <div class="recall-editor" id="recall-editor" hidden>
+          <label for="recall-draft">Edit the history</label>
+          <p class="recall-small" id="recall-syntax">One encounter per line, oldest first: <code>01 / 11 harmless</code>. Use <code>harmless</code>, <code>harmful</code> or <code>unwitnessed</code>. Blank lines do not count. A repeated line is a separate encounter.</p>
+          <textarea id="recall-draft" rows="5" maxlength="12288" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="recall-syntax recall-edit-error"></textarea>
+          <div class="recall-actions">
+            <button id="recall-apply" type="button">Apply history</button>
+            <button id="recall-reset" type="button">Restore example</button>
+          </div>
+          <p class="recall-small" id="recall-edit-state">The example is applied.</p>
+          <p class="recall-error" id="recall-edit-error" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <details class="recall-raw" id="recall-raw" hidden>
+        <summary>Inspect the input and evidence as JSON</summary>
+        <p class="recall-small">Pass the input’s <code>history</code> and <code>window</code> to the guide’s Go helper in that order. The evidence below is calculated by this page. Native evidence contains no encounter numbers; the display above adds them so you can find each row.</p>
+        <div class="recall-raw-grid">
+          <div><h3 id="recall-raw-input-title">Input</h3><pre id="recall-raw-input" aria-labelledby="recall-raw-input-title" tabindex="0"></pre></div>
+          <div><h3 id="recall-raw-output-title">Evidence fields only</h3><pre id="recall-raw-output" aria-labelledby="recall-raw-output-title" tabindex="0"></pre></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="field-prose" aria-labelledby="recall-read-title">
+      <h2 id="recall-read-title">What an empty pair does and doesn’t say</h2>
+      <p>Entry 4 counts toward the 256-encounter limit but has no witnessed outcome. It cannot displace entries 2 and 3 in the recent view. Entry 1 was witnessed; it is simply not the latest harmless witness for that exact window. Keep the input ledger if you need to tell these cases apart.</p>
+      <p>Try a second window: restore the example, append <code>01 / 10 harmful</code> and then <code>01 / 10 harmless</code>, and apply the edit. The recent view moves to 5 and 6; the exact match stays at 2 and 3. The new pair shows up under Conflict elsewhere.</p>
+      <p>Uncheck B in the newer frame to ask about <code>01 / 10</code>. The recent witnesses stay put, but the exact and elsewhere pairs swap. Check newer B again, reverse the two added lines, and apply. The elsewhere pair disappears: both outcomes are still there, but their order no longer matches.</p>
+    </section>
+
+    <aside class="field-source" aria-labelledby="recall-source-title">
+      <h2 id="recall-source-title">Check this against your own record</h2>
+      <p>The worked example extends the <code>01 / 11</code> example from <a href="../docs/libraries/recall-and-policy.html#bring-an-ordered-encounter-history">the encounter-history guide</a>. The valve history and all outcomes are illustrative, not measured. The page reads and edits only its in-memory ledger; reloading restores the example.</p>
+      <p>The browser implements only the three evidence fields, for a fixed two-frame, two-channel window. The native Go source is <code>nous/memory/recall.go</code>: <code>Recall</code> and <code>Append</code> (lines 54–71 and 90–117), <code>view</code> (142–164), and the evidence selection (233–307). Native <code>adaptive</code> and <code>legacy</code> judgments are not run here. There is no probability of harm in this display, no test of causation and no permission to try a risky action.</p>
+      <p>Keep one subject per history. Define both channels and the harm label first. Keep the chronological encounters, not only their projection. An unknown outcome is <code>null</code>, not <code>false</code>.</p>
+    </aside>
+
+    <nav class="field-next" aria-label="Continue reading">
+      <a href="sun.html">Change the reference, keep the same readings <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      <a href="index.html">More results</a>
+      <a href="../docs/libraries/recall-and-policy.html#bring-an-ordered-encounter-history">Use the native recall helper</a>
+    </nav>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

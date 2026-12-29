@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Predict where two Go counter rules first differ, then save a run sheet someone else can test.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>When does the counter change? | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="pulse.css">
+  <script src="../site.js" defer></script>
+  <script src="pulse.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="field pulse-page" tabindex="-1">
+  <header class="field-open">
+    <a class="field-back" href="index.html">All results</a>
+    <p class="field-kicker">Go rule experiment</p>
+    <h1>When does the counter change?</h1>
+    <p class="field-lede">The default rule changes the second reading from 4 to 5. Choose a speedup every third step and the first two readings will hide the change. Save a run sheet to test your prediction.</p>
+  </header>
+
+  <section class="field-lab pulse-lab" id="pulse-lab" aria-label="Predict the counter totals">
+    <div class="pulse-work">
+      <fieldset class="pulse-settings" id="pulse-settings" hidden>
+        <legend>Change the rate</legend>
+        <label for="pulse-gap">Raise it
+          <select id="pulse-gap">
+            <option value="1">Every step</option>
+            <option value="2" selected>Every 2 steps</option>
+            <option value="3">Every 3 steps</option>
+          </select>
+        </label>
+        <label for="pulse-bump">Add to the rate
+          <select id="pulse-bump">
+            <option value="1" selected>1 point per step</option>
+            <option value="2">2 points per step</option>
+          </select>
+        </label>
+        <button id="pulse-reset" class="pulse-reset" type="button">Reset</button>
+      </fieldset>
+      <noscript><p>The default prediction and Go edit work without JavaScript. Turn it on to change the settings or save a run sheet.</p></noscript>
+      <p id="pulse-status" class="pulse-readout" role="status" aria-atomic="true">Step 2 is first to differ: 5 points instead of 4.</p>
+      <table class="pulse-table">
+        <caption>Predicted totals in points</caption>
+        <thead><tr><th scope="col">Step</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Unchanged</th><td>0</td><td>2</td><td>4</td><td>6</td></tr>
+          <tr id="pulse-row"><th scope="row">New rule</th><td>0</td><td>2</td><td class="pulse-different">5</td><td class="pulse-different">8</td></tr>
+        </tbody>
+      </table>
+      <p class="pulse-actions">
+        <a class="pulse-download" id="pulse-download" download="pulse-run-sheet.md" href="#pulse-native" hidden>Save run sheet (.md) <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></a>
+        <a href="#pulse-native">Run it with Go</a>
+      </p>
+    </div>
+
+    <figure class="field-plate pulse-plate">
+      <svg viewBox="0 0 488 244" width="488" height="244" aria-hidden="true">
+        <path class="pulse-grid" d="M61 196H442M61 146H442M61 96H442M61 46H442M61 46V199M188 46V199M315 46V199M442 46V199"/>
+        <g class="pulse-ticks" text-anchor="end">
+          <text x="47" y="201">0</text><text x="47" y="151">6</text>
+          <text x="47" y="101">12</text><text x="47" y="51">18</text>
+        </g>
+        <g class="pulse-ticks" text-anchor="middle">
+          <text x="61" y="222">0</text><text x="188" y="222">1</text>
+          <text x="315" y="222">2</text><text x="442" y="222">3</text>
+        </g>
+        <g class="pulse-ticks"><text x="61" y="25">TOTAL POINTS</text><text x="404" y="24">STEP →</text></g>
+        <polyline class="pulse-original" points="61,196 188,179.33 315,162.67 442,146"/>
+        <polyline class="pulse-variant" id="pulse-trace" points="61,196 188,179.33 315,154.33 442,129.33"/>
+        <circle class="pulse-marker" id="pulse-marker" cx="315" cy="154.33" r="6"/>
+      </svg>
+      <figcaption>
+        <span class="pulse-key pulse-key-base">Unchanged</span>
+        <span class="pulse-key pulse-key-variant">New rule</span>
+        <span class="pulse-key pulse-key-first">First difference</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="field-prose pulse-native" id="pulse-native" aria-labelledby="pulse-native-title">
+    <h2 id="pulse-native-title">Give someone a test they can repeat</h2>
+    <p>Both counters start at zero and add two points per step. The new rule raises the rate <em>before</em> adding it to the total; the rate cannot exceed nine. Raise it every three steps to see how stopping at step two would miss the change.</p>
+    <p id="pulse-edit-label">In the fresh pulse directory, replace the line <code>s.Total += s.Rate</code> in <code>advance</code> with:</p>
+    <pre class="pulse-code" tabindex="0" role="region" aria-labelledby="pulse-edit-label"><code id="pulse-code">if step%2 == 0 &amp;&amp; s.Rate &lt; 9 {
+    s.Rate++
+}
+s.Total += s.Rate</code></pre>
+    <ol>
+      <li>Use the guide to <a href="../docs/rules/build-a-go-world.html#start-with-two-author-directories">create two fresh author directories</a> from a trusted matching ORIGIN executable. Keep the original rule unchanged.</li>
+      <li><a href="../docs/rules/build-a-go-world.html#run-both-rules-and-replay-their-histories">Run both through step three and replay from disk.</a> If you changed the settings here, use your predicted values instead of the guide's default pulse assertions. Record the actual totals, verification flags and digests from the separate reads.</li>
+      <li><a href="../docs/rules/build-a-go-world.html#refuse-the-wrong-source-then-restore-the-match">Remove the rate change from the pulse rule and try replaying.</a> A compile error is not a replay refusal. Restore the change and check the same head, total and digest.</li>
+    </ol>
+    <p>The Markdown run sheet includes the selected rule, predictions and fields for recording the actual checks. Send the sheet with the source revision; keep the original histories separately.</p>
+  </section>
+
+  <aside class="field-source">
+    <h2>What the prediction can tell you</h2>
+    <p>The default edit and totals are from <cite>Build a local Go world</cite>. This page applies the same arithmetic to the selected settings; it does not execute Go, verify a journal or create history files. Native commands use the matching local tool and compile Go from the author directory, so use code you trust.</p>
+  </aside>
+
+  <nav class="field-next" aria-label="Continue reading">
+    <a href="counter.html">What a step limit can hide <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+    <a href="index.html">More results</a>
+    <a href="../docs/rules/build-a-go-world.html">Build a local Go world</a>
+  </nav>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

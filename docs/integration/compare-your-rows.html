@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use reference_compare.py --answers to check another implementation one binary64 word at a time against pinned requests and answers.">
+  <title>Compare your own binary64 rows · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="compare-your-rows.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="compare-your-rows.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="compare-your-rows.html" aria-current="page">Compare your own binary64 rows</a></li>
+<li><a href="bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#freeze-the-inputs">Freeze the inputs</a></li>
+<li class="docs-toc-depth-2"><a href="#get-two-separate-result-streams">Get two separate result streams</a></li>
+<li class="docs-toc-depth-2"><a href="#check-both-pins-and-read-the-result">Check both pins and read the result</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Integration</li><li aria-current="page">Compare your own binary64 rows</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="compare-your-own-binary64-rows">Compare your own binary64 rows</h1>
+<p>Use the supplied-input comparator when you choose the cases and want to check another implementation against a separately produced answer file. The comparator reads files; it never runs either implementation.</p>
+<p>Run the commands from a source copy's <code>seshat/nearest</code> directory with Python 3.10 or later. To use the comparator on its own, keep <code>reference_compare.py</code>, <code>reference_layers.py</code>, <code>provided_reference.py</code>, <code>deep_midpoints.py</code>, and <code>log1p_midpoints.py</code> together. Comparing needs only the Python standard library: no Go, native evaluator, private corpus, or network. A binary-only installation does not include these scripts.</p>
+<h2 id="freeze-the-inputs">Freeze the inputs</h2>
+<p>Save one lowercase operation followed by its arguments in call order. Reinterpret each binary64 argument as a 64-bit unsigned word and write exactly 16 hexadecimal digits, without <code>0x</code>. At the other end, reinterpret the word back as binary64; do not use an integer-to-float conversion or round-trip through decimal or JSON numbers. The <a href="../libraries/exact-numbers.html">exact numbers guide</a> shows the Go bit conversions. Preserve signed zero and non-finite bit patterns.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Input count, Operations">
+<table>
+<thead>
+<tr>
+<th scope="col">Input count</th>
+<th scope="col">Operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One</td>
+<td><code>acos</code>, <code>asin</code>, <code>cbrt</code>, <code>cos</code>, <code>exp</code>, <code>expm1</code>, <code>log</code>, <code>log10</code>, <code>log1p</code>, <code>sin</code>, <code>sincos</code>, <code>sqrt</code>, <code>tanh</code></td>
+</tr>
+<tr>
+<td>Two</td>
+<td><code>atan2(y, x)</code>, <code>hypot(x, y)</code>, <code>pow(x, y)</code></td>
+</tr>
+<tr>
+<td>Three</td>
+<td><code>fma(x, y, z)</code>, <code>muladd(x, y, z)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Trigonometric angles are in radians. <code>fma</code> rounds once; <code>muladd</code> rounds the product before adding. Separate input fields with spaces or tabs. Blank lines and lines beginning with <code>#</code> after optional whitespace are skipped. Use LF or CRLF and at most 256 bytes per input line, including its ending. Keep repeats in their original positions.</p>
+<p>The documented example from <code>seshat/nearest/PROVIDED_REFERENCE.md</code> is a small format check. Save it as <code>my-inputs.txt</code>:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-text"># Arguments are binary64 words in call order.
+sqrt 4019000000000000
+sincos 8000000000000000
+</code></pre>
+<h2 id="get-two-separate-result-streams">Get two separate result streams</h2>
+<ul>
+<li><strong>You, the request owner:</strong> Record the SHA-256 of the raw <code>my-inputs.txt</code> bytes before sending the file. Give both producers the same request; keep the expected input pin outside the exchanged result files.</li>
+<li><strong>The reference producer:</strong> Use the unchanged request and send back the completed <code>my-answers.txt</code> plus its raw SHA-256 through a trusted channel. Record that pin alongside your input pin. For this evaluator, the producer needs the sibling <code>reference_oracle.py</code> and gmpy2 with MPFR. From <code>seshat/nearest</code>, run <code>python3 -B provided_reference.py my-inputs.txt my-answers.txt</code> with a new output path. Do not use partial output if generation fails or cannot certify a word. If you do not have the evaluator, get the answer file and its pin from a trusted producer; there is no need to install it on the comparison machine.</li>
+<li><strong>The outside implementation:</strong> Run the request separately and return <code>outside-results.txt</code> with the lowercase operation, original argument words, and actual result words for every request row. Keep the implementation version and settings alongside the file, not in it. Do not provide the reference answers to this producer if you want an independent run.</li>
+</ul>
+<p>For either pin, run <code>sha256sum</code> on the trusted file, or use <code>Get-FileHash -Algorithm SHA256 -LiteralPath</code> with the corresponding filename in PowerShell. Save the 64 hex digits. Do not calculate the expected hashes from the copies you are about to check. The pins cover comments and line endings as well as data.</p>
+<p>Both result files use the header below, single spaces, and 16 hexadecimal digits per word. Hex letter case does not affect the comparison. Only <code>sincos</code> returns two words: sine, then cosine. End with <code>end N</code>, where <code>N</code> counts data rows, then EOF. Every line must end in LF or CRLF and fit in 128 bytes including its ending. No comments or blank lines belong in these streams. For the documented inputs, a matching stream is:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-text">nearest-binary64-v1
+sqrt 4019000000000000 4004000000000000
+sincos 8000000000000000 8000000000000000 3ff0000000000000
+end 2
+</code></pre>
+<h2 id="check-both-pins-and-read-the-result">Check both pins and read the result</h2>
+<p>From <code>seshat/nearest</code> in a POSIX shell, place the three files there for these relative paths, or set the variables to their absolute paths. Replace the pin placeholders with your two recorded digests. Keep all three files unchanged during comparison.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="nv">inputs</span><span class="o">=</span><span class="s1">'my-inputs.txt'</span><span class="w">
+</span><span class="nv">answers</span><span class="o">=</span><span class="s1">'my-answers.txt'</span><span class="w">
+</span><span class="nv">outside</span><span class="o">=</span><span class="s1">'outside-results.txt'</span><span class="w">
+</span><span class="nv">input_pin</span><span class="o">=</span><span class="s1">'INPUT_SHA256'</span><span class="w">
+</span><span class="nv">answers_pin</span><span class="o">=</span><span class="s1">'ANSWERS_SHA256'</span><span class="w">
+
+</span>python3<span class="w"> </span>-B<span class="w"> </span>-S<span class="w"> </span>reference_compare.py<span class="w"> </span><span class="s2">"</span><span class="nv">$inputs</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$outside</span><span class="s2">"</span><span class="w"> </span>--answers<span class="w"> </span><span class="s2">"</span><span class="nv">$answers</span><span class="s2">"</span><span class="w"> </span><span class="se">\
+</span><span class="w">  </span>--expect<span class="w"> </span><span class="s2">"</span><span class="nv">$input_pin</span><span class="s2">"</span><span class="w"> </span>--expect-answers<span class="w"> </span><span class="s2">"</span><span class="nv">$answers_pin</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>Here <code>--expect</code> pins the input file, not a receipt. Both result streams must match the pinned request's operation and argument words, not just each other's rows.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Exit, Meaning">
+<table>
+<thead>
+<tr>
+<th scope="col">Exit</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Full match through footer and EOF. The example reports <code>Matched 2 rows and 3 result words; execution provenance not verified.</code></td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Bit difference, bad pin, bad file, or structural error. Use the diagnostic, not the exit code alone, to tell them apart.</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Command-line usage error, such as supplying <code>--answers</code> without <code>--expect-answers</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>As a negative check, change only the last <code>sincos</code> word in the <strong>outside</strong> file to <code>3ff0000000000001</code>. The first difference points to input line 3 (counting the comment), output line 3 (counting the header), and result 2. It shows got, want, XOR, and the highest differing bit, numbered from 0. A bit difference does not stop the scan; a later missing footer or malformed row is reported separately. An incomplete count is not full coverage. Return to the indicated physical input line rather than treating it as a generated-case address.</p>
+<p>To check a replacement build against the same cases, change only the outside result file and keep the same pins. If the request changes, freeze a new request and obtain newly generated, pinned answers. The answers file itself or an alias is not an outside result; a separate copy can still match. A match establishes bit agreement on these rows, not independent execution, provenance, IEEE exception flags, behavior under other rounding modes, or correctness for untested inputs.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="receive-a-log.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Receive a log in another program</span></a>
+<a class="docs-next" rel="next" href="bind-a-verdict.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Bind an external verdict to an exact Oh submission</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

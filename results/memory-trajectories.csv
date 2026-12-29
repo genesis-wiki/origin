@@ -1,0 +1,17 @@
+decision,responsive_priority_reserve_units,responsive_recency_reserve_units,each_memory_ignored_control_reserve_units
+0,5,5,5
+1,4,4,4
+2,3,3,3
+3,2,2,2
+4,1,1,1
+5,0,0,0
+6,0,0,0
+7,0,0,2
+8,0,0,1
+9,0,0,0
+10,0,0,0
+11,0,0,0
+12,2,2,0
+13,3,1,0
+14,4,0,0
+15,5,0,0

@@ -1,0 +1,252 @@
+{
+  "format": "origin.catchment.comparison.v1",
+  "step_7_inputs": {
+    "original": {
+      "observation": {
+        "effort": 2,
+        "reading": -1,
+        "reserve": 1
+      },
+      "observation_sha256": "sha256:ffbf7a472f48bebeac9676a960d65fdb3c9ea0b586758b280a5f35cba2bd0235"
+    },
+    "branch": {
+      "observation": {
+        "effort": 2,
+        "reading": -1,
+        "reserve": 1
+      },
+      "observation_sha256": "sha256:ffbf7a472f48bebeac9676a960d65fdb3c9ea0b586758b280a5f35cba2bd0235"
+    }
+  },
+  "comparison": {
+    "original": [
+      {
+        "step": 1,
+        "rain_input": 0,
+        "action": "inspect",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 3,
+          "effort": 0,
+          "reading": 1
+        }
+      },
+      {
+        "step": 2,
+        "rain_input": 0,
+        "action": "rest",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 2,
+          "effort": 2,
+          "reading": -1
+        }
+      },
+      {
+        "step": 3,
+        "rain_input": 1,
+        "action": "rest",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 1,
+          "effort": 4,
+          "reading": -1
+        }
+      },
+      {
+        "step": 4,
+        "rain_input": 0,
+        "action": "clear",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 0,
+          "effort": 1,
+          "reading": -1
+        }
+      },
+      {
+        "step": 5,
+        "rain_input": 0,
+        "action": "collect",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 2,
+          "effort": 0,
+          "reading": -1
+        }
+      },
+      {
+        "step": 6,
+        "rain_input": 0,
+        "action": "rest",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 1,
+          "effort": 2,
+          "reading": -1
+        }
+      },
+      {
+        "step": 7,
+        "rain_input": 0,
+        "action": "collect",
+        "outcome": "denied",
+        "public_after": {
+          "reserve": 0,
+          "effort": 2,
+          "reading": -1
+        },
+        "reason": "precondition-unsatisfied"
+      }
+    ],
+    "branch": [
+      {
+        "step": 1,
+        "rain_input": 0,
+        "action": "inspect",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 3,
+          "effort": 0,
+          "reading": 1
+        }
+      },
+      {
+        "step": 2,
+        "rain_input": 0,
+        "action": "rest",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 2,
+          "effort": 2,
+          "reading": -1
+        }
+      },
+      {
+        "step": 3,
+        "rain_input": 1,
+        "action": "rest",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 1,
+          "effort": 4,
+          "reading": -1
+        }
+      },
+      {
+        "step": 4,
+        "rain_input": 0,
+        "action": "clear",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 0,
+          "effort": 1,
+          "reading": -1
+        }
+      },
+      {
+        "step": 5,
+        "rain_input": 0,
+        "action": "collect",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 2,
+          "effort": 0,
+          "reading": -1
+        }
+      },
+      {
+        "step": 6,
+        "rain_input": 0,
+        "action": "rest",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 1,
+          "effort": 2,
+          "reading": -1
+        }
+      },
+      {
+        "step": 7,
+        "rain_input": 0,
+        "action": "rest",
+        "outcome": "granted",
+        "public_after": {
+          "reserve": 0,
+          "effort": 4,
+          "reading": -1
+        }
+      }
+    ]
+  },
+  "rain_input_by_step": {
+    "original": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    "recipient": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "checkpoints": {
+    "original_end": {
+      "step": 16,
+      "records": 65,
+      "prefix_sha256": "sha256:7a1832279760fd7905b8d8b86d8acfc3d08755edbfbe01ecaccc90e654b101a7"
+    },
+    "source_branch": {
+      "step": 7,
+      "records": 33,
+      "prefix_sha256": "sha256:c9180c3b19f3104663cfa9f13ae73e8fcfa0b0fa7df6584329562741b1c9d4aa"
+    },
+    "exported_parent": {
+      "step": 0,
+      "records": 1,
+      "prefix_sha256": "sha256:a0bbf6547bfca8b8f359813b669bd996eb7832b60350eef9bfb49374008eb4f7"
+    },
+    "exported_branch": {
+      "step": 7,
+      "records": 33,
+      "prefix_sha256": "sha256:c9180c3b19f3104663cfa9f13ae73e8fcfa0b0fa7df6584329562741b1c9d4aa"
+    },
+    "recipient_prefix": {
+      "step": 7,
+      "records": 33,
+      "prefix_sha256": "sha256:c9180c3b19f3104663cfa9f13ae73e8fcfa0b0fa7df6584329562741b1c9d4aa"
+    },
+    "recipient_end": {
+      "step": 16,
+      "records": 69,
+      "prefix_sha256": "sha256:991f7d89db2419277739aaf5941d3af26b9f0fa8baa58722b044006e2f8c7784"
+    }
+  }
+}

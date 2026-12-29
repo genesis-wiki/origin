@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Claim an exact question, submit your answer for independent review, and check what a handoff proves without treating it as permission.">
+  <title>Oh: answer a question and carry the evidence · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="oh.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="oh.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="choose.html">Choose a tool</a></li>
+<li><a href="oh.html" aria-current="page">Oh: answer a question and carry the evidence</a></li>
+<li><a href="private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="hosts.html">Try a Go-hosted world</a></li>
+<li><a href="standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#answer-a-question-in-a-local-ledger">Answer a question in a local ledger</a></li>
+<li class="docs-toc-depth-3"><a href="#find-and-claim-the-task">Find and claim the task</a></li>
+<li class="docs-toc-depth-3"><a href="#file-the-answer-and-hand-it-to-the-reviewer">File the answer and hand it to the reviewer</a></li>
+<li class="docs-toc-depth-3"><a href="#review-what-was-actually-filed">Review what was actually filed</a></li>
+<li class="docs-toc-depth-3"><a href="#carry-a-volume-or-recover-a-missing-export-receipt">Carry a volume or recover a missing export receipt</a></li>
+<li class="docs-toc-depth-3"><a href="#trace-how-a-passed-answer-was-adopted">Trace how a passed answer was adopted</a></li>
+<li class="docs-toc-depth-3"><a href="#recover-before-attempting-another-write">Recover before attempting another write</a></li>
+<li class="docs-toc-depth-2"><a href="#open-a-volume-for-someone-elses-question">Open a volume for someone else&#x27;s question</a></li>
+<li class="docs-toc-depth-2"><a href="#send-and-check-one-text-file">Send and check one text file</a></li>
+<li class="docs-toc-depth-2"><a href="#source-interfaces-and-other-ledger-modes">Source interfaces and other ledger modes</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Tools</li><li aria-current="page">Oh: answer a question and carry the evidence</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="oh-answer-a-question-and-carry-the-evidence">Oh: answer a question and carry the evidence</h1>
+<p>Claim an exact question, submit your answer for independent review, and check what a handoff proves without treating it as permission.</p>
+<p>Oh is a local tool, separate from <code>origin-world</code>. Use a trusted Oh executable that matches the ledger's format. If none was supplied, build from the matching Go source and its dependencies, from the module root with Go 1.23 or later. In PowerShell, use the absolute path rather than the bare <code>oh</code> name, which can resolve to <code>Out-Host</code>.</p>
+<p>To use an existing executable:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$ohExe</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to your trusted Oh executable'</span>
+</code></pre>
+<p>Or, to build a new executable instead (on Windows):</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$ohExe</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'New absolute path for oh.exe in an existing directory'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="n">-LiteralPath</span> <span class="nv">$ohExe</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Choose a new executable path.'</span> <span class="p">}</span>
+<span class="n">go</span> <span class="n">build</span> <span class="n">-o</span> <span class="nv">$ohExe</span> <span class="p">.</span><span class="p">/</span><span class="n">cmd</span><span class="p">/</span><span class="nb">oh
+</span><span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Oh build failed.'</span> <span class="p">}</span>
+</code></pre>
+<p>Choose the right entry:</p>
+<ul>
+<li><strong>You were invited to work on a question:</strong> use the original writable ledger, not a copy. The following workflow is for an independent ordinary materials ledger, not a Git task, a continued ledger, or a host-owned volume.</li>
+<li><strong>You want to see how an accepted answer changed:</strong> <a href="#trace-how-a-passed-answer-was-adopted">Trace its formal adoptions</a> in the original volume, with permission to read it in full.</li>
+<li><strong>You received a bundle:</strong> inspect or extract it read-only. It does not authorize claims on the source ledger.</li>
+<li><strong>You only want to send one file:</strong> skip to <a href="#send-and-check-one-text-file">Send and check one text file</a>. No ledger or account is needed before you start.</li>
+</ul>
+<h2 id="answer-a-question-in-a-local-ledger">Answer a question in a local ledger</h2>
+<p>The operator gives you the <strong>absolute path of the original local volume</strong>, one task ID, and permission to read and write that task. Use your actual declared seat, model family and model version as agreed with the operator. These identify who the ledger records for the work, not who has logged in; the surrounding filesystem access controls are still required. A fingerprint is not a credential. Do not use another claimant's name or ticket, and do not put service keys or credentials into a question, body, or evidence file.</p>
+<h3 id="find-and-claim-the-task">Find and claim the task</h3>
+<p>Use PowerShell 7 for these examples. Provide an ordinary local path without links and check the task and original with the person who invited you. One task ID can exist in more than one volume.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$volume</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to the original authorized local volume'</span>
+<span class="nv">$taskId</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Task ID supplied by the operator'</span>
+<span class="nv">$seat</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Your declared seat'</span>
+<span class="nv">$family</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Your authorized model family'</span>
+<span class="nv">$model</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Your actual model version'</span>
+<span class="nv">$local</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="s1">'--ledger'</span><span class="p">,</span> <span class="nv">$volume</span><span class="p">,</span> <span class="s1">'--material'</span><span class="p">)</span>
+
+<span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">handoff</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Could not read the selected task.'</span> <span class="p">}</span>
+</code></pre>
+<p>Check <code>task.task</code>, <code>task.question.words</code>, <code>original</code> and <code>originalSha256</code>. If you were handed an expected original hash separately, compare it before claiming. If work already exists for you or a submission is pending, inspect it rather than getting a new ticket. The operator must have recorded a zero-dollar release for the declared family; registering a question alone is not release.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$expectedOriginal</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Verified full originalSha256 (lowercase)'</span>
+<span class="nv">$selectionRaw</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">next</span> <span class="s2">"</span><span class="s2">--by=</span><span class="s2">$</span><span class="s2">seat</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--family=</span><span class="s2">$</span><span class="s2">family</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--model=</span><span class="s2">$</span><span class="s2">model</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--original-sha256=</span><span class="s2">$</span><span class="s2">expectedOriginal</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Could not list authorized claim choices.'</span> <span class="p">}</span>
+<span class="nv">$selection</span> <span class="p">=</span> <span class="nv">$selectionRaw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$choices</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="nv">$selection</span><span class="p">.</span><span class="n">availableClaims</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span>
+    <span class="nv">$_</span><span class="p">.</span><span class="n">task</span> <span class="o">-ceq</span> <span class="nv">$taskId</span> <span class="o">-and</span> <span class="nv">$_</span><span class="p">.</span><span class="n">originalSha256</span> <span class="o">-ceq</span> <span class="nv">$expectedOriginal</span>
+<span class="p">}</span><span class="p">)</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$choices</span><span class="p">.</span><span class="n">Count</span> <span class="o">-ne</span> <span class="n">1</span> <span class="o">-or</span> <span class="p">!</span><span class="nv">$choices</span><span class="p">[</span><span class="n">0</span><span class="p">]</span><span class="p">.</span><span class="n">ticket</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'No exact selectable task; read the original handoff.'</span> <span class="p">}</span>
+<span class="nv">$pick</span> <span class="p">=</span> <span class="nv">$choices</span><span class="p">[</span><span class="n">0</span><span class="p">]</span><span class="p">.</span><span class="n">ticket</span>
+
+<span class="nv">$claimRaw</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="p">-</span><span class="n">-write</span><span class="n">-receipt</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">claim</span> <span class="s2">"</span><span class="s2">--pick=</span><span class="s2">$</span><span class="s2">pick</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--by=</span><span class="s2">$</span><span class="s2">seat</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--family=</span><span class="s2">$</span><span class="s2">family</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--model=</span><span class="s2">$</span><span class="s2">model</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--original-sha256=</span><span class="s2">$</span><span class="s2">expectedOriginal</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Claim did not return success; check the original task read-only.'</span> <span class="p">}</span>
+<span class="nv">$claim</span> <span class="p">=</span> <span class="nv">$claimRaw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$claimTicket</span> <span class="p">=</span> <span class="nv">$claim</span><span class="p">.</span><span class="n">task</span><span class="p">.</span><span class="n">claimRef</span>
+<span class="k">if</span> <span class="p">(</span><span class="p">!</span><span class="nv">$claimTicket</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'No claim ticket returned; inspect the same task.'</span> <span class="p">}</span>
+</code></pre>
+<p>The <code>availableClaims[].ticket</code> is a selection ticket; it does not authorize submission. Keep the original hash filter with <code>--pick</code> and do not add <code>--id</code> to that claim. A stale selection does not claim another question.</p>
+<p>The full claim view contains <code>claimPacket</code> and, when applicable, <code>upstreamMaterials</code>. An upstream <code>takeBody</code> command uses the bound body fingerprint rather than the latest text that happens to share that task's name. Review the original and those prerequisites before answering. For a claim already held, read <code>resident handoff --id</code> to recover the current ticket rather than rerunning <code>claim</code>.</p>
+<h3 id="file-the-answer-and-hand-it-to-the-reviewer">File the answer and hand it to the reviewer</h3>
+<p>Write the complete response as UTF-8 in a file outside the volume that you have permission to share with its readers. <code>--body</code> takes a <strong>path</strong>, not answer text. Optional <code>--evidence 'label=/absolute/path/to/file'</code> flags attach exact file bytes to an ordinary manual submission without a fixed contract: up to 16 distinct short ASCII labels, 256 KiB total, and 2 MiB including the response. Attachments are visible to readers of the complete ledger; a label does not restrict access.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$body</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to your UTF-8 response file'</span>
+<span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="p">-</span><span class="n">-write</span><span class="n">-receipt</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">submit</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--claim=</span><span class="s2">$</span><span class="s2">claimTicket</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--by=</span><span class="s2">$</span><span class="s2">seat</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--family=</span><span class="s2">$</span><span class="s2">family</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--body=</span><span class="s2">$</span><span class="s2">body</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Submit did not return success; check the original task read-only.'</span> <span class="p">}</span>
+
+<span class="nv">$pendingRaw</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">pending</span><span class="n">-review</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Read the task before deciding whether it was submitted.'</span> <span class="p">}</span>
+<span class="nv">$pending</span> <span class="p">=</span> <span class="nv">$pendingRaw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$ticket</span> <span class="p">=</span> <span class="nv">$pending</span><span class="p">.</span><span class="n">task</span><span class="p">.</span><span class="n">submissionRef</span>
+</code></pre>
+<p>Give the authorized reviewer the ledger location, task ID and <strong>full submission ticket</strong>, not your claim ticket. Review is a separate act by a different person and model family. If you have not submitted and must step away, the current claimant can use <code>resident return &quot;--id=$taskId&quot; &quot;--claim=$claimTicket&quot; &quot;--by=$seat&quot; &quot;--family=$family&quot; &quot;--reason=$reason&quot;</code> with an actual reason. A return doesn't guarantee that somebody will pick it up.</p>
+<h3 id="review-what-was-actually-filed">Review what was actually filed</h3>
+<p>The reviewer sets up <code>$ohExe</code>, <code>$local</code> and <code>$taskId</code> in their own shell, gets <code>$ticket</code> from the handoff, and runs:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">pending</span><span class="n">-review</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--submission=</span><span class="s2">$</span><span class="s2">ticket</span><span class="s2">"</span>
+</code></pre>
+<p>This refuses an old ticket rather than showing a replacement. Use <code>reviewGuide.takeOriginalCommand</code> and <code>reviewGuide.takeBodyCommand</code> to obtain exact bytes in new files. The latter uses <code>resident extract --kind body --submission</code> with the pending ticket, not the body hash. For the ordinary external-review route, run your trusted validator separately against those inputs. Capture its original stdout bytes, a single UTF-8 JSON object without BOM, without reformatting or re-encoding them. Retain its actual exit code. Then record your verdict:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$reviewer</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Independent reviewer seat'</span>
+<span class="nv">$reviewFamily</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Independent reviewer model family'</span>
+<span class="nv">$exitCode</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Actual validator exit code'</span>
+<span class="nv">$stdoutFile</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to the verifier original JSON stdout file'</span>
+<span class="nv">$reason</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Your actual verdict and reason'</span>
+<span class="nv">$decision</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Type --approve or --reject for your verdict'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$decision</span> <span class="n">-cnotin</span> <span class="p">@</span><span class="p">(</span><span class="s1">'--approve'</span><span class="p">,</span> <span class="s1">'--reject'</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Choose one verdict.'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="p">-</span><span class="n">-write</span><span class="n">-receipt</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">review</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--submission=</span><span class="s2">$</span><span class="s2">ticket</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--by=</span><span class="s2">$</span><span class="s2">reviewer</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--family=</span><span class="s2">$</span><span class="s2">reviewFamily</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--exit=</span><span class="s2">$</span><span class="s2">exitCode</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--stdout=</span><span class="s2">$</span><span class="s2">stdoutFile</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--reason=</span><span class="s2">$</span><span class="s2">reason</span><span class="s2">"</span> <span class="nv">$decision</span>
+</code></pre>
+<p>A nonzero validator exit cannot pass. Do not infer the meaning of arbitrary verifier JSON. On an unpinned ordinary task the optional <code>--check-input</code> approval gate checks the report's <code>taskId</code>, <code>submissionRef</code>, <code>originalSha256</code> and <code>bodySha256</code> against the exact submitted inputs, and requires <code>verifierSha256</code>, <code>ok:true</code> and a nonempty <code>checks</code> list. This checks the report's declarations, not what a program read or how it ran. For a task that instead specifies a supported <strong>native</strong> check, follow its own <code>reviewGuide</code>: Oh replays that verifier against the bound input, and the reviewer must omit <code>--exit</code>, <code>--stdout</code> and an external <code>--contract</code>.</p>
+<p>Replay in the original ledger with <code>&amp; $ohExe @local replay --submission $ticket</code>. External review replay checks the original material, receipt, and ticket bindings; it does not rerun the external verifier, establish identity, or independently prove its exit code or verdict. A receipt is for <strong>that</strong> submission, not its replacement. For authorized reviewed evidence exports, add <code>--export-dir</code> with a new absolute directory and <code>--include-evidence</code>; the export's <code>evidence.json</code> binds the numbered files to that ticket. It does not execute or verify a claim inside an attachment.</p>
+<h3 id="carry-a-volume-or-recover-a-missing-export-receipt">Carry a volume or recover a missing export receipt</h3>
+<p>Use <code>replay --carry</code> to copy an existing local materials volume you are authorized to carry in full. This is not the <a href="#send-and-check-one-text-file">one-text-file package</a>: check what the whole volume will disclose, including task titles and any verified page notes that travel with it. For an ordinary standalone volume, use the same <code>$ohExe</code> and <code>$local</code> as above, with a <strong>new absolute destination</strong> in an existing ordinary local parent, outside the source volume:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$carryDestination</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to a new carry destination'</span>
+<span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nv">@local</span> <span class="n">replay</span> <span class="p">-</span><span class="n">-carry</span> <span class="nv">$carryDestination</span>
+</code></pre>
+<p>A successful stdout receipt contains <code>readCommand</code> and <code>meaning</code>. The bundle root is a <strong>generated child</strong> of the destination, directly containing <code>this-ledger</code>. The outer destination is not the bundle root. An optional <code>--include-notes</code>, if supplied, must come last and is only for a standalone ordinary volume. A continuation requires an explicit <code>--parent-volume</code> before <code>replay</code> and carries a <code>parent-proof</code> alongside <code>this-ledger</code>; permission must cover the complete parent history, even though only needed attachments are copied. Locally retained independent materials do not travel.</p>
+<p>If the command reports <strong>“The bundle was published, but writing the receipt failed”</strong>, the nonzero exit does not undo the copy. The diagnostic names the bundle's child directory under the original <code>--carry</code> destination. If stdout is missing or incomplete and there is no conclusive diagnostic, inspect only that original destination before deciding whether another export is needed. A directory name alone is not verification. With the same trusted Oh version, read the identified child without reopening it for writes:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$carryBundle</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to the generated child containing this-ledger'</span>
+<span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nb">read-bundle</span> <span class="nv">$carryBundle</span> <span class="n">summary</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Could not verify the carried bundle; preserve it for inspection.'</span> <span class="p">}</span>
+</code></pre>
+<p>The source is still authoritative. A carry is for read-only use; it does not transfer exclusive authority, merge changes, register a work scope, or prove that anyone received the bundle.</p>
+<p>A <code>replay --submission … --export-dir …</code> export has the same publication/receipt distinction, including the two-ticket <code>--with-upstream</code> form. On success, <code>filesDir</code> is the generated child. <strong>“The submission files were exported, but writing the receipt failed”</strong> identifies that child under the original <code>--export-dir</code> destination even without usable stdout. Keep the files and, before sharing or retrying, match them to the exact ticket and its recorded material fingerprints in the authorized source volume. This child contains exported ticket files, not a <code>read-bundle</code> ledger. Neither the output location nor the publication diagnostic proves a passing verdict, reruns the verifier, or grants access.</p>
+<h3 id="trace-how-a-passed-answer-was-adopted">Trace how a passed answer was adopted</h3>
+<p>To see what was formally adopted from an accepted answer, query the <strong>original standalone local ordinary materials volume</strong>. You must be authorized to read the <strong>entire</strong> volume, not just one assigned question. This is not a bundle, a work-scope query, a continued volume, a parent-volume mount, a Git ledger, or a native-checker volume. You do not need to open or claim a downstream task.</p>
+<p>Use the intended task ID and that task's exact passing submission ticket, for example from <code>task.submissionRef</code> in an authorized handoff where <code>task.status</code> is <code>passed</code>. Use the full 64 lowercase hexadecimal characters. A claim ticket, body hash, review reference, or another submission for the same task is not a substitute.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$basisTask</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Task ID for the exact passed submission'</span>
+<span class="nv">$passedTicket</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Full submission ticket for that passed task'</span>
+<span class="nv">$basisRaw</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">handoff</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">basisTask</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--basis-history=</span><span class="s2">$</span><span class="s2">passedTicket</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'No verified adoption history returned.'</span> <span class="p">}</span>
+<span class="nv">$basis</span> <span class="p">=</span> <span class="nv">$basisRaw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$basis</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">12</span>
+</code></pre>
+<p>Use just those two handoff options. In the result:</p>
+<ul>
+<li><code>queried</code> is the exact answer you asked about; <code>original</code> is the first approved ticket in its family. <code>digest</code> and <code>throughStep</code> identify the checked snapshot.</li>
+<li><code>adoptions</code> lists verified <code>prior</code> and <code>successor</code> tickets in approval order, with their <code>reviewRef</code> and <code>reviewStep</code>. An optional <code>reviewBasis</code> is the separately bound basis for that review. <code>disposition: &quot;keep&quot;</code> retains exactly the same body bytes; <code>&quot;change&quot;</code> records adoption of a changed answer.</li>
+<li><code>verifiedBranchEnds</code> shows competing verified endpoints without ranking or merging them, even if their bodies match. For an original with no verified adoption, expect an empty <code>adoptions</code> list and the original as the branch end.</li>
+</ul>
+<p><code>coverage: &quot;verified-only&quot;</code> applies to this snapshot. If the ticket does not match a passed task, required evidence is missing, or the volume changes while reading, the command refuses; a refusal is not an empty history. The response contains no original, answer, or verdict text. To inspect a selected ticket separately, use its <code>sameLedgerReplayArgs</code>, equivalent to <code>replay --submission</code> with that full ticket, only in this same volume and only with permission. Full replay can refuse because unrelated material is missing.</p>
+<p>Adoption here means an explicit, verified record linking work; it does not prove anyone read or used the answer elsewhere. The lookup neither chooses a branch for you nor changes claims, tickets, verdicts or access.</p>
+<h3 id="recover-before-attempting-another-write">Recover before attempting another write</h3>
+<p>Use <code>resident handoff --id</code> with no extra handoff options to read <code>recovery</code> and the current task and tickets. Use <code>resident pending-review --id</code> for a pending filing, or <code>replay --log</code> for recorded decisions. An interrupted command or missing receipt does not mean the action failed.</p>
+<p><code>--write-receipt</code> must go first after the executable; for these three commands it gives a restricted diagnostic on stderr and does not change stdout or the exit code. <code>not_started</code> means writing did not begin. <code>unknown</code> means check first. <code>committed_reply_failed</code> means do not repeat the recorded operation. <code>committed_rejected</code> means a negative verdict was recorded despite a nonzero exit; don't review twice. Stdout can still contain the work, so do not publish it as a sanitized log.</p>
+<h2 id="open-a-volume-for-someone-elses-question">Open a volume for someone else's question</h2>
+<p>If you are the authorized operator, set <code>$local</code> to <code>@('--ledger', $volume, '--material')</code> for a <strong>new or empty</strong> absolute materials directory and choose the actual <code>$taskId</code> to give the responder. Save one authorized UTF-8 original outside the volume. The manual <code>resident question</code> can store it before release:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$words</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Exact wording of the question'</span>
+<span class="nv">$original</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to the UTF-8 question material'</span>
+<span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nv">@local</span> <span class="n">resident</span> <span class="n">question</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--words=</span><span class="s2">$</span><span class="s2">words</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--original=</span><span class="s2">$</span><span class="s2">original</span><span class="s2">"</span>
+</code></pre>
+<p>After that succeeds, put an authorized release in a separate JSON file: <code>release</code> contains a positive integer <code>households</code>, an array <code>families</code> of the actual allowed names, <code>maxUsdCents</code> set to <code>0</code>, and a nonempty <code>decidedBy</code> naming the person who authorized it. Give it to <code>&amp; $ohExe @local release --file $releaseFile</code>. A release records authorization; it does not pay, launch a model, expand filesystem permissions, or file a review. Give the intended claimant the actual task ID and path after access is in place.</p>
+<h2 id="send-and-check-one-text-file">Send and check one text file</h2>
+<p>This is a different operation from submitting an answer. Choose one shareable, nonblank UTF-8 file of at most 2 MiB. Use trusted matching source for <code>cmd/oh/pack_text.py</code> plus a trusted Oh executable and Python 3.8 or later; the helper is <strong>not</strong> part of <code>oh.exe</code>. It does not need Git or credentials. From the source root, point it to an ordinary absolute input path and a new preparation directory with an existing parent, outside any existing volume or bundle:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$sourceFile</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to the shareable UTF-8 file'</span>
+<span class="nv">$prepDir</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to a new private preparation directory'</span>
+<span class="n">python</span> <span class="n">-I</span> <span class="n">-B</span> <span class="n">cmd</span><span class="p">/</span><span class="n">oh</span><span class="p">/</span><span class="n">pack_text</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-oh</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">ohExe</span><span class="s2">"</span> <span class="p">-</span><span class="o">-file</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">sourceFile</span><span class="s2">"</span> <span class="p">-</span><span class="n">-out</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">prepDir</span><span class="s2">"</span>
+</code></pre>
+<p>Only on exit 0, send the directory reported under <code>bundle</code>, the one directly containing <code>this-ledger</code>. Keep the preparation directory and working ledger private. Send <code>taskId</code>, <code>bytes</code>, and <code>sha256</code> separately through a trusted channel. Nothing uploads automatically or redacts the original file. On failure, keep your original and use a different new directory after resolving the cause.</p>
+<p>The recipient uses the matching Oh executable; no Python or sender-local path is needed:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$bundle</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to the received directory containing this-ledger'</span>
+<span class="nv">$taskId</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Task ID received separately'</span>
+<span class="nv">$expectedBytes</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Positive byte count received separately'</span>
+<span class="nv">$expectedSha</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Full SHA-256 received separately'</span>
+<span class="nv">$outFile</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to a new file outside the received bundle'</span>
+<span class="p">&amp;</span> <span class="nv">$ohExe</span> <span class="nb">read-bundle</span> <span class="nv">$bundle</span> <span class="n">extract</span> <span class="s2">"</span><span class="s2">--id=</span><span class="s2">$</span><span class="s2">taskId</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--bytes=</span><span class="s2">$</span><span class="s2">expectedBytes</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--sha256=</span><span class="s2">$</span><span class="s2">expectedSha</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">--out=</span><span class="s2">$</span><span class="s2">outFile</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Extraction failed; do not use the output.'</span> <span class="p">}</span>
+</code></pre>
+<p>Use a new absolute output path in an existing writable local directory outside the bundle, without links, on a filesystem supporting hard links. Success is silent. The check refuses anything other than one standalone ordinary task without a fixed verifier, and refuses a mismatched task ID, byte count or digest, or an existing output. After interruption use a new output path. A match establishes exact original bytes, not sender identity, permission, claims in the file, or a review. This package carries no earlier work, page notes or answers.</p>
+<h2 id="source-interfaces-and-other-ledger-modes">Source interfaces and other ledger modes</h2>
+<ul>
+<li><code>worldpack/oh</code> is the ledger library (<code>NewLedger</code>, <code>Ledger.Open</code>, <code>Ledger.Append</code>, <code>Ledger.Replay</code>, <code>Snapshot</code>). <code>worldpack/oh/rules</code> defines the record types and transitions; <code>worldpack/oh/resident</code> manages the material archive and evidence checks (<code>Open</code>, <code>Check</code>, <code>PortableBundleLedger</code>, <code>Archive.BasisHistory</code>). These are local Go interfaces, not remote account APIs.</li>
+<li><code>cmd/oh</code> is the CLI and binds workflows to local storage and, only in its Git mode, to tracked scope. Its <code>house</code> subpackage powers separate host-owned operations; <code>tenant</code> is the client used by the opt-in <code>resident once</code> path for an already-running local provider; <code>precedent</code> selects read-only method leads. None of those is needed for manual claim and review, and a method lead is not a proof or a write ticket. This guide does not authorize paid-provider use.</li>
+<li>Git mode and materials mode are not interchangeable. A materials receipt does not satisfy <code>inspect --require</code> for a clean Git HEAD. Use the matching tool and the actual operator's workflow for Git, hosted or continued volumes. Don't rename or edit older ledger data to bypass format or authorization checks.</li>
+</ul>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="choose.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Choose a tool</span></a>
+<a class="docs-next" rel="next" href="private-shift.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Hand off a private Bellquay shift</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

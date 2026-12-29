@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 285" width="400" height="285" role="img" aria-labelledby="temperature-compact-title temperature-compact-desc">
+  <title id="temperature-compact-title">The NOAA lead, band by band</title>
+  <desc id="temperature-compact-desc">Paired contributions to the NOAA margin in millikelvin. Positive values favor January 2020. Four bands from 50 to 70 degrees north account for much of the lead.</desc>
+  <rect width="400" height="285" fill="#16352e"/>
+  <text x="17" y="30" fill="#f3eedf" font-family="Georgia, serif" font-size="24">The NOAA lead, band by band</text>
+  <text x="18" y="51" fill="#d4dfd7" font-family="system-ui, sans-serif" font-size="14">Contribution to the margin (mK)</text>
+  <path d="M18 60H382" stroke="#74948a"/>
+  <rect x="306.44444444444446" y="80" width="37.77777777777778" height="144" fill="#315447"/>
+  <text x="325.3333333333333" y="76" text-anchor="middle" fill="#eeeadc" font-family="system-ui, sans-serif" font-size="13">50–70° N</text>
+  <g font-family="system-ui, sans-serif" font-size="14" fill="#d4dfd7">
+    <path d="M42 78.25H382M42 150.75H382M42 223.25H382" stroke="#608176" stroke-dasharray="2 4"/>
+    <path d="M42 187H382" stroke="#bfcbc0"/>
+    <text x="37" y="83" text-anchor="end">+75</text>
+    <text x="37" y="155" text-anchor="end">+25</text>
+    <text x="37" y="192" text-anchor="end">0</text>
+    <text x="37" y="228" text-anchor="end">−25</text>
+  </g>
+  <path d="M212 79V224" stroke="#6d9184" stroke-dasharray="3 6"/>
+  <g>
+    <g data-temperature-band="1"><rect x="43.72" y="184.541" width="2.5" height="2.459" fill="#dfd0ac"/><rect x="47.22" y="151.101" width="2.5" height="35.899" fill="#77d3c0"/></g>
+    <g data-temperature-band="2"><rect x="53.17" y="179.660" width="2.5" height="7.340" fill="#dfd0ac"/><rect x="56.67" y="151.188" width="2.5" height="35.812" fill="#77d3c0"/></g>
+    <g data-temperature-band="3"><rect x="62.61" y="183.895" width="2.5" height="3.105" fill="#dfd0ac"/><rect x="66.11" y="177.864" width="2.5" height="9.136" fill="#77d3c0"/></g>
+    <g data-temperature-band="4"><rect x="72.06" y="187.000" width="2.5" height="7.265" fill="#dfd0ac"/><rect x="75.56" y="187.000" width="2.5" height="15.386" fill="#77d3c0"/></g>
+    <g data-temperature-band="5"><rect x="81.50" y="187.000" width="2.5" height="9.477" fill="#dfd0ac"/><rect x="85.00" y="187.000" width="2.5" height="15.770" fill="#77d3c0"/></g>
+    <g data-temperature-band="6"><rect x="90.94" y="187.000" width="2.5" height="15.990" fill="#dfd0ac"/><rect x="94.44" y="187.000" width="2.5" height="22.053" fill="#77d3c0"/></g>
+    <g data-temperature-band="7"><rect x="100.39" y="187.000" width="2.5" height="13.434" fill="#dfd0ac"/><rect x="103.89" y="187.000" width="2.5" height="15.922" fill="#77d3c0"/></g>
+    <g data-temperature-band="8"><rect x="109.83" y="184.060" width="2.5" height="2.940" fill="#dfd0ac"/><rect x="113.33" y="183.925" width="2.5" height="3.075" fill="#77d3c0"/></g>
+    <g data-temperature-band="9"><rect x="119.28" y="181.242" width="2.5" height="5.758" fill="#dfd0ac"/><rect x="122.78" y="181.572" width="2.5" height="5.428" fill="#77d3c0"/></g>
+    <g data-temperature-band="10"><rect x="128.72" y="187.000" width="2.5" height="1.811" fill="#dfd0ac"/><rect x="132.22" y="187.000" width="2.5" height="1.564" fill="#77d3c0"/></g>
+    <g data-temperature-band="11"><rect x="138.17" y="187.000" width="2.5" height="4.033" fill="#dfd0ac"/><rect x="141.67" y="187.000" width="2.5" height="3.237" fill="#77d3c0"/></g>
+    <g data-temperature-band="12"><rect x="147.61" y="187.000" width="2.5" height="4.353" fill="#dfd0ac"/><rect x="151.11" y="187.000" width="2.5" height="3.287" fill="#77d3c0"/></g>
+    <g data-temperature-band="13"><rect x="157.06" y="176.573" width="2.5" height="10.427" fill="#dfd0ac"/><rect x="160.56" y="179.514" width="2.5" height="7.486" fill="#77d3c0"/></g>
+    <g data-temperature-band="14"><rect x="166.50" y="178.522" width="2.5" height="8.478" fill="#dfd0ac"/><rect x="170.00" y="181.156" width="2.5" height="5.844" fill="#77d3c0"/></g>
+    <g data-temperature-band="15"><rect x="175.94" y="184.360" width="2.5" height="2.640" fill="#dfd0ac"/><rect x="179.44" y="185.237" width="2.5" height="1.763" fill="#77d3c0"/></g>
+    <g data-temperature-band="16"><rect x="185.39" y="184.471" width="2.5" height="2.529" fill="#dfd0ac"/><rect x="188.89" y="185.350" width="2.5" height="1.650" fill="#77d3c0"/></g>
+    <g data-temperature-band="17"><rect x="194.83" y="187.000" width="2.5" height="5.361" fill="#dfd0ac"/><rect x="198.33" y="187.000" width="2.5" height="3.443" fill="#77d3c0"/></g>
+    <g data-temperature-band="18"><rect x="204.28" y="187.000" width="2.5" height="13.189" fill="#dfd0ac"/><rect x="207.78" y="187.000" width="2.5" height="8.407" fill="#77d3c0"/></g>
+    <g data-temperature-band="19"><rect x="213.72" y="187.000" width="2.5" height="10.301" fill="#dfd0ac"/><rect x="217.22" y="187.000" width="2.5" height="6.566" fill="#77d3c0"/></g>
+    <g data-temperature-band="20"><rect x="223.17" y="187.000" width="2.5" height="4.929" fill="#dfd0ac"/><rect x="226.67" y="187.000" width="2.5" height="3.166" fill="#77d3c0"/></g>
+    <g data-temperature-band="21"><rect x="232.61" y="167.968" width="2.5" height="19.032" fill="#dfd0ac"/><rect x="236.11" y="174.585" width="2.5" height="12.415" fill="#77d3c0"/></g>
+    <g data-temperature-band="22"><rect x="242.06" y="153.938" width="2.5" height="33.062" fill="#dfd0ac"/><rect x="245.56" y="164.923" width="2.5" height="22.077" fill="#77d3c0"/></g>
+    <g data-temperature-band="23"><rect x="251.50" y="154.712" width="2.5" height="32.288" fill="#dfd0ac"/><rect x="255.00" y="164.744" width="2.5" height="22.256" fill="#77d3c0"/></g>
+    <g data-temperature-band="24"><rect x="260.94" y="168.666" width="2.5" height="18.334" fill="#dfd0ac"/><rect x="264.44" y="173.837" width="2.5" height="13.163" fill="#77d3c0"/></g>
+    <g data-temperature-band="25"><rect x="270.39" y="166.736" width="2.5" height="20.264" fill="#dfd0ac"/><rect x="273.89" y="171.699" width="2.5" height="15.301" fill="#77d3c0"/></g>
+    <g data-temperature-band="26"><rect x="279.83" y="186.956" width="2.5" height="0.044" fill="#dfd0ac"/><rect x="283.33" y="186.965" width="2.5" height="0.035" fill="#77d3c0"/></g>
+    <g data-temperature-band="27"><rect x="289.28" y="165.466" width="2.5" height="21.534" fill="#dfd0ac"/><rect x="292.78" y="168.400" width="2.5" height="18.600" fill="#77d3c0"/></g>
+    <g data-temperature-band="28"><rect x="298.72" y="153.702" width="2.5" height="33.298" fill="#dfd0ac"/><rect x="302.22" y="155.612" width="2.5" height="31.388" fill="#77d3c0"/></g>
+    <g data-temperature-band="29"><rect x="308.17" y="137.557" width="2.5" height="49.443" fill="#dfd0ac"/><rect x="311.67" y="135.278" width="2.5" height="51.722" fill="#77d3c0"/></g>
+    <g data-temperature-band="30"><rect x="317.61" y="125.080" width="2.5" height="61.920" fill="#dfd0ac"/><rect x="321.11" y="113.611" width="2.5" height="73.389" fill="#77d3c0"/></g>
+    <g data-temperature-band="31"><rect x="327.06" y="122.552" width="2.5" height="64.448" fill="#dfd0ac"/><rect x="330.56" y="98.116" width="2.5" height="88.884" fill="#77d3c0"/></g>
+    <g data-temperature-band="32"><rect x="336.50" y="124.505" width="2.5" height="62.495" fill="#dfd0ac"/><rect x="340.00" y="83.003" width="2.5" height="103.997" fill="#77d3c0"/></g>
+    <g data-temperature-band="33"><rect x="345.94" y="180.203" width="2.5" height="6.797" fill="#dfd0ac"/><rect x="349.44" y="172.605" width="2.5" height="14.395" fill="#77d3c0"/></g>
+    <g data-temperature-band="34"><rect x="355.39" y="187.000" width="2.5" height="5.777" fill="#dfd0ac"/><rect x="358.89" y="187.000" width="2.5" height="16.998" fill="#77d3c0"/></g>
+    <g data-temperature-band="35"><rect x="364.83" y="187.000" width="2.5" height="4.258" fill="#dfd0ac"/><rect x="368.33" y="187.000" width="2.5" height="20.776" fill="#77d3c0"/></g>
+    <g data-temperature-band="36"><rect x="374.28" y="187.000" width="2.5" height="2.078" fill="#dfd0ac"/><rect x="377.78" y="187.000" width="2.5" height="30.341" fill="#77d3c0"/></g>
+  </g>
+  <path d="M42 231H382M42 231v5m170-5v5m170-5v5" fill="none" stroke="#74948a"/>
+  <g fill="#edf0e7" font-family="system-ui, sans-serif" font-size="14">
+    <text x="42" y="252">90° S</text>
+    <text x="212" y="252" text-anchor="middle">Equator</text>
+    <text x="382" y="252" text-anchor="end">90° N</text>
+    <rect x="42" y="262" width="6" height="14" fill="#dfd0ac"/>
+    <text x="54" y="274">By area</text>
+    <rect x="129" y="262" width="6" height="14" fill="#77d3c0"/>
+    <text x="141" y="274">Equal bands</text>
+    <text x="382" y="274" text-anchor="end">Positive: 2020 closer</text>
+  </g>
+</svg>

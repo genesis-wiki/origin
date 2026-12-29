@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the last committed step, keep the interrupted record intact, and decide whether a copy can safely continue.">
+  <title>Recover an interrupted history · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="recover.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="recover.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="handoff.html">Receive a history and continue it</a></li>
+<li><a href="recover.html" aria-current="page">Recover an interrupted history</a></li>
+<li><a href="migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#stop-a-running-command-and-read-back-the-actual-head">Stop a running command and read back the actual head</a></li>
+<li class="docs-toc-depth-2"><a href="#decide-what-the-failure-means">Decide what the failure means</a></li>
+<li class="docs-toc-depth-2"><a href="#what-the-native-commit-marker-means">What the native commit marker means</a></li>
+<li class="docs-toc-depth-2"><a href="#for-go-host-maintainers-check-a-pending-advance-before-writing">For Go host maintainers: check a pending advance before writing</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Histories</li><li aria-current="page">Recover an interrupted history</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="recover-an-interrupted-history">Recover an interrupted history</h1>
+<p>Find the last committed step, keep the interrupted record intact, and decide whether a copy can safely continue.</p>
+<p>Stop the writer before copying or investigating the record. Keep the first failure message, the exact command, its exit code and any output that says which step committed. A failed command might have published an earlier step. A successful stop might have left the run short of its target.</p>
+<h2 id="stop-a-running-command-and-read-back-the-actual-head">Stop a running command and read back the actual head</h2>
+<p>From another shell, use the same absolute executable and history root paths as the running command. Set them again in that shell. For <code>catchment/main</code> from <a href="../start/first-run.html">First run</a>, use the following. If stopping another run, select its actual world, history name and root. In Bash, set <code>bin</code> and <code>history</code> to those absolute paths and use <code>&quot;$bin&quot;</code> in place of <code>&amp; $bin</code>.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$bin</span> <span class="p">=</span> <span class="s1">'ABSOLUTE_PATH_TO_TRUSTED_ORIGIN_WORLD_EXE'</span>
+<span class="nv">$history</span> <span class="p">=</span> <span class="s1">'ABSOLUTE_PATH_TO_THE_ACTIVE_HISTORY_ROOT'</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">stop</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span>
+</code></pre>
+<p><code>type: &quot;stop&quot;</code> with <code>requested: true</code> means the request was written for the current runner, not that it has already stopped. <code>requested: false</code> means no matching <code>run</code> received the request; this is not a general process kill and does not stop a <code>fork</code>. Wait for the writer to exit, then read the saved head:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">list</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">catchment</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span>
+</code></pre>
+<p>A stopped <code>run</code> can report <code>type: &quot;end&quot;, reason: &quot;stopped&quot;</code> and its actual <code>step</code>. <code>list</code> helps locate the history. <code>show</code> with no <code>--at</code> verifies the current committed head and reports its digest. Once it matches your intended record, <code>run --to N</code> with the same world, history and root continues to the absolute step <code>N</code>, not by <code>N</code> more steps. If an accepted export is involved, <a href="handoff.html#continue-only-the-verified-copy">continue only the verified copy</a>.</p>
+<h2 id="decide-what-the-failure-means">Decide what the failure means</h2>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: What you observe, Next action">
+<table>
+<thead>
+<tr>
+<th scope="col">What you observe</th>
+<th scope="col">Next action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show --at</code> refuses a step outside the committed range.</td>
+<td>Retry without <code>--at</code> and inspect <code>head</code>. Nothing has been rewound or advanced by <code>show</code>. Choose a range within that head.</td>
+</tr>
+<tr>
+<td>The world reports <code>outcome: &quot;denied&quot;</code> inside a verified view.</td>
+<td>Read the attempted action and ruling; that is simulation evidence, not a CLI write failure.</td>
+</tr>
+<tr>
+<td>The source pin for a replacement is refused.</td>
+<td>Reopen the intended source and use <code>actions</code> with the exact <code>--at</code> and <code>--to</code> again. The full-head digest in <code>show --at</code> is not the pin for an earlier endpoint.</td>
+</tr>
+<tr>
+<td>A replacement stops short or fails.</td>
+<td>Keep stdout and stderr. If present, <code>replace_input.child</code> records the last confirmed <code>step</code> and <code>position</code>, and can include its <code>digest</code>. <code>complete: false</code> and <code>unknown_from</code> mark a suffix the command did not establish. Verify the available child on a separate copy; start another attempt in a fresh trial rather than overwriting it.</td>
+</tr>
+<tr>
+<td>A received record verifies but a head or digest differs.</td>
+<td>Leave both copies intact and ask for the matching export and trusted pins. Successful replay is not proof you received the agreed cut.</td>
+</tr>
+<tr>
+<td>Missing parent, unreadable committed bytes, inconsistent rule, or a writer still owns the record.</td>
+<td>Wait for the writer if needed. Keep the damaged or mismatched record separately; obtain the exact original rules and an intact copy with all needed parents, then verify there. Don't edit the journal or remove a lock to make it open.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Keep any saved proposal and request records with a standalone host's journal. An incomplete publication is not authority to resubmit a resident request, invent a grant, or assume that a provider call never occurred. Carry recovery guarantees over only from the matching tool: the readers in <a href="migrate-and-replay.html">Journal formats and migration</a> are not drop-in replacements.</p>
+<h2 id="what-the-native-commit-marker-means">What the native commit marker means</h2>
+<p>In a native <code>worldpack/timeline</code> directory, <code>cut.json</code> records the committed extent of <code>history.jsonl</code>. <code>position</code> counts journal records, not world steps. <code>bytes</code> and <code>prefix_root</code> bind the physical prefix; <code>pending: true</code> marks a publication in progress, not a later commit. Even a complete record past that boundary is uncommitted. The history can also depend on parent prefixes stored beside it. Preserve the whole stopped library, including the selected timeline, its parents, its marker and any recovery archive; work on a fresh copy with the same relative layout.</p>
+<p>Normal verification does not repair the file and rejects uncommitted trailing bytes. A matching native writer can replay the retained bytes and archive a pending advance as part of resuming. For a CLI operator who wants to preserve exactly what arrived, a failing <code>show</code> is not an instruction to run blindly: prefer verification of an intact copy, or have the host maintainer confirm the interrupted commit and recover a separate copy. Don't treat a <code>run</code> that creates a new record in the wrong root as recovery.</p>
+<h2 id="for-go-host-maintainers-check-a-pending-advance-before-writing">For Go host maintainers: check a pending advance before writing</h2>
+<p>These native timeline APIs are in <code>github.com/origin-realm/origin/worldpack/timeline</code>. <code>dir</code> is the specific timeline directory (such as <code>histories/catchment/learner</code>), not the library root. <code>rule</code> must be the matching trusted <code>timeline.Rule</code>, with all required parent prefixes available. <code>until</code> is an absolute target step and <code>opts</code> are the matching host's <code>timeline.Options</code>. Use an unmodified working copy.</p>
+<ul>
+<li><strong>Normal read:</strong> <code>timeline.Verify(dir, rule)</code> replays the committed history without editing or repairing it, including when checking that a restored backup is usable.</li>
+<li><strong>Checked resume:</strong> For a modern native history with committed genesis and a recoverable pending ordinary advance, build the matching <code>*timeline.Session</code> and call <code>expectedRoot, err := session.VerifyRunPrefix(dir)</code>. This checks the retained history without treating the tail as committed. On success only, call <code>session.RunWithCheckedRecovery(dir, until, expectedRoot, opts)</code>. It rechecks the root and the pending publication under writer ownership, retains a nonempty discarded tail, and resumes allowed work. A changed root is a refusal, not permission to use a new pin without re-verifying. This is a Go host path, not an <code>origin-world</code> flag.</li>
+<li><strong>Archive without running the rule:</strong> <code>timeline.RecoverInterrupted(dir)</code> can clear one admissible interrupted publication under writer ownership. If the tail is nonempty, it durably writes <code>recovery-tail-&lt;fingerprint&gt;.json</code> before truncating the uncommitted bytes and clearing the pending marker. A missing directory or marker can return success without recovering anything. Always verify with the matching rule afterwards.</li>
+<li><strong>Restore the exact interruption, not a commit:</strong> <code>timeline.RestoreInterrupted(dir, name)</code> takes the archive's filename in that timeline directory. It retains the archive and returns the journal and marker to their pre-recovery state if the current boundary still matches. It refuses later commits, mismatched bytes and altered archives; an I/O failure can leave the journal and marker at different stages. The archive does not contain the retained prefix and is not a backup by itself. The source tree's <code>worldpack/timeline/internal/tailrestore</code> helper is a thin wrapper around <code>timeline.RestoreInterrupted</code> for maintainers; it is not an installed-world command, a verifier or a way to continue a history.</li>
+</ul>
+<p>The low-level recovery path refuses a damaged retained prefix, extra bytes without a pending marker, a tail beyond one publication, an uncommitted fork change, and partial resident work it cannot classify. A pending fork needs the matching host and its original inputs; if that is unavailable, keep the evidence and use an intact separately verified copy. Read <code>worldpack/timeline/recover.go</code>, <code>ledger.go</code> and <code>recovery_archive.go</code> in the matching source for the rule-specific boundary. Do not edit the marker, journal, archive or ownership files by hand.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="handoff.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Receive a history and continue it</span></a>
+<a class="docs-next" rel="next" href="migrate-and-replay.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Journal formats and migration</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

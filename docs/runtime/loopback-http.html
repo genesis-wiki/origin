@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read and advance an installed history from a local client, then check the saved result independently of the HTTP status.">
+  <title>Loopback HTTP · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="loopback-http.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="loopback-http.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="interfaces.html">Runtime interfaces</a></li>
+<li><a href="cli.html">World CLI</a></li>
+<li><a href="loopback-http.html" aria-current="page">Loopback HTTP</a></li>
+<li><a href="bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#start-the-local-service-and-discover-the-api">Start the local service and discover the API</a></li>
+<li class="docs-toc-depth-2"><a href="#write-with-a-fresh-token">Write with a fresh token</a></li>
+<li class="docs-toc-depth-2"><a href="#read-the-whole-ndjson-response">Read the whole NDJSON response</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Interfaces</li><li aria-current="page">Loopback HTTP</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="loopback-http">Loopback HTTP</h1>
+<p>Read and advance an installed history from a local client, then check the saved result independently of the HTTP status.</p>
+<h2 id="start-the-local-service-and-discover-the-api">Start the local service and discover the API</h2>
+<p>Use the binary and history library from <a href="../start/first-run.html">First run</a>. Keep the service in a separate terminal so the requests below can run while it is listening.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">serve</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">history</span><span class="s2">"</span> <span class="p">-</span><span class="n">-port</span> <span class="n">0</span>
+</code></pre>
+<p>The startup row has <code>type: &quot;listening&quot;</code>, <code>address</code> (the base URL ending in <code>/v1/</code>), <code>origin</code>, and <code>url</code> (the full catalog URL). Use the actual address in that row, not a guessed port. If startup returns a <code>port</code> error, choose a free port or use <code>--port 0</code>. The listener binds only to <code>127.0.0.1</code>. Use that exact host and port, even when <code>localhost</code> resolves to the same address. Stop the server with Ctrl+C when finished.</p>
+<p>Set <code>$api</code> in the client terminal to the startup row's entire <code>address</code>, including the trailing slash. These PowerShell examples use <code>curl.exe</code> and ordinary public reads:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-silent</span> <span class="p">-</span><span class="n">-show</span><span class="n">-error</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">{api}commands</span><span class="s2">"</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-silent</span> <span class="p">-</span><span class="n">-show</span><span class="n">-error</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">{api}list?world=catchment</span><span class="s2">"</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-silent</span> <span class="p">-</span><span class="n">-show</span><span class="n">-error</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">{api}show?world=catchment&amp;history=main&amp;at=3</span><span class="s2">"</span>
+</code></pre>
+<p>Expect <code>commands</code>, <code>catalog</code>, then a verified <code>view</code> row if the first-run history reaches step 3. For reads use query parameters and one value per key. URL-encode values when needed. The read routes are <code>GET /v1/list</code>, <code>GET /v1/show</code> and <code>GET /v1/compare</code>; HTTP accepts canonical names, not CLI aliases. Use <code>GET /v1/commands</code> for the shared field names and types. Unlike CLI help, it does not list local-only workflows such as <code>fork-rules</code>, <code>verify-rules</code>, or the <code>open --bundle</code> receipt selectors. Ordinary non-browser reads need no <code>Origin</code>; if the startup catalog receipt provides <code>headers</code> for selected volumes, use those for the indicated catalog request. The headless service does not serve an interface at <code>/</code>. Starting the listener or reading its command table does not test native journal ownership. Use Windows or non-Android Linux on a compatible local filesystem for the history operations below.</p>
+<h2 id="write-with-a-fresh-token">Write with a fresh token</h2>
+<p>Set the origin by removing the final <code>/v1/</code> from the same address. This same origin works with the default configuration and keeps the example independent of an alternate browser origin.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$localOrigin</span> <span class="p">=</span> <span class="nv">$api</span><span class="p">.</span><span class="n">Substring</span><span class="p">(</span><span class="n">0</span><span class="p">,</span> <span class="nv">$api</span><span class="p">.</span><span class="n">Length</span> <span class="p">-</span> <span class="s1">'/v1/'</span><span class="p">.</span><span class="n">Length</span><span class="p">)</span>
+<span class="nv">$tokenLine</span> <span class="p">=</span> <span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-silent</span> <span class="p">-</span><span class="n">-show</span><span class="n">-error</span> <span class="p">-</span><span class="n">-fail</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">{api}token</span><span class="s2">"</span> <span class="n">-H</span> <span class="s2">"</span><span class="s2">Origin: </span><span class="s2">$</span><span class="s2">localOrigin</span><span class="s2">"</span> <span class="n">-H</span> <span class="s1">'X-Origin-Client: 1'</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Token request failed.'</span> <span class="p">}</span>
+<span class="nv">$tokenRow</span> <span class="p">=</span> <span class="nv">$tokenLine</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">-not</span> <span class="nv">$tokenRow</span><span class="p">.</span><span class="n">ok</span> <span class="o">-or</span> <span class="nv">$tokenRow</span><span class="p">.</span><span class="nb">type </span><span class="o">-ne</span> <span class="s1">'token'</span> <span class="o">-or</span> <span class="o">-not</span> <span class="nv">$tokenRow</span><span class="p">.</span><span class="n">token</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'No token received.'</span> <span class="p">}</span>
+
+<span class="nv">$body</span> <span class="p">=</span> <span class="p">@</span><span class="p">{</span> <span class="n">world</span> <span class="p">=</span> <span class="s1">'catchment'</span><span class="p">;</span> <span class="nb">history </span><span class="p">=</span> <span class="s1">'api-example'</span><span class="p">;</span> <span class="n">to</span> <span class="p">=</span> <span class="n">7</span> <span class="p">}</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Compress</span>
+<span class="nv">$body</span> <span class="p">|</span> <span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-silent</span> <span class="p">-</span><span class="n">-show</span><span class="n">-error</span> <span class="p">-</span><span class="n">-no</span><span class="n">-buffer</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">{api}run</span><span class="s2">"</span> <span class="n">-H</span> <span class="s2">"</span><span class="s2">Origin: </span><span class="s2">$</span><span class="s2">localOrigin</span><span class="s2">"</span> <span class="n">-H</span> <span class="s1">'Content-Type: application/json'</span> <span class="n">-H</span> <span class="s2">"</span><span class="s2">X-Origin-Token: </span><span class="p">$(</span><span class="nv">$tokenRow</span><span class="p">.</span><span class="n">token</span><span class="p">)</span><span class="s2">"</span> <span class="p">-</span><span class="n">-data</span><span class="n">-binary</span> <span class="s1">'@-'</span>
+</code></pre>
+<p>Choose a new history name for the write. The JSON object goes in the POST body with <code>Content-Type: application/json</code>, not in the query. The size limit is 64 KiB. Send no duplicate keys in the request or its direct object arguments, unknown fields, or <code>null</code> arguments. A token expires after one minute and is consumed before body validation, so request a new one even after correcting an invalid body. Do not record tokens as evidence.</p>
+<p>For a fresh <code>api-example</code>, expect seven <code>step</code> rows followed by <code>end</code> with <code>step: 7</code> and <code>reason: &quot;reached&quot;</code>. Verify the persisted head:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-silent</span> <span class="p">-</span><span class="n">-show</span><span class="n">-error</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">{api}show?world=catchment&amp;history=api-example</span><span class="s2">"</span>
+</code></pre>
+<p><code>POST /v1/stop</code> and <code>POST /v1/fork</code> use the same request pattern with new tokens and their own arguments. The shared <code>POST /v1/connect</code> is reserved and does not connect or bill. The API does not accept <code>--root</code> in a request; the server uses the library it was started with. See <a href="cli.html">World CLI</a> for the shared operation semantics. HTTP uses <code>seen_parent</code>, <code>source_digest</code>, <code>replace_input</code>, and <code>borrow_actions</code> as body keys, not the CLI spellings.</p>
+<h2 id="read-the-whole-ndjson-response">Read the whole NDJSON response</h2>
+<p>Each line is a JSON object. Do not parse it as a JSON array. A rejection before any row can set an HTTP status; after output starts, the stream can still contain an <code>error</code> row under HTTP 200. A network failure, an <code>error</code> after a <code>step</code>, or a missing terminal row means check the committed history before another write. Do not replay a mutation just because the connection closed.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Result, Response">
+<table>
+<thead>
+<tr>
+<th scope="col">Result</th>
+<th scope="col">Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>403</code> with <code>denied</code></td>
+<td>Check the exact host, <code>Origin</code>, and token; this is not a refusal by the world. For a known token failure on the ordinary shared commands, obtain a fresh token.</td>
+</tr>
+<tr>
+<td><code>400</code> before streaming</td>
+<td>Inspect the <code>error</code> row. Check the query encoding or body types, then the world and step range. The generic command handler also uses 400 for application errors before the first row.</td>
+</tr>
+<tr>
+<td><code>404</code> or <code>405</code></td>
+<td>Check the route name, method and service mode. Do not use a CLI alias as a path.</td>
+</tr>
+<tr>
+<td><code>429</code> on token acquisition</td>
+<td>Wait for unused tokens to expire rather than requesting them in a loop.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>--origin</code> optionally permits an alternate local page origin (http or https, <code>localhost</code> or <code>127.0.0.1</code>, no path); it does not change the bind address. It does not grant access to the selected local books. A shared-work session or a carried-bundle view has its own scope: do not treat its catalog or startup URL as a general-purpose write API. The <a href="cli.html#issue-or-match-a-native-bundle-receipt">native bundle receipt check</a> returns a digest and exits without listening; there is no HTTP form of that check or of local rule-pair replay. Follow its emitted URL and headers and keep ordinary world writes on the <code>serve</code> instance you started for that library.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="cli.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">World CLI</span></a>
+<a class="docs-next" rel="next" href="bridge-and-abi.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Bridge and ABI boundaries</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

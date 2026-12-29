@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose the Go package that supplies the rule, check, or history operation you need without installing the world executable.">
+  <title>Use native Go world packs · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="worldpacks.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="worldpacks.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="commands.html">Choose a source command</a></li>
+<li><a href="worlds.html">Explore installed worlds</a></li>
+<li><a href="worldpacks.html" aria-current="page">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#choose-a-layer-before-importing">Choose a layer before importing</a></li>
+<li class="docs-toc-depth-2"><a href="#describe-and-test-a-deterministic-world">Describe and test a deterministic world</a></li>
+<li class="docs-toc-depth-2"><a href="#run-a-sensory-trial-without-the-cli">Run a sensory trial without the CLI</a></li>
+<li class="docs-toc-depth-2"><a href="#reuse-an-authored-rule-or-a-review-operation">Reuse an authored rule or a review operation</a></li>
+<li class="docs-toc-depth-2"><a href="#prepare-exact-realm-additions-for-a-fresh-run">Prepare exact Realm additions for a fresh run</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Reference</li><li aria-current="page">Use native Go world packs</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="use-native-go-world-packs">Use native Go world packs</h1>
+<p>Choose the Go package that supplies the rule, check, or history operation you need without installing the world executable.</p>
+<h2 id="choose-a-layer-before-importing">Choose a layer before importing</h2>
+<p>A compiled catalogue entry, a Go world implementation, and a sealed Realm declaration are different things:</p>
+<ul>
+<li>The <a href="worlds.html">installed catalogue</a> routes an executable's CLI and loopback requests to trusted Go adapters in <code>cmd/origin-world/packs/</code>. A directory or exported function under <code>worldpack/</code> does not create a catalogue entry.</li>
+<li>A Go pack is source you may use in your own program. Start from <a href="../libraries/use-go.html">Use ORIGIN from Go</a> with a complete, matching source copy and the dependencies your imports need. The module path <code>github.com/origin-realm/origin</code> is an import identifier. Neither the binary nor a catalogue entry is a standalone SDK or a downloadable dependency promise. The keeper-file helper under <code>worldpack/bellquay/internal/</code> is internal to Bellquay; use the exported pack operations instead.</li>
+<li>A <code>world.json</code> declaration adds display and control metadata to a trusted Go adapter; it does not implement its law. An <code>aion.json</code> is a sealed Realm declaration for a host with matching contracts. <a href="../rules/prepare-a-worldpack.html">Check an Aion declaration</a> before selecting a host; adding a JSON file beside the binary does not install a world.</li>
+</ul>
+<h2 id="describe-and-test-a-deterministic-world">Describe and test a deterministic world</h2>
+<p>The packages below use the import prefix <code>github.com/origin-realm/origin/</code>.</p>
+<ul>
+<li><strong><code>worldpack/pack</code></strong> defines <code>World</code>, <code>Control</code> and <code>Metric</code>. Supply <code>Initial</code>, <code>Advance(step, previous, input)</code>, <code>Change(at, previous, change)</code> and <code>View</code>. State is UTF-8 JSON; the last two byte slices passed to a rule are the previous state and its input or change object. <code>LoadDeclaration(dir, base)</code> or <code>LoadInlineDeclaration(raw, base)</code> validates and overlays metadata onto the Go implementation. A control with <code>AtStart</code> can change only on a step-zero fork; use <code>AllowsFork</code> and <code>AllowsInput</code> at your request boundary. Validate in the rule too: a replay uses the deterministic callbacks, not that request boundary. Do not ask a live provider or read changing files from a replay callback. For the smallest end-to-end author loop, use <a href="../rules/build-a-go-world.html">Build a local Go world</a>.</li>
+<li><strong><code>worldpack/timeline</code></strong> writes and re-executes native whole-step journals. For an ordinary adapter, pass <code>w.Rule()</code> to <code>timeline.Run(dir, rule, until)</code> to create or advance and to <code>timeline.Verify(dir, rule)</code> to read; <code>until</code> is an absolute step. <code>timeline.Branch(src, dst, rule, at, change)</code> takes a fresh child path and an explicit cut. A returned <code>History</code> has <code>States</code> indexed from genesis at zero, <code>Events</code>, and a verified prefix <code>Digest</code>. Use the adapter's <code>View</code> for public values rather than publishing internal state buffers. Keep the matching rule source and any fixed inputs with the history. This API does not reconstruct provider replies or automatically choose a legacy reader. See <a href="../histories/migrate-and-replay.html">Journal formats and migration</a> if the format or rule is unknown.</li>
+<li><strong><code>worldpack/exam</code></strong> supplies a bounded authoring check, not a deployment gate. Call <code>exam.World(dir, w, exam.Walk)</code> with an empty scratch directory and a trusted <code>pack.World</code> with at least two steps. It writes separate trial journals, compares uninterrupted and resumed runs, checks declared observables and conservation, and tries admitted edits without changing the original trial. <code>Walk</code> is 20 and <code>Short</code> is 4; the walk stops at the world's limit if sooner. In a separate source check, <code>exam.Swallowed(ctx, packageDir, env, skip...)</code> uses <code>go list</code> and type-checks to flag certain discarded errors. Retain the diagnostic and fix the rule; neither check proves later steps, every failure path, or scientific validity.</li>
+</ul>
+<h2 id="run-a-sensory-trial-without-the-cli">Run a sensory trial without the CLI</h2>
+<p>The installed <code>sensory</code> world fixes the habitat and exposes two policies. The Go pack lets you choose a scenario, receptor condition, motor and adaptation settings, and seed. In the module you set up in <a href="../libraries/use-go.html">Use ORIGIN from Go</a>, put this in <code>main.go</code> and run <code>go run -mod=readonly .</code> with the same dependency settings. It requires no provider account or input data pack.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"context"</span><span class="w">
+</span><span class="w">    </span><span class="s">"fmt"</span><span class="w">
+</span><span class="w">    </span><span class="s">"log"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="s">"github.com/origin-realm/origin/worldpack/sensory"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">config</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sensory</span><span class="p">.</span><span class="nx">NewConfig</span><span class="p">(</span><span class="w">
+</span><span class="w">        </span><span class="nx">sensory</span><span class="p">.</span><span class="nx">ScenarioShifting</span><span class="p">,</span><span class="w"> </span><span class="nx">sensory</span><span class="p">.</span><span class="nx">PolicyAdaptive</span><span class="p">,</span><span class="w">
+</span><span class="w">        </span><span class="nx">sensory</span><span class="p">.</span><span class="nx">SensorIntact</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">sensory</span><span class="p">.</span><span class="nx">DefaultEntropySeed</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">execution</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sensory</span><span class="p">.</span><span class="nx">PlanFor</span><span class="p">(</span><span class="nx">config</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">trial</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sensory</span><span class="p">.</span><span class="nx">SimulatePrefix</span><span class="p">(</span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">(</span><span class="p">)</span><span class="p">,</span><span class="w"> </span><span class="nx">execution</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Printf</span><span class="p">(</span><span class="s">"receipts=%d actions=%v\n"</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nx">trial</span><span class="p">.</span><span class="nx">Receipts</span><span class="p">)</span><span class="p">,</span><span class="w"> </span><span class="nx">trial</span><span class="p">.</span><span class="nx">Actions</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>Expect three receipts and three action IDs, not a directory you can reopen as an installed history. <code>Trial.State</code> and <code>Trial.Summary</code> keep displacement, substrate uptake, energy and survival separate. For a controlled variant, change one config input for a fresh run, or supply a deliberate <code>Field</code> to <code>PlanWithField</code> and retain that field with the comparison. Treat <code>NewConfig</code> or planning errors as invalid setup, not a performance result. The habitats are authored scenarios, not measured biology. Use the <a href="../tools/hosts.html">standalone Cell host</a> when you need its persistent run and verify commands.</p>
+<h2 id="reuse-an-authored-rule-or-a-review-operation">Reuse an authored rule or a review operation</h2>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Job, Go entry point and boundary">
+<table>
+<thead>
+<tr>
+<th scope="col">Job</th>
+<th scope="col">Go entry point and boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drive the Catchment comparison from Go</td>
+<td>In <code>worldpack/catchment</code>, call <code>NewExperimentConfig(profile, policy)</code>, then <code>StartExperiment(config)</code>; <code>Advance(ctx, step, nil)</code> returns a receipt for the resident's ordinary decision. A non-nil <code>*Intervention</code> is an external choice and can produce a separate intervention witness. This is not the standalone host's configurable rain schedule or a CLI history store.</td>
+</tr>
+<tr>
+<td>Read Bellquay's public duty result</td>
+<td>In <code>worldpack/bellquay</code>, call <code>Preview(choices)</code> with ordered choice IDs (such as <code>ren-claim-low</code>). It returns a public <code>Notice</code>; it does not open a keeper's saved seat. For private turns and exact head matching, use the <a href="../tools/private-shift.html">private-shift workflow</a>.</td>
+</tr>
+<tr>
+<td>Use Cistern or Tidewatch rules in another program</td>
+<td><code>worldpack/cistern</code> supplies <code>ChoiceOrder</code>, <code>PrayerFor</code> and <code>Adjust</code>; a real host still enforces admission and state bounds. <code>worldpack/tidewatch.Tide(previous)</code> and <code>Stage(previous, next)</code> are the small authored tide calculation, not the <code>tidewatch-operator</code> admission or phase workflow.</td>
+</tr>
+<tr>
+<td>Exercise a supervised admission and corrected memory</td>
+<td><code>worldpack/reservoir.Hosted()</code> supplies the authored hosted Realm and <code>Config()</code> supplies an offline admission fixture. Use those with <code>supervision.Open(directory, hosted, config)</code>, in <code>nous/resident/supervision</code>, and the deterministic <code>reservoir.Provider</code> through the supervisor. <code>CorrectAfterFirstPhase(host)</code> records the evidence-backed correction without rewriting the original episode. The sealed guest claim is admitted under the destination policy, not independent verification of a source history. This is not interchangeable with the installed Cistern or tide calculation. See <a href="../tools/world-operators.html">World operators</a> for the supervised command.</td>
+</tr>
+<tr>
+<td>Cite exact lines from an existing unified patch</td>
+<td><code>worldpack/patchreview.Parse(text)</code> reads declared old/new coordinates. For evidence, use <code>Verify(text, originals)</code> with a <code>map[Labels]Sources</code>: the exact old and new labels map to the independently acquired <code>Before</code> and <code>After</code> texts. Pass the full expected changed-file set; constructing it from the patch defeats omission checking. On success, inspect <code>Patch.Files</code>, <code>Hunks</code>, and <code>Lines</code> (<code>OldLine</code> or <code>NewLine</code> 0 means absent). Verification refuses a bad coordinate or a changed unshown gap; it never follows a patch path, applies a change or verifies authorship. Displayed edit rows are not a byte check of LF versus CRLF.</td>
+</tr>
+<tr>
+<td>Read a work ledger</td>
+<td><code>worldpack/oh.NewLedger(dir, checks...)</code> and <code>Ledger.Replay()</code> read the matching Oh record; <code>worldpack/oh/rules</code> defines its deterministic bookkeeping. <code>worldpack/oh/resident</code> adds stores such as <code>FileKeptMaterial</code> and <code>ReadKeptMaterial</code>; <code>worldpack/oh/resident/countercheck</code> checks named bounded reports, not general-purpose submissions. Keep the correct volume and check registry. Use <a href="../tools/oh.html">Oh</a> instead when you need the operator's seat, claim, review or portable-bundle workflow.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="prepare-exact-realm-additions-for-a-fresh-run">Prepare exact Realm additions for a fresh run</h2>
+<p>Use <code>worldpack/realm</code> if you already have a base Realm, a complete package closure, and the expected identities obtained separately. It does not resolve a package name over the network.</p>
+<ol>
+<li>Call <code>realm.Capture</code> with a <code>CaptureInput</code> containing the base <code>PinnedBytes{Bytes, SHA256}</code> and each <code>PackageInput{Statement, ExpectedID}</code>. Preserve the original bytes and acquire the pins independently rather than reading them from the statement you are checking.</li>
+<li>Call <code>realm.Resolve(captured, want, host)</code> with <code>Expectations{RootPackage, Realm}</code> and your <code>*kernel.Host</code>, whose bindings must admit the base and the result. The <code>origin-realm-additions/1</code> format permits new components, archetypes and initial entities. It does not replace laws, drivers or existing declarations. Save <code>CanonicalReceipt()</code> and its seal alongside the admitted <code>Scripture()</code>; the receipt is provenance, not runtime authority.</li>
+<li>To launch, call <code>resolved.BeginFresh</code> with a <code>FreshRequest</code> naming an absent <code>Directory</code>, exact <code>Run</code> and declared <code>Resident</code>, and the independently pinned <code>ExpectedExecutable</code> digest. Close the returned <code>FreshRun</code> when done; it owns a live journal. Preserve the carrier and the launch receipt. <code>ValidateCarrier</code> takes a separately supplied <code>CarrierExpectation</code>; it is a validation check, not an in-place update to a running history.</li>
+</ol>
+<p>An identity mismatch calls for finding the matching package or host, not editing a receipt or redirecting the request to an existing save. This path neither changes the compiled catalogue nor installs a plug-in.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="worlds.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Explore installed worlds</span></a>
+<a class="docs-next" rel="next" href="../integration/receive-a-log.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Receive a log in another program</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

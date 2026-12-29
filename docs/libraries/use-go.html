@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a program in your own Go module against a source copy, then choose an API that fits the job without installing the world command.">
+  <title>Use ORIGIN from Go · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="use-go.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="use-go.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="use-go.html" aria-current="page">Use ORIGIN from Go</a></li>
+<li><a href="exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="archive-records.html">Archive and inspect records</a></li>
+<li><a href="recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#start-from-an-origin-source-root">Start from an ORIGIN source root</a></li>
+<li class="docs-toc-depth-2"><a href="#check-the-offline-boundary">Check the offline boundary</a></li>
+<li class="docs-toc-depth-2"><a href="#choose-the-boundary-you-want-to-keep">Choose the boundary you want to keep</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Go libraries</li><li aria-current="page">Use ORIGIN from Go</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="use-origin-from-go">Use ORIGIN from Go</h1>
+<p>Build a program in your own Go module against a source copy, then choose an API that fits the job without installing the world command.</p>
+<h2 id="start-from-an-origin-source-root">Start from an ORIGIN source root</h2>
+<p>Use an existing source checkout, an unpacked source delivery, or the <code>host/source</code> directory of an already verified Host source handoff. Select the directory containing both <code>go.mod</code> and folders such as <code>chronos</code> and <code>seshat</code>. The module declaration is <code>github.com/origin-realm/origin</code>, with <code>go 1.23</code>. The path is an import identifier, not a promise that Go can download it. A binary-only installation is not a Go module.</p>
+<p>Install Go 1.23 or newer for your platform before working offline. Make a new directory for your project next to the source directory. In the following example the source directory is named <code>origin</code>; change the replacement if yours is elsewhere. Keep your project's files out of the source copy.</p>
+<p>In your project create <code>go.mod</code>:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="nx">module</span><span class="w"> </span><span class="nx">example</span><span class="p">.</span><span class="nx">invalid</span><span class="o">/</span><span class="nx">record</span><span class="o">-</span><span class="nx">tools</span><span class="w">
+</span><span class="w">
+</span><span class="k">go</span><span class="w"> </span><span class="mf">1.23</span><span class="w">
+</span><span class="w">
+</span><span class="nx">require</span><span class="w"> </span><span class="nx">github</span><span class="p">.</span><span class="nx">com</span><span class="o">/</span><span class="nx">origin</span><span class="o">-</span><span class="nx">realm</span><span class="o">/</span><span class="nx">origin</span><span class="w"> </span><span class="nx">v0</span><span class="mf">.0</span><span class="mf">.0</span><span class="w">
+</span><span class="w">
+</span><span class="nx">replace</span><span class="w"> </span><span class="nx">github</span><span class="p">.</span><span class="nx">com</span><span class="o">/</span><span class="nx">origin</span><span class="o">-</span><span class="nx">realm</span><span class="o">/</span><span class="nx">origin</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="p">.</span><span class="p">.</span><span class="o">/</span><span class="nx">origin</span><span class="w">
+</span></code></pre>
+<p>The placeholder version <code>v0.0.0</code> is not downloaded with this replacement. Pin or retain the actual source revision or verified source artifact separately: the replacement itself does not identify its contents.</p>
+<p>Choose the <a href="archive-records.html">closed-log example</a> to build something that takes your own file, or put this smaller import check in <code>main.go</code>:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"fmt"</span><span class="w">
+</span><span class="w">    </span><span class="s">"math"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="s">"github.com/origin-realm/origin/seshat/nearest"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="kt">float64</span><span class="p">{</span><span class="o">-</span><span class="mf">0.125</span><span class="p">,</span><span class="w"> </span><span class="mf">0.125</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">}</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Printf</span><span class="p">(</span><span class="s">"%016x %016x\n"</span><span class="p">,</span><span class="w"> </span><span class="nx">math</span><span class="p">.</span><span class="nx">Float64bits</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="p">,</span><span class="w"> </span><span class="nx">math</span><span class="p">.</span><span class="nx">Float64bits</span><span class="p">(</span><span class="nx">nearest</span><span class="p">.</span><span class="nx">Log1p</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>Run from your project directory, choosing one shell.</p>
+<p>PowerShell:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$env:GOWORK</span> <span class="p">=</span> <span class="s1">'off'</span>
+<span class="nv">$env:GOTOOLCHAIN</span> <span class="p">=</span> <span class="s1">'local'</span>
+<span class="nv">$env:GOPROXY</span> <span class="p">=</span> <span class="s1">'off'</span>
+<span class="n">go</span> <span class="n">run</span> <span class="n">-mod</span><span class="p">=</span><span class="n">readonly</span> <span class="p">.</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Go import check failed'</span> <span class="p">}</span>
+</code></pre>
+<p>Bash:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="nv">GOWORK</span><span class="o">=</span>off<span class="w"> </span><span class="nv">GOTOOLCHAIN</span><span class="o">=</span><span class="nb">local</span><span class="w"> </span><span class="nv">GOPROXY</span><span class="o">=</span>off<span class="w"> </span>go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>.<span class="w">
+</span></code></pre>
+<p>Compare the words, not the rendering of a decimal. These are the three input/result pairs for this check:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-text">bfc0000000000000 bfc1178e8227e47c
+3fc0000000000000 3fbe27076e2af2e6
+3fe0000000000000 3fd9f323ecbf984c
+</code></pre>
+<h2 id="check-the-offline-boundary">Check the offline boundary</h2>
+<ul>
+<li><code>GOWORK=off</code> avoids a surrounding workspace selecting different modules. <code>GOTOOLCHAIN=local</code> uses the installed Go toolchain. <code>GOPROXY=off</code> prevents resolving missing modules through a proxy, and <code>-mod=readonly</code> keeps this a check of the existing module configuration.</li>
+<li>Verify your own source replacement by running the import check above and the closed-log program with the same offline settings. For an isolated check, point <code>GOMODCACHE</code> at a new empty absolute directory before running each program. Compare the three binary64 word pairs above and check that decompressing your archive reproduces the original log bytes. These examples need no model credentials, world data bundle, ORIGIN command, or scientific reference corpus. Go builds the imported graph, not every package in the source tree.</li>
+<li>The root module also declares <code>go.starlark.net</code> and <code>golang.org/x/sys</code>. Other packages and operations such as <code>go mod tidy</code> or testing the entire source tree can need additional files or modules. Before taking another import offline, prepare its actual build graph, toolchain, platform and any required embedded files; test it with the intended configuration. If a dependency is missing, use an already provisioned module cache or a supplied local Go module proxy with its supplied checksums. Do not expect a local ORIGIN replacement to supply unrelated modules.</li>
+<li>To use a supplied local module proxy <em>instead of</em> a source replacement, use its exact supplied module version and checksum information, omit the replacement, and point <code>GOPROXY</code> at that local file proxy with no network fallback. This is a different distribution method; without those supplied files, stick to the source-copy route above.</li>
+</ul>
+<p>If Go says the replacement is missing, check the module file relative to your own <code>go.mod</code>, not the console's working directory before you entered the project. If it cannot find a package or dependency, check that your source contains it, that it is not under <code>internal</code>, and that the package's target-specific build requirements are met. Use <code>go list -mod=readonly -deps .</code> under the same environment to inspect the graph after you have selected an import.</p>
+<h2 id="choose-the-boundary-you-want-to-keep">Choose the boundary you want to keep</h2>
+<ul>
+<li><a href="exact-numbers.html">Exact numbers</a>: import the numerical package, not a world, for sensitive binary64 operations or integer accounting with carry.</li>
+<li><a href="archive-records.html">Archive records</a>: carry closed log bytes in gzip. Use native inspection only when the input really is a supported ORIGIN journal.</li>
+<li><a href="bounded-experiments.html">Check a bounded experiment</a>: check a counter-machine certificate, examine exact discrete measurements, or analyze aligned traces. These are task-specific source tools, not interchangeable solvers.</li>
+<li><a href="recall-and-policy.html">Learn from witnessed outcomes</a>: compare judgments over your own boolean encounter history without a model, or learn where model selection and world execution separate.</li>
+<li><a href="runtime-and-host.html">Drive a Go host</a> and <a href="inspect-managed-work.html">inspect managed work</a>: use these when you own the integration and can match its world rules, identities and recorded state.</li>
+</ul>
+<p>An importable path is not a compatibility guarantee. Pin source and verify the API, format and behavior that your program depends on. When redistributing source, preserve <code>LICENSE</code> and <code>NOTICE.md</code>, including the applicable CORE-MATH license at <code>seshat/nearest/internal/crmath/LICENSE</code> if you redistribute that code.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="../worlds/model-boundaries.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Interpret a model check</span></a>
+<a class="docs-next" rel="next" href="exact-numbers.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Keep exact numbers across a boundary</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

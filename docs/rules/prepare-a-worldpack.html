@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check a Cistern declaration against your intended host, show why a missing binding is refused, then run and verify the world with the real host.">
+  <title>Check and run an Aion declaration · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="prepare-a-worldpack.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="prepare-a-worldpack.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="choose.html">Choose how to change a world</a></li>
+<li><a href="edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="prepare-a-worldpack.html" aria-current="page">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#know-what-the-three-files-mean">Know what the three files mean</a></li>
+<li class="docs-toc-depth-2"><a href="#author-a-fresh-declaration-and-roster">Author a fresh declaration and roster</a></li>
+<li class="docs-toc-depth-2"><a href="#refuse-a-host-offer-that-is-missing-a-law">Refuse a host offer that is missing a law</a></li>
+<li class="docs-toc-depth-2"><a href="#run-with-the-actual-cistern-host">Run with the actual Cistern host</a></li>
+<li class="docs-toc-depth-2"><a href="#connect-the-right-layer-in-your-own-go-project">Connect the right layer in your own Go project</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>World design</li><li aria-current="page">Check and run an Aion declaration</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="check-and-run-an-aion-declaration">Check and run an Aion declaration</h1>
+<p>Check a Cistern declaration against your intended host, show why a missing binding is refused, then run and verify the world with the real host.</p>
+<h2 id="know-what-the-three-files-mean">Know what the three files mean</h2>
+<ul>
+<li><code>aion.json</code> is a sealed Genesis Realm declaration. It defines the initial world and names the contracts its laws need. It does not contain the implementation of those laws.</li>
+<li><code>host-roster.json</code> is the host operator's written offer, not the host itself. The Cistern authoring command writes a sample of both sides. For someone else's deployment, obtain the roster independently from the intended host operator.</li>
+<li><code>world.json</code> in a local Go author directory or a built-in <code>origin-world</code> pack declares that world's controls, quantities and other presentation metadata. It is not an Aion file, and a catalogue entry is not required to run a standalone Cistern.</li>
+</ul>
+<h2 id="author-a-fresh-declaration-and-roster">Author a fresh declaration and roster</h2>
+<p>Use PowerShell 7, Go 1.23 or later (reference toolchain 1.26.7), and the root of a complete ORIGIN source tree on Windows or Linux. Build both commands from the same source. This exercise needs no provider, network service, or account.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$lab</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="p">(</span><span class="no">[IO.Path]</span><span class="p">:</span><span class="p">:</span><span class="n">GetTempPath</span><span class="p">(</span><span class="p">)</span><span class="p">)</span> <span class="p">(</span><span class="s1">'origin-aion-'</span> <span class="p">+</span> <span class="no">[guid]</span><span class="p">:</span><span class="p">:</span><span class="n">NewGuid</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="s1">'N'</span><span class="p">)</span><span class="p">)</span>
+<span class="nv">$null</span> <span class="p">=</span> <span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$lab</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="nv">$suffix</span> <span class="p">=</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$IsWindows</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'.exe'</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">''</span> <span class="p">}</span>
+<span class="nv">$cistern</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$lab</span> <span class="s2">"</span><span class="s2">cistern</span><span class="s2">$</span><span class="s2">suffix</span><span class="s2">"</span>
+<span class="nv">$checker</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$lab</span> <span class="s2">"</span><span class="s2">sanctify-aion</span><span class="s2">$</span><span class="s2">suffix</span><span class="s2">"</span>
+<span class="nv">$trial</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$lab</span> <span class="s1">'authored'</span>
+
+<span class="n">go</span> <span class="n">build</span> <span class="n">-p</span><span class="p">=</span><span class="n">1</span> <span class="n">-mod</span><span class="p">=</span><span class="n">readonly</span> <span class="n">-o</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">cistern</span><span class="s2">"</span> <span class="p">.</span><span class="p">/</span><span class="n">hosts</span><span class="p">/</span><span class="n">cistern</span><span class="p">/</span><span class="n">cmd</span><span class="p">/</span><span class="n">cistern</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Cistern build failed'</span> <span class="p">}</span>
+<span class="n">go</span> <span class="n">build</span> <span class="n">-p</span><span class="p">=</span><span class="n">1</span> <span class="n">-mod</span><span class="p">=</span><span class="n">readonly</span> <span class="n">-o</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">checker</span><span class="s2">"</span> <span class="p">.</span><span class="p">/</span><span class="n">cmd</span><span class="p">/</span><span class="n">sanctify</span><span class="n">-aion</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Declaration checker build failed'</span> <span class="p">}</span>
+
+<span class="p">&amp;</span> <span class="nv">$cistern</span> <span class="n">author</span> <span class="n">-out</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">trial</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Cistern author failed'</span> <span class="p">}</span>
+<span class="nv">$aion</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$trial</span> <span class="s1">'aion.json'</span>
+<span class="nv">$roster</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$trial</span> <span class="s1">'host-roster.json'</span>
+</code></pre>
+<p>Expect two <code>wrote</code> lines. At this point there is no world journal. If authoring fails, preserve any partial output and use a fresh directory after correcting the error.</p>
+<h2 id="refuse-a-host-offer-that-is-missing-a-law">Refuse a host offer that is missing a law</h2>
+<p>Run the checker with the intended roster. Then remove only <code>cistern/wait-v1</code> from a working copy of the offer and check exactly the same declaration again.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$checker</span> <span class="n">-roster</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">roster</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">aion</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'The matching roster was refused'</span> <span class="p">}</span>
+
+<span class="nv">$changedRoster</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$lab</span> <span class="s1">'host-roster-missing-wait.json'</span>
+<span class="nv">$offer</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-LiteralPath</span> <span class="nv">$roster</span> <span class="n">-Raw</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$bindings</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="nv">$offer</span><span class="p">.</span><span class="n">bindings</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">implementation</span> <span class="o">-cne</span> <span class="s1">'cistern/wait-v1'</span> <span class="p">}</span><span class="p">)</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$bindings</span><span class="p">.</span><span class="n">Count</span> <span class="o">-ne</span> <span class="p">(</span><span class="nv">$offer</span><span class="p">.</span><span class="n">bindings</span><span class="p">.</span><span class="n">Count</span> <span class="p">-</span> <span class="n">1</span><span class="p">)</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Expected one matching wait binding'</span> <span class="p">}</span>
+<span class="nv">$offer</span><span class="p">.</span><span class="n">bindings</span> <span class="p">=</span> <span class="nv">$bindings</span>
+<span class="nv">$offer</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">20</span> <span class="p">|</span> <span class="nb">Set-Content</span> <span class="n">-LiteralPath</span> <span class="nv">$changedRoster</span> <span class="n">-Encoding</span> <span class="n">utf8NoBOM</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="p">&amp;</span> <span class="p">{</span>
+    <span class="nv">$PSNativeCommandUseErrorActionPreference</span> <span class="p">=</span> <span class="nv">$false</span>
+    <span class="p">&amp;</span> <span class="nv">$checker</span> <span class="n">-roster</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">changedRoster</span><span class="s2">"</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">aion</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">1</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Expected a declaration refusal'</span> <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Result, What it means">
+<table>
+<thead>
+<tr>
+<th scope="col">Result</th>
+<th scope="col">What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exit 0, <code>1 admitted, 0 refused</code>, four laws in dependency order</td>
+<td>The declaration matches the supplied written offer.</td>
+</tr>
+<tr>
+<td>Exit 1, <code>0 admitted, 1 refused</code>, with <code>cistern/wait-v1</code> and <code>law.cistern.wait</code> in the diagnostic</td>
+<td>The edited offer is usable but does not supply the named law.</td>
+</tr>
+<tr>
+<td>Exit 2</td>
+<td>The checker could not use the command arguments, input paths, or roster. This is not a ruling about the declaration.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Supplying <code>-roster</code> replaces the bundled roster; an absent explicit path is an error, not a fallback. With no flag, the bundled roster does not supply this Cistern's contracts. When a real declaration is refused, check the law, binding, version and declared read/write contract against the host operator's offering. Do not edit a seal to force admission.</p>
+<p>The checker calls <code>genesis.SummonRealmFile</code> under the supplied registry. It checks the declaration and contract correspondence, not executable behavior, journal continuity, or who authored the roster. The roster formats <code>origin-host-roster/1</code> and <code>origin-host-roster/2</code> do not supply executable value readers. A Go host that needs those supplies real readers to <code>genesis.SummonRealmFileWithValues</code>; see <code>hosts/hosted-values/world.go</code>.</p>
+<h2 id="run-with-the-actual-cistern-host">Run with the actual Cistern host</h2>
+<p>Keep the original declaration and run the built host, not the checker. The host supplies compiled Cistern bindings; it does not accept the edited roster from the experiment. Use the built-in scripted choices so this exercise never contacts a provider.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$journal</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$trial</span> <span class="s1">'world.jsonl'</span>
+<span class="nv">$attempts</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$trial</span> <span class="s1">'attempts'</span>
+<span class="nv">$run</span> <span class="p">=</span> <span class="p">@</span><span class="p">(</span><span class="s1">'-aion'</span><span class="p">,</span> <span class="nv">$aion</span><span class="p">,</span> <span class="s1">'-journal'</span><span class="p">,</span> <span class="nv">$journal</span><span class="p">,</span> <span class="s1">'-attempts'</span><span class="p">,</span> <span class="nv">$attempts</span><span class="p">)</span>
+
+<span class="p">&amp;</span> <span class="nv">$cistern</span> <span class="n">prepare</span> <span class="nv">@run</span> <span class="n">-provider</span> <span class="n">scripted</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Could not prepare the first decision'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$cistern</span> <span class="k">continue</span> <span class="nv">@run</span> <span class="n">-provider</span> <span class="n">scripted</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Could not finish the scripted run'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$cistern</span> <span class="n">verify</span> <span class="n">-aion</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">aion</span><span class="s2">"</span> <span class="n">-journal</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">journal</span><span class="s2">"</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'The saved journal did not verify'</span> <span class="p">}</span>
+<span class="p">&amp;</span> <span class="nv">$cistern</span> <span class="n">why</span> <span class="n">-aion</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">aion</span><span class="s2">"</span> <span class="n">-journal</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">journal</span><span class="s2">"</span> <span class="n">-event</span> <span class="n">prayer</span><span class="n">-cistern</span><span class="p">-</span><span class="n">004</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s1">'Could not read the recorded denial'</span> <span class="p">}</span>
+</code></pre>
+<p>The verifier should print <code>verified deeds=13</code>, <code>Level:6</code> and <code>provider_route=disabled</code>. The <code>why</code> record identifies the denied <code>overfill</code> with <code>reason_class: &quot;invariant-violation&quot;</code>, <code>law_id: &quot;law.cistern.overfill&quot;</code> and <code>state_unchanged: true</code>. Admission did not establish these results: the real host settled the actions and verification independently recalculated the recorded effects. Keep <code>aion.json</code>, <code>world.jsonl</code> and <code>attempts/</code> together to revisit a saved execution. Do not give these files to the CLI's installed <code>cistern</code> pack and expect it to mount them.</p>
+<h2 id="connect-the-right-layer-in-your-own-go-project">Connect the right layer in your own Go project</h2>
+<ul>
+<li>To change actual Cistern rules, start from <code>worldpack/cistern/world.go</code> and <code>worldpack/cistern/law.go</code>. The standalone adapter in <code>hosts/cistern/host.go</code> provides <code>HostRoster</code> and binds the rules in Go. Point a fresh host run at its matching declaration. A roster edit alone cannot change the outcome of a law.</li>
+<li>For trusted additions to an existing Realm, <code>worldpack/realm</code> is a Go library, not the catalogue or the Aion checker. <code>Capture</code> takes already obtained bytes and independently supplied identities; <code>Resolve</code> takes the captured closure, expectations, and a <code>*kernel.Host</code>. Its <code>origin-realm-additions/1</code> format allows new components, archetypes and initial entities against an exact base. It does not accept law replacement or alter a running history. A resolved package can <code>BeginFresh</code> in a new carrier; it is not an installer for an existing binary.</li>
+<li>To integrate a built-in world in a custom executable, maintainers provide a trusted Go package in <code>cmd/origin-world/packs/&lt;id&gt;/</code>. The ordinary adapter requires <code>New() pack.World</code>; <code>worldpack/pack.World</code> includes Go callbacks as well as declarations. To develop without rebuilding the catalogue, use <a href="build-a-go-world.html">a local Go author directory</a>.</li>
+</ul>
+<p>For catalogue maintainers only, the source-only registry tool in <code>cmd/origin-world/packs/internal/installgen/cmd/install</code> has three modes: omitting the mode flag checks the active registry, <code>-out</code> renders a new candidate, and <code>-verify</code> checks a reviewed candidate without adopting it. From the source root, render to a fresh absolute <code>.go</code> path in an existing scratch directory outside the checkout. Review the diff, then use <code>-verify</code> with the same path instead of <code>-out</code>:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-text">go -C cmd/origin-world run -mod=readonly -buildvcs=false ./packs/internal/installgen/cmd/install -root ./packs -verify /absolute/scratch/installed-candidate.go
+</code></pre>
+<p><code>Registry candidate verified; installed.go unchanged.</code> means the candidate matched the pack layout and markers, and <code>./packs</code> built with the checked bytes temporarily in place of <code>installed.go</code>. The verification build is offline and needs cached dependencies plus ordinary local cache and temporary directories outside the checkout. A mismatch calls for a fresh render and review; on a build failure, inspect the compiler diagnostic before adopting anything. The check does not run pack code, validate world IDs or replay, or load a plug-in into an existing executable.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="build-a-catchment-host.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Adapt a standalone Catchment host</span></a>
+<a class="docs-next" rel="next" href="../runtime/interfaces.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Runtime interfaces</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

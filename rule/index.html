@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Try a rule change in an order queue. Compare the results from the same starting state and take both Starlark files with you.">
+  <title>Rule workbench — ORIGIN</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="rule.css">
+  <script src="../site.js" defer></script>
+  <script src="rule-glass/origin-preview.js" defer></script>
+  <script src="source.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="archive.js" defer></script>
+  <script src="rule.js" defer></script>
+  <script src="handoff.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" aria-current="page">Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" >Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="rule-page" tabindex="-1">
+    <header class="rule-intro">
+      <div>
+        <p class="rule-label">Local rule workbench</p>
+        <h1>Test a <em>rule change.</em></h1>
+      </div>
+      <p class="rule-lede">Start both versions with the same queue. Change how much can ship, then see when the results first differ.</p>
+    </header>
+
+    <div id="code">
+      <div id="unavailable" class="rule-notice">
+        <p>This workbench needs JavaScript, WebAssembly and a browser worker. If it is unavailable, <a href="../docs/index.html">see how to run ORIGIN locally</a>.</p>
+      </div>
+    </div>
+    <div id="experiment" hidden tabindex="-1">
+      <section id="queue-editor" aria-labelledby="queue-title">
+        <div class="rule-row">
+          <h2 id="queue-title">An order queue</h2>
+          <button type="button" id="use-code" class="inline">Edit the rule files <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></button>
+        </div>
+        <p class="rule-note">The queue starts empty. Orders that don’t ship carry over to the next shift.</p>
+        <div id="rule-handoff" hidden>
+          <p id="handoff-message" class="rule-notice" role="status"></p>
+        </div>
+        <div class="rule-ledger">
+          <div class="rule-measure">
+            <label for="arrivals">New orders</label>
+            <div class="rule-quantity">
+              <input type="number" inputmode="numeric" id="arrivals" value="4" min="0" max="9999" step="1" aria-describedby="arrival-unit">
+              <span id="arrival-unit">arrive per shift</span>
+            </div>
+          </div>
+          <div class="rule-measure rule-measure--original">
+            <label id="original-title" for="capacity">Original capacity</label>
+            <div class="rule-quantity">
+              <input type="number" inputmode="numeric" id="capacity" value="3" min="0" max="9999" step="1" aria-describedby="original-unit">
+              <span id="original-unit">can ship per shift</span>
+            </div>
+          </div>
+          <div class="rule-measure rule-measure--revised">
+            <label id="revision-title" for="revised-capacity">Revised capacity</label>
+            <div class="rule-quantity">
+              <input type="number" inputmode="numeric" id="revised-capacity" value="5" min="0" max="9999" step="1" aria-describedby="revised-unit">
+              <span id="revised-unit">can ship per shift</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="code-editor" hidden aria-labelledby="code-title">
+        <div class="rule-row">
+          <h2 id="code-title">Your two rules</h2>
+          <button type="button" id="use-queue" class="inline">Return to the order queue</button>
+        </div>
+        <p class="rule-note">Edit the queue’s rules or paste or open your own <code>task-v1</code> files. Use only rules you trust.</p>
+        <details class="rule-help">
+          <summary>What can a rule do?</summary>
+          <p>Each file starts with <code># origin-world: task-v1</code>. Define <code>advance(frame)</code> in Starlark. Return <code>state</code> to remember and <code>view</code> to compare. The runner uses the default <code>tick</code> action. It does not run Python or Go source.</p>
+          <p>To keep going, return <code>"actions": ["tick"]</code> and <code>"done": False</code>. To stop, return <code>"actions": []</code> and <code>"done": True</code>. A rule that says it has stopped but still offers actions will be rejected.</p>
+          <p>The original handles <code>initial</code> and runs to the chosen step. The revision first receives that state at <code>fork</code>. It can change the visible result there, before another <code>step</code>. Both versions get the same number of further steps unless one stops or fails.</p>
+          <p>Each file must be UTF-8 without a byte-order mark and at most 16,384 bytes. Unchanged files retain their exact line endings. Text edited in a browser can have its line endings normalized.</p>
+          <p><a href="../docs/rules/edit-a-task.html">Read the guide to editing a task rule</a>.</p>
+        </details>
+        <div class="rule-editors">
+          <section class="rule-editor rule-editor--original">
+            <label for="left-source">Original rule</label>
+            <textarea id="left-source" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+            <input type="file" id="left-file" accept=".star" aria-label="Open original rule">
+            <button type="button" class="inline" id="copy-left">Copy original into revision <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></button>
+          </section>
+          <section class="rule-editor rule-editor--revised">
+            <label for="right-source">Revised rule</label>
+            <textarea id="right-source" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+            <input type="file" id="right-file" accept=".star" aria-label="Open revised rule">
+          </section>
+        </div>
+      </section>
+
+      <p id="source-message" role="status"></p>
+      <div class="rule-run" id="run-controls">
+        <div class="rule-interval">
+          <label for="cut">Branch at step</label>
+          <input type="number" inputmode="numeric" id="cut" value="4" min="0" max="32" step="1" required>
+          <label for="steps">Extra steps per rule</label>
+          <input type="number" inputmode="numeric" id="steps" value="8" min="1" max="32" step="1" required>
+        </div>
+        <div class="rule-actions">
+          <button type="button" id="run" class="rule-button">Run both rules <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--rule" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 12h4c3 0 4-5 7-5h5m-3.5-3.5L20 7l-3.5 3.5M8 12c3 0 4 5 7 5h5m-3.5-3.5L20 17l-3.5 3.5"/>
+</svg></span></button>
+          <button type="button" id="cancel" class="rule-button rule-button--quiet" hidden>Stop this run</button>
+        </div>
+      </div>
+      <p id="run-status" role="status"></p>
+      <p class="rule-note">Runs in this browser; nothing is uploaded. Save your files before leaving.</p>
+
+      <section id="outcome" hidden tabindex="-1" aria-label="Comparison and downloads">
+        <div class="rule-row rule-result-bar">
+          <p class="rule-label" id="finding">What the rules reported</p>
+          <div class="rule-result-links">
+            <a id="edit-choice" href="#revised-capacity" hidden>Edit revised capacity</a>
+            <a id="edit-inputs" href="#experiment">Edit inputs</a>
+            <a href="#take">Save files <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--jump" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.25v14.5m-5.5-5.5 5.5 5.5 5.5-5.5"/>
+</svg></span></a>
+          </div>
+        </div>
+        <p id="handoff-result" class="rule-choice" hidden></p>
+        <article id="readout"></article>
+
+        <section id="take" aria-labelledby="take-title">
+          <div class="rule-row">
+            <h2 id="take-title">Take both rules with you</h2>
+            <button type="button" class="rule-button" id="save-pair">Download comparison (.zip) <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></span></button>
+          </div>
+          <p>The ZIP contains the two exact rule files, their reported values and instructions for a local run. It is not a saved ORIGIN history or proof of who wrote the rules.</p>
+          <div class="rule-downloads">
+            <span>Save separately:</span>
+            <button type="button" id="save-original" class="inline">original.star <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></button>
+            <button type="button" id="save-revision" class="inline">revision.star <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></button>
+            <button type="button" id="save-report" class="inline">comparison.json <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></button>
+          </div>
+          <p id="save-status" role="status"></p>
+          <details id="native">
+            <summary>Make and verify a native history</summary>
+            <p id="native-intro">Unzip into a new folder and review both rule files. Open a shell there with a matching <code>origin-world</code> that includes <code>fork-rules</code> and <code>verify-rules</code>. The <code>pair</code> output directory must not already exist.</p>
+            <pre tabindex="0"><code id="commands"></code></pre>
+            <p id="native-status"></p>
+            <p>Use the two rule files as inputs, not the browser report. A successful replay checks these histories, not their author or the truth of the model.</p>
+            <p>The guide uses a water model; this example uses an order queue. If commands are shown above, use these two rule files and substitute your selected branch step (<code>--at</code>) and extra steps (<code>--steps</code>) for the guide’s 4 and 8.</p>
+            <p><a href="../docs/rules/edit-a-task.html#compare-and-carry-both-futures-together">Compare and carry both native histories</a> · <a href="../docs/rules/edit-a-task.html#verify-both-futures-after-transfer">Verify both histories after transfer</a></p>
+          </details>
+        </section>
+      </section>
+    </div>
+
+    <aside class="rule-docs">
+      <h2>Working with a saved history?</h2>
+      <a href="../docs/index.html">Read the local ORIGIN documentation <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+    </aside>
+    <details class="rule-engine">
+      <summary>What the browser can compare</summary>
+      <p>ORIGIN's Go evaluator runs the rules in a separate browser worker using WebAssembly. It compares only the public values each rule returns at the same step. Equal readings do not prove the hidden states match. No native history is written here.</p>
+      <p>Choose a branch step from 0 to 32 and run up to 32 more steps. The worker has a time limit. If a rule stops early, only steps with readings from both versions can be compared.</p>
+      <p>For source and build instructions, see <code>cmd/origin-world/previewkit/README.md</code> in the matching ORIGIN source tree. Go, Starlark and ORIGIN license notices are at the top of <code>rule-glass/origin-preview.js</code> beside this page.</p>
+    </details>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

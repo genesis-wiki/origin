@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compute requested pressure flow, paid liquid and carried sensible heat on a supplied wet graph without running a globe.">
+  <title>Settle liquid on a wet graph · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="climate-and-water.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="climate-and-water.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="explore.html">Explore Earth and solar models</a></li>
+<li><a href="temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="climate-and-water.html" aria-current="page">Settle liquid on a wet graph</a></li>
+<li><a href="solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#bring-a-graph-not-just-a-land-mask">Bring a graph, not just a land mask</a></li>
+<li class="docs-toc-depth-2"><a href="#check-a-transfer">Check a transfer</a></li>
+<li class="docs-toc-depth-2"><a href="#keep-the-right-state">Keep the right state</a></li>
+<li class="docs-toc-depth-2"><a href="#compare-freezing-thresholds-on-the-same-column">Compare freezing thresholds on the same column</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Worlds and models</li><li aria-current="page">Settle liquid on a wet graph</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="settle-liquid-on-a-wet-graph">Settle liquid on a wet graph</h1>
+<p>Compute requested pressure flow, paid liquid and carried sensible heat on a supplied wet graph without running a globe.</p>
+<h2 id="bring-a-graph-not-just-a-land-mask">Bring a graph, not just a land mask</h2>
+<p>Use <code>github.com/origin-realm/origin/world/earth/ocean/free_surface</code>. A <code>Node</code> represents a wet component with area in m², a reference load in kg, a basin, and an open-ocean flag. A <code>Face</code> identifies two open nodes in the same basin, shared wet length and centre separation in metres. Positive flow follows <code>From</code> to <code>To</code>. A documented subgrid channel also requires a channel evidence ID, sill wet depth and a bound topology digest. The solver rejects invalid graph structure; it does not prove a real strait exists.</p>
+<p>Supply <code>NodeState</code> values in graph order: liquid and actual floating load in whole kg and sensible heat relative to 273.15 K. <code>SensibleAtTemperature</code> converts liquid kg and absolute mK to the signed wide-joule representation. Fixed ice or snow is not floating load. The opening head relative to the caller's reference is <code>(LiquidKg + FloatingKg - ReferenceLoadKg) / (1000 * AreaM2)</code> metres. Choosing a reference does not create water.</p>
+<h2 id="check-a-transfer">Check a transfer</h2>
+<p>This two-box experiment adds floating load on one box. It binds a synthetic, ordinary edge, so the topology digest is empty; for a real verified graph use the independently retained manifest SHA-256. Save as <code>wet-pressure.go</code> in a scratch directory and set <code>work</code> to its absolute path.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"fmt"</span><span class="w">
+</span><span class="w">    </span><span class="s">"log"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="nx">surface</span><span class="w"> </span><span class="s">"github.com/origin-realm/origin/world/earth/ocean/free_surface"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">200_000_000</span><span class="w">
+</span><span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">stockA</span><span class="p">,</span><span class="w"> </span><span class="nx">stockB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50_000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="mi">50_000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">b</span><span class="w">
+</span><span class="w">    </span><span class="nx">nodes</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="nx">surface</span><span class="p">.</span><span class="nx">Node</span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="p">{</span><span class="nx">AreaM2</span><span class="p">:</span><span class="w"> </span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">ReferenceLoadKg</span><span class="p">:</span><span class="w"> </span><span class="nx">stockA</span><span class="p">,</span><span class="w"> </span><span class="nx">OpenOcean</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="w">        </span><span class="p">{</span><span class="nx">AreaM2</span><span class="p">:</span><span class="w"> </span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="nx">ReferenceLoadKg</span><span class="p">:</span><span class="w"> </span><span class="nx">stockB</span><span class="p">,</span><span class="w"> </span><span class="nx">OpenOcean</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">faces</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="nx">surface</span><span class="p">.</span><span class="nx">Face</span><span class="p">{</span><span class="p">{</span><span class="nx">From</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nx">To</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nx">WetLengthM</span><span class="p">:</span><span class="w"> </span><span class="mi">10_000</span><span class="p">,</span><span class="w"> </span><span class="nx">DistanceM</span><span class="p">:</span><span class="w"> </span><span class="mi">20_000</span><span class="p">}</span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">solve</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">surface</span><span class="p">.</span><span class="nx">NewBoundWithTightPressure</span><span class="p">(</span><span class="nx">nodes</span><span class="p">,</span><span class="w"> </span><span class="nx">faces</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">heat</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">surface</span><span class="p">.</span><span class="nx">SensibleAtTemperature</span><span class="p">(</span><span class="nx">stockA</span><span class="p">,</span><span class="w"> </span><span class="mi">274_150</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">opening</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">solve</span><span class="p">.</span><span class="nx">InitialState</span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="nx">surface</span><span class="p">.</span><span class="nx">NodeState</span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="p">{</span><span class="nx">LiquidKg</span><span class="p">:</span><span class="w"> </span><span class="nx">stockA</span><span class="p">,</span><span class="w"> </span><span class="nx">FloatingKg</span><span class="p">:</span><span class="w"> </span><span class="mi">2_000_000_000</span><span class="p">,</span><span class="w"> </span><span class="nx">LiquidSensibleJ</span><span class="p">:</span><span class="w"> </span><span class="nx">heat</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="w">        </span><span class="p">{</span><span class="nx">LiquidKg</span><span class="p">:</span><span class="w"> </span><span class="nx">stockB</span><span class="p">}</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">result</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">solve</span><span class="p">.</span><span class="nx">Step</span><span class="p">(</span><span class="nx">opening</span><span class="p">,</span><span class="w"> </span><span class="mi">10_800</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">paid</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">Faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">paid</span><span class="p">.</span><span class="nx">RequestedVolumeM3PerS</span><span class="p">,</span><span class="w"> </span><span class="nx">paid</span><span class="p">.</span><span class="nx">LiquidKg</span><span class="p">,</span><span class="w"> </span><span class="nx">paid</span><span class="p">.</span><span class="nx">LiquidSensibleJ</span><span class="p">.</span><span class="nx">BigInt</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">State</span><span class="p">.</span><span class="nx">Nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">.</span><span class="nx">LiquidKg</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">State</span><span class="p">.</span><span class="nx">Nodes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">.</span><span class="nx">LiquidKg</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>From the source root in Bash:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/wet-pressure.go</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>Expect a positive requested m³/s, positive paid kg and positive carried J; the two liquid stocks sum to <code>15000000000000</code> kg after the step. Check donor and receiver deltas against the <strong>paid</strong> kg, not against the unrounded pressure request. Capacity-denied demand is not carried forward. When a pressure solve or settlement fails, keep the prior state and resolve the inputs rather than making a new opening from a partial reading.</p>
+<h2 id="keep-the-right-state">Keep the right state</h2>
+<p>Pass <code>Result.State</code> to the next <code>Step</code> with the same graph, face order, and recipe. Retain its <code>GraphSHA256</code>, node stocks, wide joules, and signed <code>FaceRemainderKg</code> at full precision. Do not rerun <code>InitialState</code> between segments or count the remainder as liquid. This returned state is usable for continuing its matching solver; the similarly named vapour diagnostic in <a href="transport.html">prescribed transport</a> is not.</p>
+<p>If you couple your own inflows or outflows to the graph, account for them separately from inter-node payments. Donors cannot fund outgoing liquid with liquid arriving in the same step. Inspect <code>DonorLimitedKg</code>, applied versus requested volume, and head residuals before using the result downstream. The fixed-layer, overdamped solve is not tide, circulation, a surveyed navigation graph, or observed sea level. A tight numerical solve does not remove discretization error or certify the coast.</p>
+<h2 id="compare-freezing-thresholds-on-the-same-column">Compare freezing thresholds on the same column</h2>
+<p>To isolate a phase-change assumption, call <code>dynamicsea.Equilibrate</code> twice with the same opening and limits. Import <code>dynamicsea</code> from <code>github.com/origin-realm/origin/world/earth/heat/dynamicsea</code> and <code>wetstep</code> from <code>github.com/origin-realm/origin/world/earth/ocean/wetstep</code>. The fixed <code>wetstep.SalineFreezingMK</code> is 271,350 mK; for the alternate, supply an independently determined in-situ freezing point in integer mK. This call does not calculate that point from salinity or pressure.</p>
+<p>For the reference case, open with 50,000 kg of liquid at 271,300 mK and no ice. Set <code>dynamicsea.Column.LiquidSensibleJ</code> with <code>surface.SensibleAtTemperature(50_000, 271_300)</code> after checking its error, using the free-surface package above. With <code>column</code> set to that opening, use this in a function returning <code>(int64, error)</code>:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="nx">limits</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">dynamicsea</span><span class="p">.</span><span class="nx">PhaseLimits</span><span class="p">{</span><span class="nx">FreezeKg</span><span class="p">:</span><span class="w"> </span><span class="mi">50_000</span><span class="p">}</span><span class="w">
+</span><span class="nx">fixed</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">dynamicsea</span><span class="p">.</span><span class="nx">Equilibrate</span><span class="p">(</span><span class="nx">column</span><span class="p">,</span><span class="w"> </span><span class="nx">wetstep</span><span class="p">.</span><span class="nx">SalineFreezingMK</span><span class="p">,</span><span class="w"> </span><span class="nx">limits</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="nx">local</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">dynamicsea</span><span class="p">.</span><span class="nx">Equilibrate</span><span class="p">(</span><span class="nx">column</span><span class="p">,</span><span class="w"> </span><span class="mi">271_231</span><span class="p">,</span><span class="w"> </span><span class="nx">limits</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="k">return</span><span class="w"> </span><span class="nx">local</span><span class="p">.</span><span class="nx">FrozenKg</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">fixed</span><span class="p">.</span><span class="nx">FrozenKg</span><span class="p">,</span><span class="w"> </span><span class="kc">nil</span><span class="w">
+</span></code></pre>
+<p>The fixture's fixed threshold freezes 30 kg; the 271,231 mK alternative freezes none, so the difference is −30 kg. The alternate input is a TEOS-10 in-situ surface reference at 35.16504 g/kg Absolute Salinity, 0 dbar sea pressure, and zero dissolved air saturation; it is not a default for other sites. No melt is allowed in the fixture. Use the original opening both times, not the first run's result. Equal masses can simply reflect identical limits; these are modeled settlements, not observations, and neither call changes an archive's recipe.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="transport.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Settle prescribed atmospheric transport</span></a>
+<a class="docs-next" rel="next" href="solar.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Use solar evolution and orbital light</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

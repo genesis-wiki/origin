@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Separate a checked counter-machine claim, an exact grid score, and an observed difference between records before using any of them to make a decision.">
+  <title>Check a bounded experiment · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="bounded-experiments.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="bounded-experiments.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="archive-records.html">Archive and inspect records</a></li>
+<li><a href="recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="bounded-experiments.html" aria-current="page">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#check-a-counter-machine-claim-rather-than-a-long-trace">Check a counter-machine claim rather than a long trace</a></li>
+<li class="docs-toc-depth-3"><a href="#propose-with-python-then-check-in-a-separate-process">Propose with Python, then check in a separate process</a></li>
+<li class="docs-toc-depth-2"><a href="#measure-in-an-exact-but-deliberately-small-domain">Measure in an exact but deliberately small domain</a></li>
+<li class="docs-toc-depth-2"><a href="#measure-and-reopen-a-rule-from-catchment">Measure and reopen a rule from Catchment</a></li>
+<li class="docs-toc-depth-2"><a href="#apply-the-same-api-to-other-ordered-records">Apply the same API to other ordered records</a></li>
+<li class="docs-toc-depth-3"><a href="#compare-paired-scores-before-and-after-a-known-change">Compare paired scores before and after a known change</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Go libraries</li><li aria-current="page">Check a bounded experiment</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="check-a-bounded-experiment">Check a bounded experiment</h1>
+<p>Separate a checked counter-machine claim, an exact grid score, and an observed difference between records before using any of them to make a decision.</p>
+<p>These source tools accept different inputs and offer different evidence. Use the <a href="use-go.html">Go module setup</a> for Go examples, and use Node.js 20 or newer for the sequence reader.</p>
+<h2 id="check-a-counter-machine-claim-rather-than-a-long-trace">Check a counter-machine claim rather than a long trace</h2>
+<p>Import <code>github.com/origin-realm/origin/lab00/counter</code>. A machine is a string of underscore-separated instructions labeled internally A through Z in their written order. Registers are numbered 0 through 25. In <code>0+B_0-BC_1+*</code>, the first instruction increments register 0 and jumps to B. B decrements register 0 and goes to B when nonzero, or goes to C on zero; C increments register 1 and halts. The certificate starts from the all-zero registers. Replace the string with the machine you actually want to test.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="nx">machine</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">counter</span><span class="p">.</span><span class="nx">Parse</span><span class="p">(</span><span class="s">"0+B_0-BC_1+*"</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="nx">proof</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">counter</span><span class="p">.</span><span class="nx">Search</span><span class="p">(</span><span class="nx">machine</span><span class="p">,</span><span class="w"> </span><span class="nx">counter</span><span class="p">.</span><span class="nx">SearchOptions</span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">Parameters</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="nx">Stride</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="nx">Modulus</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">
+</span><span class="w">    </span><span class="nx">Deadline</span><span class="p">:</span><span class="w"> </span><span class="nx">time</span><span class="p">.</span><span class="nx">Now</span><span class="p">(</span><span class="p">)</span><span class="p">.</span><span class="nx">Add</span><span class="p">(</span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">time</span><span class="p">.</span><span class="nx">Second</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="nx">proof</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Errorf</span><span class="p">(</span><span class="s">"unknown: search found no certificate"</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="nx">decision</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">counter</span><span class="p">.</span><span class="nx">Check</span><span class="p">(</span><span class="nx">proof</span><span class="p">)</span><span class="w">
+</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="kt">string</span><span class="p">(</span><span class="nx">decision</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span></code></pre>
+<p>The fragment uses <code>fmt</code> and <code>time</code> from the standard library, inside a function that returns an error. This small machine reaches halt; for a verified result require <code>accepted:true</code> and <code>verdict:&quot;halts&quot;</code>, not simply a successful call to the searcher. For certificates from another source, match the certificate's <code>machine</code> field to your exact assigned string as well as checking the intended verdict. <code>Check</code> verifies the certificate it is given, not that you chose the correct problem.</p>
+<p>The other accepted verdicts are <code>nonhalts</code> and <code>rule</code>. A valid reachable rule is not a nontermination proof. If the search finds no certificate, the answer is unknown: it has not shown that the machine halts or that it runs forever. A timed-out run or rejected certificate also proves neither claim. When you pass a positive <code>PrefixSteps</code>, <code>SearchWithStatus</code> can distinguish a concrete prefix hitting its step budget or entry limit from timeout or a continuing loop without a certificate. That limit counts original instructions and does not bound symbolic induction.</p>
+<p><code>lab00/counter/cmd/counter</code> is the source command package for manually examining a machine (<code>look</code>, <code>run</code>), seeking a certificate (<code>search</code>), or submitting evidence to the checker (<code>check</code>, <code>relay</code>). Its input shapes, limits and exit behavior are documented in <code>lab00/counter/README.md</code> within the source. In a Go host, use <code>CheckRelay</code> for a JSON object containing the prior <code>rule</code> certificate and the new <code>proof</code>; it checks the earlier rule again and requires a witnessed non-base-case use. <code>lab00/counter/precedent.Transfer</code> and <code>TransferPair</code> generate candidate hints from a source rule for a target machine; a hint on its own is not a checked target certificate.</p>
+<h3 id="propose-with-python-then-check-in-a-separate-process">Propose with Python, then check in a separate process</h3>
+<p>A complete source copy includes <code>lab00/counter/prove.py</code> and <code>lab00/counter/checker.py</code>. Both use Python 3 and its standard library; this route does not need the Go command. Start Bash at the source root, create a fresh scratch directory with <code>out=&quot;$(mktemp -d)&quot;</code>, and save the JSON below as <code>request.json</code> in that directory. The <code>machine</code> and English <code>lines</code> are the known nontermination example from the source guide <code>docs/research/counter.md</code>: one family declaration, four proposed macros, and one recurring shape.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-json"><span class="p">{</span><span class="w">
+  </span><span class="nt">"machine"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0+B_1-HC_0-DB_0-IE_1-*F_1+G_2-FB_2+A_1+C"</span><span class="p">,</span><span class="w">
+  </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"let P=0:2P+1"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"B [a,n,c] -&gt; B [a+n,0,c+n]"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"C [2n,b,c] -&gt; C [0,b+n,c]"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"F [0,b,n] -&gt; F [0,b+n,0]"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"C [P+1,0,c] -&gt; C [1,0,c+P]"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"shape C [P+1,0,P+1]"</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>Pass the proposal to the producer, extract its whole-machine certificate, then feed only that certificate to the independent checker:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="o">(</span><span class="w">
+  </span><span class="nb">set</span><span class="w"> </span>-e<span class="w"> </span>-o<span class="w"> </span>noclobber<span class="w">
+  </span>python3<span class="w"> </span>-B<span class="w"> </span>lab00/counter/prove.py<span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/request.json</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/proposal.json</span><span class="s2">"</span><span class="w">
+  </span>python3<span class="w"> </span>-B<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'
+import json
+import sys
+from pathlib import Path
+
+out = Path(sys.argv[1])
+request = json.loads((out / "request.json").read_text(encoding="utf-8"))
+proposal = json.loads((out / "proposal.json").read_text(encoding="utf-8"))
+proof = proposal.get("certificate")
+if not proposal.get("ok") or not isinstance(proof, dict) or proof.get("machine") != request["machine"]:
+    raise SystemExit("No whole-machine certificate for the requested machine")
+with (out / "proof.json").open("x", encoding="utf-8") as result:
+    json.dump(proof, result)
+PY</span><span class="w">
+  </span>python3<span class="w"> </span>-B<span class="w"> </span>lab00/counter/checker.py<span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/proof.json</span><span class="s2">"</span><span class="w">
+</span><span class="o">)</span><span class="w">
+</span></code></pre>
+<p>For these known rules, the check should report <code>&quot;accepted&quot;:true</code> and <code>&quot;verdict&quot;:&quot;nonhalts&quot;</code>. Inspect the JSON: exit status 0 can also accompany <code>&quot;accepted&quot;:false</code>. With a different proposal, <code>&quot;ok&quot;:true</code> can still come with a null whole-machine certificate. An accepted <code>rule</code> is only a reachable rule. Rejection is about the supplied proof, and exit status 3 with no verdict means checking was interrupted by a resource guard. Neither decides the machine. Similarly, the Go searcher's <code>unknown</code> means it did not find a certificate; giving the producer known rules is not discovery by search. For someone checking your result, send the exact machine string and extracted <code>proof.json</code> so they can match the machine and rerun the checker without trusting the producer or seeing its proposal.</p>
+<h2 id="measure-in-an-exact-but-deliberately-small-domain">Measure in an exact but deliberately small domain</h2>
+<p>For raw nonnegative integer heights, use <code>github.com/origin-realm/origin/lab00/n2grid</code>. Give <code>n2grid.Read(root, relative)</code> a static evidence directory and a relative path to a headerless file of one to <code>n2grid.MaxBins</code> little-endian signed 64-bit words. Heights must be nonnegative and total mass nonzero. Or take your existing bytes to <code>n2grid.ObserveI64LE(raw, nil)</code>. This calculates the exact coefficients of the zero-extended array convolved with itself; it does not assume circular indexing. Pass a callback instead of <code>nil</code> to receive the coefficients in index order. Copy a coefficient using <code>new(big.Int).Set(coefficient)</code> if retaining it, and discard observations if scoring fails.</p>
+<p>Use the report's <code>input_sha256</code> to identify the bytes examined, and read <code>mass</code>, <code>row_sum</code> and <code>peak</code> as decimal strings, not floating-point values. One cross-check is that total coefficient sum equals squared mass. <code>first_peak_index</code> and <code>peak_ties</code> tell you whether the first maximum was unique. This report describes the raw array; it is not a challenge receipt or an optimality proof. Keep the evidence and chosen search limits if using a separate transfer search; falling short under a work limit does not prove no improvement exists. <code>lab00/evidencepath</code> locates static evidence paths for these readers, not a live file confinement service. <code>lab00/radix2</code> supplies this research code's in-place modular transform; use the grid interface unless you can supply and verify the transform's size, field and generator assumptions.</p>
+<p>For an exact <strong>synthetic intervention</strong> rather than measured grid data, <code>kosmos/aions/metron</code> supplies a finite laboratory. <code>metron.ParseCase(&quot;X_to_Y,2,-1&quot;)</code> gives a member of its declared family. With that case, <code>metron.Measure(c,&quot;X&quot;,2)</code> gives exact <code>Rat</code> values <code>2/1</code> and <code>3/1</code>. Switch to <code>Measure(c,&quot;Y&quot;,1)</code> and obtain <code>1/1</code> for X and Y. The allowed interventions are X in {0,1,2} and Y in {0,1}; use <code>ProbeOffered</code> before issuing one. The counterfactual <code>ValidationQueries</code> domain is not the offered probe menu. These are properties of known synthetic instruments, not a general method to identify empirical causal laws.</p>
+<h2 id="measure-and-reopen-a-rule-from-catchment">Measure and reopen a rule from Catchment</h2>
+<p><code>analysis/sequence-rules/index.mjs</code> is a JavaScript source module, not a Go import. You need Node.js 20 or newer, a source copy containing that file, and a Catchment history with <code>main</code> reaching step 3. If you do not have a history yet, follow the <a href="../start/first-run.html">Bash first run</a> to set <code>bin</code>, <code>work</code> and <code>history</code> and record those steps. The commands below only read the history.</p>
+<p>In Bash on Linux, set <code>origin_src</code> to the absolute directory containing the ORIGIN source <code>go.mod</code>; if you are already there, use <code>origin_src=&quot;$PWD&quot;</code>. Then export the catalog and one verified window into a fresh directory outside the source:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">mkdir<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/sequence-rule</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+  </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/sequence-rule</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>list<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>&gt;<span class="w"> </span>catalog.json<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+  </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>show<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--at<span class="w"> </span><span class="m">1</span><span class="w"> </span>--from<span class="w"> </span><span class="m">1</span><span class="w"> </span>--to<span class="w"> </span><span class="m">3</span><span class="w"> </span>&gt;<span class="w"> </span>main.json<span class="w">
+</span></code></pre>
+<p>Continue only if both exports succeeded. Save this as <code>reserve-rule.mjs</code> in that directory. The same script measures and packages a rule for reserve at or below 1, or reopens the file against a new export of the very same history.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-js"><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">readFileSync</span><span class="p">,</span><span class="w"> </span><span class="nx">writeFileSync</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'node:fs'</span><span class="p">;</span><span class="w">
+</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">resolve</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'node:path'</span><span class="p">;</span><span class="w">
+</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">pathToFileURL</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'node:url'</span><span class="p">;</span><span class="w">
+
+</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">source</span><span class="p">,</span><span class="w"> </span><span class="nx">viewPath</span><span class="p">,</span><span class="w"> </span><span class="nx">mode</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">argv</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="mf">2</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">source</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="nx">viewPath</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="p">[</span><span class="s1">'save'</span><span class="p">,</span><span class="w"> </span><span class="s1">'reopen'</span><span class="p">]</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">mode</span><span class="p">)</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'usage: node reserve-rule.mjs SOURCE_ROOT VIEW_JSON save|reopen'</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span><span class="p">}</span><span class="w">
+
+</span><span class="kd">const</span><span class="w"> </span><span class="nx">moduleURL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">pathToFileURL</span><span class="p">(</span><span class="nx">resolve</span><span class="p">(</span><span class="nx">source</span><span class="p">,</span><span class="w"> </span><span class="s1">'analysis/sequence-rules/index.mjs'</span><span class="p">)</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">measureRule</span><span class="p">,</span><span class="w"> </span><span class="nx">packRule</span><span class="p">,</span><span class="w"> </span><span class="nx">ruleLocator</span><span class="p">,</span><span class="w"> </span><span class="nx">seriesFromShow</span><span class="p">,</span><span class="w"> </span><span class="nx">unpackRule</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w">
+  </span><span class="k">await</span><span class="w"> </span><span class="k">import</span><span class="p">(</span><span class="nx">moduleURL</span><span class="p">.</span><span class="nx">href</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span><span class="kd">const</span><span class="w"> </span><span class="nx">read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">readFileSync</span><span class="p">(</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="s1">'utf8'</span><span class="p">)</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span><span class="kd">const</span><span class="w"> </span><span class="nx">view</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">read</span><span class="p">(</span><span class="nx">viewPath</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span><span class="kd">const</span><span class="w"> </span><span class="nx">filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'reserve.rule.json'</span><span class="p">;</span><span class="w">
+</span><span class="kd">const</span><span class="w"> </span><span class="nx">saved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">mode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'reopen'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">readFileSync</span><span class="p">(</span><span class="nx">filename</span><span class="p">,</span><span class="w"> </span><span class="s1">'utf8'</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w">
+</span><span class="kd">const</span><span class="w"> </span><span class="nx">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">saved</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="nx">world</span><span class="o">:</span><span class="w"> </span><span class="s1">'catchment'</span><span class="p">,</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'reserve'</span><span class="p">,</span><span class="w"> </span><span class="kr">from</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span><span class="w">
+  </span><span class="nx">paths</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'main'</span><span class="p">,</span><span class="w"> </span><span class="nx">head</span><span class="o">:</span><span class="w"> </span><span class="nx">view</span><span class="p">.</span><span class="nx">head</span><span class="p">,</span><span class="w"> </span><span class="nx">digest</span><span class="o">:</span><span class="w"> </span><span class="nx">view</span><span class="p">.</span><span class="nx">digest</span><span class="w"> </span><span class="p">}</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">ruleLocator</span><span class="p">(</span><span class="nx">saved</span><span class="p">)</span><span class="p">;</span><span class="w">
+
+</span><span class="kd">const</span><span class="w"> </span><span class="nx">world</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">read</span><span class="p">(</span><span class="s1">'catalog.json'</span><span class="p">)</span><span class="p">.</span><span class="nx">worlds</span><span class="p">.</span><span class="nx">find</span><span class="p">(</span><span class="p">(</span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="p">}</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">request</span><span class="p">.</span><span class="nx">world</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">world</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'Selected world is missing from the catalog'</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span><span class="kd">const</span><span class="w"> </span><span class="nx">series</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">seriesFromShow</span><span class="p">(</span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">request</span><span class="p">,</span><span class="w"> </span><span class="nx">quantities</span><span class="o">:</span><span class="w"> </span><span class="nx">world</span><span class="p">.</span><span class="nx">quantities</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">world</span><span class="p">.</span><span class="nx">metrics</span><span class="w"> </span><span class="p">}</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">view</span><span class="p">]</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span><span class="kd">const</span><span class="w"> </span><span class="nx">condition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">saved</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="w">
+  </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">side</span><span class="o">:</span><span class="w"> </span><span class="s1">'le'</span><span class="p">,</span><span class="w"> </span><span class="nx">limit</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">origin</span><span class="o">:</span><span class="w"> </span><span class="mf">3</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="o">:</span><span class="w"> </span><span class="nx">unpackRule</span><span class="p">(</span><span class="nx">saved</span><span class="p">,</span><span class="w"> </span><span class="nx">series</span><span class="p">)</span><span class="p">;</span><span class="w">
+
+</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">saved</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="nx">writeFileSync</span><span class="p">(</span><span class="nx">filename</span><span class="p">,</span><span class="w"> </span><span class="nx">packRule</span><span class="p">(</span><span class="nx">series</span><span class="p">,</span><span class="w"> </span><span class="nx">condition</span><span class="p">)</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">flag</span><span class="o">:</span><span class="w"> </span><span class="s1">'wx'</span><span class="w"> </span><span class="p">}</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">measureRule</span><span class="p">(</span><span class="nx">series</span><span class="p">,</span><span class="w"> </span><span class="nx">condition</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">;</span><span class="w">
+</span></code></pre>
+<p>Run both modes from the export directory:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash"><span class="o">(</span><span class="w">
+  </span><span class="nb">set</span><span class="w"> </span>-o<span class="w"> </span>noclobber<span class="w">
+  </span>node<span class="w"> </span>reserve-rule.mjs<span class="w"> </span><span class="s2">"</span><span class="nv">$origin_src</span><span class="s2">"</span><span class="w"> </span>main.json<span class="w"> </span>save<span class="w"> </span>&gt;<span class="w"> </span>measured.json<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+    </span><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>show<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$history</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span>--history<span class="w"> </span>main<span class="w"> </span>--at<span class="w"> </span><span class="m">1</span><span class="w"> </span>--from<span class="w"> </span><span class="m">1</span><span class="w"> </span>--to<span class="w"> </span><span class="m">3</span><span class="w"> </span>&gt;<span class="w"> </span>main-again.json<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+    </span>node<span class="w"> </span>reserve-rule.mjs<span class="w"> </span><span class="s2">"</span><span class="nv">$origin_src</span><span class="s2">"</span><span class="w"> </span>main-again.json<span class="w"> </span>reopen<span class="w"> </span>&gt;<span class="w"> </span>reopened.json<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w">
+    </span>cmp<span class="w"> </span>measured.json<span class="w"> </span>reopened.json<span class="w">
+</span><span class="o">)</span><span class="w">
+</span></code></pre>
+<p>A successful comparison is silent. In <code>measured.json</code>, inspect <code>rows[0].count</code>, <code>unknown</code>, <code>first</code> and <code>runs</code>; each run is an inclusive pair in the original step numbers. A known reserve not meeting the threshold and a missing reading both break a run, but only a missing or unusable reading is unknown. With one path <code>aside</code> is null. The saved rule's <code>origin</code> records where the condition was chosen; it does not shift the range.</p>
+<p>Use the same starting step for <code>--at</code> and <code>--from</code>. The adapter checks the start event against the snapshot position and requires events to reach <code>--to</code>. At the start it reads the snapshot; afterward it reads event metrics, using the last event at each repeated step even if that event lacks the reading. An interior gap stays unknown. Keep the original export and catalog: if the head or whole-history digest changed, reopen against the original captured view rather than treating the newer export as the same source. The rule binds the selected unit and ordered source identities, not auxiliary catalog ordering, original readings, or authenticated provenance. Matching exported JSON is not a substitute for native journal replay.</p>
+<h2 id="apply-the-same-api-to-other-ordered-records">Apply the same API to other ordered records</h2>
+<p>For non-ORIGIN data, assemble a series with <code>world</code>, <code>key</code>, inclusive <code>from</code> and <code>to</code>, ordered <code>quantities: [{ key, unit }]</code>, and one or two ordered <code>paths: [{ name, head, digest, lines }]</code>. Each <code>lines[key]</code> array starts at <code>from</code>. Represent absent readings as <code>null</code> or missing indexes without compacting the array. Align your records and units first. A generic source can provide its own stable revision in <code>digest</code>; <code>head</code> must reach <code>to</code>. Measure with <code>measureRule(series, { side, limit })</code>, package with <code>packRule(series, { side, limit, origin })</code>, and reopen against the same inputs with <code>unpackRule(text, series)</code>. The window can span at most 8,192 steps and the rule can occupy at most 16 KiB.</p>
+<p>With two paths, <code>aside</code> can identify a difference on another declared quantity and prefers a step with equal qualifying values on the selected quantity. No aside does not imply equivalent paths. To find changes in which path is higher, use <code>findReversals(series, companionKey)</code> from <code>analysis/sequence-rules/reversals.mjs</code>. Its <code>coverage</code> distinguishes paired readings from gaps; witnesses bracket observed steps, not a continuous crossing or the cause of a change.</p>
+<h3 id="compare-paired-scores-before-and-after-a-known-change">Compare paired scores before and after a known change</h3>
+<p>Use <code>analysis/sequence-rules/compare-windows.mjs</code> when you already have two windows and want to know whether one arm outranked another in both. Unlike <code>findReversals</code> on an ordered trace, this command accepts <strong>two summaries</strong>, not raw rows. It needs Node.js 20 or newer and a source copy containing <code>compare-windows.mjs</code> and its sibling <code>reversals.mjs</code>. It needs no ORIGIN command, world history, npm install or network connection.</p>
+<p>For each comparison, decide the expected set of unit IDs before measuring scores. Use that same set for both windows and both arms; pair records by ID within each window. Count usable scores in each arm as <code>leftCount</code> and <code>rightCount</code>, and the intersection as <code>paired</code>. Compute both means over that intersection only; when <code>paired</code> is zero, both means must be <code>null</code>. Use a comparable score scale across windows. <code>opportunitiesPerUnit</code> describes your design, but does not normalize or reweight the scores. An optional <code>interval</code> is your already computed interval for <strong>left minus right</strong>, not one interval per arm.</p>
+<p>Save your summaries as a UTF-8 JSON file. This one-row example from the source guide shows the required fields:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-json"><span class="p">{</span><span class="w">
+  </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exercise"</span><span class="p">,</span><span class="w">
+  </span><span class="nt">"before"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Original instructions"</span><span class="p">,</span><span class="w"> </span><span class="nt">"opportunitiesPerUnit"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nt">"after"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Revised instructions"</span><span class="p">,</span><span class="w"> </span><span class="nt">"opportunitiesPerUnit"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nt">"comparisons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nt">"left"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Plan A"</span><span class="p">,</span><span class="w"> </span><span class="nt">"right"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Plan B"</span><span class="p">,</span><span class="w"> </span><span class="nt">"expected"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">
+      </span><span class="nt">"before"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nt">"leftCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"rightCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"paired"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">
+        </span><span class="nt">"leftMean"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w"> </span><span class="nt">"rightMean"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="nt">"interval"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-0.375</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.125</span><span class="p">]</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nt">"after"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nt">"leftCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"rightCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"paired"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">
+        </span><span class="nt">"leftMean"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.75</span><span class="p">,</span><span class="w"> </span><span class="nt">"rightMean"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="nt">"interval"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.125</span><span class="p">,</span><span class="w"> </span><span class="mf">0.375</span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>From the source root, set <code>windows_file</code> to the absolute path to your JSON file and run:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-bash">node<span class="w"> </span>analysis/sequence-rules/compare-windows.mjs<span class="w"> </span><span class="s2">"</span><span class="nv">$windows_file</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+<p>Pass just <code>--help</code> instead of a file for usage. Success writes one JSON object to stdout; an invalid file exits nonzero with a diagnostic on stderr and no result. Check field names and keep counts and their intersection within <code>expected</code>. Expected units and opportunities must be positive safe integers; counts must be nonnegative safe integers. Score values must be finite, with integer-valued scores within JavaScript's safe-integer range. Window labels and arm names must be distinct where compared, and a pair cannot be repeated with its sides swapped. The CLI rejects unexpected fields and duplicate JSON member names.</p>
+<p>Read each object in <code>comparisons</code>:</p>
+<ul>
+<li><code>before</code> and <code>after</code> report counts, <code>missing</code> counts (including <code>both</code>, scored in neither arm), the paired means, and their <code>difference</code>. <code>intervalRelation</code> is <code>above</code>, <code>below</code>, <code>includes-zero</code> or <code>not-supplied</code>; that classification is separate from the ordering.</li>
+<li>A row is <code>comparable</code> only when all expected units were paired in <strong>both</strong> windows. The example gives differences of -0.25 and +0.25 and <code>ordering: &quot;reversed&quot;</code>. Complete rows can also be <code>same-direction</code> or <code>tied</code>. A partial row remains <code>not-comparable</code> with <code>reversal: null</code>, even when its observed paired differences have opposite signs.</li>
+<li>In <code>reversalEvidence</code>, <code>coverage.paired</code> counts windows, not units. A witness uses steps 0 and 1 for before and after and reports both the means and the scored-unit counts, in left/right order. Partial rows have no such witness.</li>
+</ul>
+<p>For a source-root ES module, import <code>{ compareWindows }</code> from <code>./analysis/sequence-rules/compare-windows.mjs</code> and pass it the parsed object; it does not read files or write output. Keep the actual pairing records and scoring rules independently. The tool checks summary consistency, not whether the IDs really pair as claimed, the validity of a supplied interval, statistical significance, or whether a known change caused the observed difference.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="runtime-and-host.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Drive a trusted Go host</span></a>
+<a class="docs-next" rel="next" href="../tools/choose.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Choose a tool</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

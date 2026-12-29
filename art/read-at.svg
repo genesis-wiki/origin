@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="350" viewBox="0 0 640 350" role="img" aria-labelledby="title detail">
+  <title id="title">Look at step 1 without moving the head</title>
+  <desc id="detail">Steps 0 through 3 are committed. The command show --at 1 selects an earlier view. The head stays at step 3 and the digest still covers steps 0 through 3. No step 4 is committed.</desc>
+  <rect width="640" height="350" fill="#f5f3ed"/>
+  <path d="M38 35h564M38 315h564" fill="none" stroke="#c9cec4"/>
+  <g font-family="Consolas, monospace" font-size="30" font-weight="bold" text-anchor="middle">
+    <text x="188" y="89" fill="#176965">--at 1</text>
+    <text x="430" y="89" fill="#963d20">head: 3</text>
+  </g>
+  <path d="M188 102v28m-6-7 6 7 6-7" fill="none" stroke="#176965" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M430 102v24" fill="none" stroke="#963d20" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="188" cy="169" r="32" fill="#dceae1"/>
+  <path d="M67 206h363" fill="none" stroke="#192b2a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M443 206h107" fill="none" stroke="#87938b" stroke-width="2" stroke-dasharray="5 8"/>
+  <path d="M67 200v12m121-13v14m121-13v14m121-15v16" fill="none" stroke="#192b2a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="551" cy="206" r="6" fill="#f5f3ed" stroke="#66756d" stroke-width="2"/>
+  <g font-family="Georgia, serif" font-size="49" text-anchor="middle">
+    <text x="67" y="185" fill="#192b2a">0</text>
+    <text x="188" y="185" fill="#176965">1</text>
+    <text x="309" y="185" fill="#192b2a">2</text>
+    <text x="430" y="185" fill="#963d20">3</text>
+    <text x="551" y="185" fill="#66756d">4</text>
+  </g>
+  <path d="M67 230v12h363v-12" fill="none" stroke="#192b2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Arial, sans-serif" font-size="25" text-anchor="middle">
+    <text x="249" y="277" fill="#192b2a">Same digest for 0–3</text>
+    <text x="551" y="250" fill="#4b605b">Not</text>
+    <text x="551" y="277" fill="#4b605b">committed</text>
+  </g>
+</svg>

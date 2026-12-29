@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run two local decisions in order while giving each responder only their own question and receipt channel.">
+  <title>Hand off a private Bellquay shift · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="private-shift.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="private-shift.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="../runtime/interfaces.html">Runtime interfaces</a></li>
+<li><a href="../runtime/cli.html">World CLI</a></li>
+<li><a href="../runtime/loopback-http.html">Loopback HTTP</a></li>
+<li><a href="../runtime/bridge-and-abi.html">Bridge and ABI boundaries</a></li>
+<li><a href="../runtime/installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="../runtime/composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="choose.html">Choose a tool</a></li>
+<li><a href="oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="private-shift.html" aria-current="page">Hand off a private Bellquay shift</a></li>
+<li><a href="world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="hosts.html">Try a Go-hosted world</a></li>
+<li><a href="standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#prepare-access-before-the-first-question">Prepare access before the first question</a></li>
+<li class="docs-toc-depth-2"><a href="#operator-issue-exactly-one-opening">Operator: issue exactly one opening</a></li>
+<li class="docs-toc-depth-2"><a href="#responder-give-one-answer-and-check-it-with-the-same-stub">Responder: give one answer and check it with the same stub</a></li>
+<li class="docs-toc-depth-2"><a href="#if-a-receipt-is-missing">If a receipt is missing</a></li>
+<li class="docs-toc-depth-2"><a href="#embed-the-decision-without-the-file-drop-cli">Embed the decision without the file-drop CLI</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Tools</li><li aria-current="page">Hand off a private Bellquay shift</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="hand-off-a-private-bellquay-shift">Hand off a private Bellquay shift</h1>
+<p>Run two local decisions in order while giving each responder only their own question and receipt channel.</p>
+<p>Use this for a fresh Bellquay shift with two designated responders. It does not reopen the public Bellquay preview, start a server, or distribute the host journal. A pass is a sealed decision even when it leaves the native world journal unchanged.</p>
+<h2 id="prepare-access-before-the-first-question">Prepare access before the first question</h2>
+<p>Use matching trusted <code>origin-world</code> executables on Windows or Linux. Each participant should set their own <code>$bin</code> to the absolute path to their executable, as in <a href="../start/first-run.html">First run</a>. The examples below use PowerShell; no one needs a common <code>PATH</code>.</p>
+<p>The operator prepares these existing, empty, private local directories:</p>
+<ul>
+<li>A new host root accessible to the operator only.</li>
+<li>Two disjoint drop directories, each with the final path component <code>public</code>. Each is accessible only to the operator and its designated responder. Here <code>public</code> means responder-facing, not published. Neither drop may be inside the other or inside the host root.</li>
+</ul>
+<p>Each responder picks a nonexistent stub filename in an existing private directory outside the host root and both drops. Do not send the host root, a review report, another player's paths or a prior question to a responder. Verify that the existing file exchange works in both directions and enforces that isolation. These commands do not set access controls or isolate users sharing an account. On Linux the local publisher creates owner-only files; sharing a directory with another account does not by itself make the exchange work.</p>
+<h2 id="operator-issue-exactly-one-opening">Operator: issue exactly one opening</h2>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$shiftRoot</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to the empty private host root'</span>
+<span class="nv">$firstDrop</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to the first responder drop ending in public'</span>
+<span class="nv">$secondDrop</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to the second responder drop ending in public'</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="n">decide</span><span class="n">-seat</span> <span class="p">-</span><span class="n">-private</span><span class="n">-shift</span> <span class="nb">start </span><span class="p">-</span><span class="n">-world</span> <span class="n">bellquay</span> <span class="p">-</span><span class="n">-root</span> <span class="nv">$shiftRoot</span> <span class="p">-</span><span class="n">-first</span><span class="n">-drop</span> <span class="nv">$firstDrop</span> <span class="p">-</span><span class="n">-second</span><span class="n">-drop</span> <span class="nv">$secondDrop</span>
+</code></pre>
+<p>Expect <code>waiting</code>. The first drop is Mira's invitation. Close the terminal if you need to: the next invocation loads the existing shift.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="p">&amp;</span> <span class="nv">$bin</span> <span class="n">decide</span><span class="n">-seat</span> <span class="p">-</span><span class="n">-private</span><span class="n">-shift</span> <span class="n">step</span> <span class="p">-</span><span class="n">-root</span> <span class="nv">$shiftRoot</span>
+</code></pre>
+<p>Run this after the first responder replies. <code>waiting</code> with <code>sealed: 1</code> means the first choice was a pass and Ren's question is now in the second drop. Run the same step after Ren replies. A fulfilment attempt, granted <strong>or denied</strong>, spends the deadline; if Mira attempted fulfilment, expect <code>complete</code> with one sealed decision and no second invitation. Two passes also complete the shift, with no native action. A later step can verify a completed chain without starting another turn.</p>
+<h2 id="responder-give-one-answer-and-check-it-with-the-same-stub">Responder: give one answer and check it with the same stub</h2>
+<p>Only when your own invitation is available, use your assigned drop and private stub:</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-powershell"><span class="nv">$myDrop</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path to your assigned drop ending in public'</span>
+<span class="nv">$myStub</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="s1">'Absolute path for your new private stub file'</span>
+<span class="p">&amp;</span> <span class="nv">$bin</span> <span class="n">decide</span> <span class="p">-</span><span class="n">-reply</span><span class="n">-to</span> <span class="nv">$myDrop</span> <span class="p">-</span><span class="n">-stub</span> <span class="nv">$myStub</span>
+</code></pre>
+<p>Read the question, then enter one listed choice as one JSON line, for example <code>{&quot;choice&quot;:&quot;pass&quot;}</code> or <code>{&quot;choice&quot;:&quot;fulfil&quot;}</code>. A pass takes no world action. <code>awaiting_receipt</code> does not mean the answer was sealed. After the operator steps, run the exact same command with your original stub. It checks without asking again. <code>private_decision_sealed</code> confirms your decision was sealed, not that an action succeeded or that another person received a message.</p>
+<h2 id="if-a-receipt-is-missing">If a receipt is missing</h2>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Result, What to do">
+<table>
+<thead>
+<tr>
+<th scope="col">Result</th>
+<th scope="col">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>waiting</code></td>
+<td>Wait for the original reply. A host step without a reply does not send another invitation.</td>
+</tr>
+<tr>
+<td><code>reply_incomplete</code></td>
+<td>Let publication finish if it is in progress. If it stays incomplete, retain the original files; do not fabricate the verification request.</td>
+</tr>
+<tr>
+<td><code>held_no_reissue</code> or interruption</td>
+<td>Keep the locations and files intact. A changed generation, stale pin or missing count does not authorize starting over.</td>
+</tr>
+<tr>
+<td><code>receipt_unconfirmed: true</code>, <code>unknown</code> or no stub result</td>
+<td>Preserve the same stub and handoffs. None of these proves the answer failed; do not resubmit.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The host needs the entire root, including <code>native</code> and neighboring control files, plus both original drops. This protects local handoffs under a trusted operator, not against malicious access to that storage or rollback of everything the operator retained. The arrival of the second invitation reveals that the first turn passed, but does not carry the first responder's answer record, report or private paths.</p>
+<h2 id="embed-the-decision-without-the-file-drop-cli">Embed the decision without the file-drop CLI</h2>
+<p>In Go, <code>worldpack/bellquay</code> offers two distinct save APIs. <code>Prepare</code>, <code>Open</code> and <code>ActAndObserve</code> operate on a public journal; use <code>Open</code>'s <code>Head</code> with the observed offer. A stale head returns <code>ErrStaleHead</code> rather than silently resubmitting. This is not the private shift.</p>
+<p>For two private local choices, <code>StartPair(ctx, dir, &quot;mira&quot;, &quot;ren&quot;)</code> opens the separate pair save. Retain its opening pin outside the save; pass that pin and <code>&quot;mira&quot;</code> to <code>ChoosePair</code>. The <code>KeeperDecider</code> receives only that keeper's <code>KeeperFrame</code>. On a pass, preserve the returned pin, use it with <code>&quot;ren&quot;</code> in the next <code>ChoosePair</code>, then check the final pin with <code>VerifyPair</code>. An operator, not the responder, owns those pins and handles custody. For one chooser there is a separate <code>StartKeeper</code>, <code>ChooseKeeper</code> and <code>VerifyKeeper</code> route. The Go APIs do not supply your access controls.</p>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="oh.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Oh: answer a question and carry the evidence</span></a>
+<a class="docs-next" rel="next" href="world-operators.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Operate a bounded world task or study</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

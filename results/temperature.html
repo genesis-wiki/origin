@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Follow 36 latitude bands to see why changing the weighting reversed a constructed temperature comparison but not one made from NOAA reanalysis.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Where a temperature comparison gets its lead | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="temperature.css">
+  <script src="../site.js" defer></script>
+  <script src="../compare/bands.js" defer></script>
+  <script src="temperature.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" >Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" aria-current="page">Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="field temperature-page" tabindex="-1">
+    <header class="field-open">
+      <a class="field-back" href="index.html">All results</a>
+      <p class="field-kicker">Temperature reanalysis</p>
+      <h1>Where a temperature comparison gets its lead</h1>
+      <p class="field-lede">Changing the weighting can reverse a winner. In the NOAA comparison, January 2020 stayed closer than January 2021 to January 2022. The 36 bands show where the lead came from.</p>
+      <div class="temperature-actions">
+        <a class="temperature-verify-link" href="#temperature-verify">Verify the saved decision <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--jump" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.25v14.5m-5.5-5.5 5.5 5.5 5.5-5.5"/>
+</svg></span></a>
+        <a href="#temperature-lens">Inspect a latitude band <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--jump" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.25v14.5m-5.5-5.5 5.5 5.5 5.5-5.5"/>
+</svg></span></a>
+      </div>
+    </header>
+
+    <figure class="field-plate temperature-plate">
+      <div class="temperature-plate-grid">
+        <div class="temperature-outcomes">
+          <table>
+            <caption>Change the rule, keep the inputs</caption>
+            <thead>
+              <tr><th scope="col">Comparison</th><th scope="col">By area</th><th scope="col">Equal bands</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Constructed</th><td>+1.930</td><td>−0.556</td></tr>
+              <tr><th scope="row">NOAA January</th><td>+252.677</td><td>+280.549</td></tr>
+            </tbody>
+          </table>
+          <p>Margin in millikelvin (mK): positive favors A; negative favors B. In the NOAA case, A is January 2020 and B is January 2021.</p>
+        </div>
+        <picture>
+          <source media="(max-width: 650px)" srcset="temperature-latitude-compact.svg" width="400" height="285">
+          <img src="temperature-latitude.svg" width="800" height="400" alt="Paired marks show how all 36 latitude bands contribute to the NOAA margin under both rules. Strong positive contributions cluster from 50 to 70 degrees north. The three northernmost bands favor 2021.">
+        </picture>
+      </div>
+      <figcaption>These marks are contributions to the margin, not air temperatures or a weather map. The four bands from 50° to 70° N contribute +164.349 mK by area and +219.305 mK with equal bands.</figcaption>
+    </figure>
+
+    <section class="field-lab temperature-lab" id="temperature-lens" aria-labelledby="temperature-lens-title">
+      <h2 id="temperature-lens-title">Follow one band into the total</h2>
+      <p>Compare errors within a band, then see how much of that difference reaches the global score. Try <strong>65–70° N</strong> and <strong>85–90° N</strong>: giving both bands the same weight strengthens opposing sides.</p>
+      <div class="temperature-lens">
+        <div class="temperature-navigator field-controls" id="temperature-controls" hidden>
+          <label for="temperature-band">Select a 5° latitude band</label>
+          <div class="temperature-slider">
+            <button type="button" id="temperature-previous" aria-label="Move one band south">−5°</button>
+            <input id="temperature-band" type="range" min="1" max="36" step="1" value="32" aria-valuetext="65–70° N">
+            <button type="button" id="temperature-next" aria-label="Move one band north">+5°</button>
+          </div>
+          <div class="temperature-orient" aria-hidden="true"><span>90° S</span><span>Equator</span><span>90° N</span></div>
+          <div class="temperature-weight-strips">
+            <p>Band widths show shares of the global score. Each strip totals 100%.</p>
+            <div>
+              <span>By area</span>
+              <svg id="temperature-area-strip" viewBox="0 0 360 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+            </div>
+            <div>
+              <span>Equal bands</span>
+              <svg id="temperature-band-strip" viewBox="0 0 360 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+            </div>
+          </div>
+          <div class="temperature-shortcuts" role="group" aria-label="Jump to a latitude band">
+            <button type="button" data-temperature-band="18">Equator south</button>
+            <button type="button" data-temperature-band="32">65–70° N</button>
+            <button type="button" data-temperature-band="36">North Pole band</button>
+          </div>
+        </div>
+
+        <div class="temperature-reading">
+          <h3 id="temperature-reading-title">65–70° N</h3>
+          <dl class="temperature-errors" aria-label="Within-band mean absolute errors">
+            <div><dt>Jan. 2020</dt><dd id="temperature-error-a">1.813222 K</dd></div>
+            <div><dt>Jan. 2021</dt><dd id="temperature-error-b">4.395222 K</dd></div>
+          </dl>
+          <p class="temperature-difference" id="temperature-band-gap">Jan. 2020 is closer here by 2582.000 mK.</p>
+          <table class="temperature-contributions">
+            <caption>This band’s weighted contribution to the margin</caption>
+            <thead>
+              <tr><th scope="col">Rule</th><th scope="col">Weight</th><th scope="col">Impact</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">By area</th><td id="temperature-area-weight">1.669%</td><td><strong id="temperature-area-impact">+43.100 mK</strong><small id="temperature-area-rank">2nd of 36</small></td></tr>
+              <tr><th scope="row">Equal bands</th><td id="temperature-band-weight">2.778%</td><td><strong id="temperature-band-impact">+71.722 mK</strong><small id="temperature-band-rank">1st of 36</small></td></tr>
+            </tbody>
+          </table>
+          <p class="temperature-key">Rank is by absolute impact, regardless of which January the band favors.</p>
+          <details class="temperature-exact">
+            <summary>Exact input fractions for this band</summary>
+            <dl>
+              <div><dt>Jan. 2020 error</dt><dd id="temperature-exact-a">16319/9 mK</dd></div>
+              <div><dt>Jan. 2021 error</dt><dd id="temperature-exact-b">39557/9 mK</dd></div>
+              <div><dt>Share of global area</dt><dd id="temperature-exact-area">118253226649/7084248346848</dd></div>
+              <div><dt>Share under equal bands</dt><dd>1/36</dd></div>
+            </dl>
+          </details>
+          <p id="temperature-live" class="temperature-sr-only" role="status"></p>
+        </div>
+      </div>
+      <noscript><p>The sample above shows 65–70° N. Turn on JavaScript to inspect the other 35 bands; the figure and verification recipe work without it.</p></noscript>
+    </section>
+
+    <section class="field-prose temperature-prose">
+      <h2>Why one winner changes and the other doesn’t</h2>
+      <p>Start with the area-weighted mean absolute error (MAE) inside each band. Subtract A’s error from B’s and multiply by the band’s weight. Add the 36 signed contributions to get the global margin. By area, a band’s weight is its share of global area. With equal bands, each weight is 1/36.</p>
+      <p>In the constructed example, A misses by 60 mK in a polar band and B by 40 mK in an equatorial band. Both match everywhere else. The two bands cover 1/342 and 18/342 of the total area. That gives A a lead of (18 × 40 − 60) / 342 ≈ 1.930 mK. Give every band equal weight and the margin becomes (40 − 60) / 36 ≈ −0.556 mK. B wins.</p>
+      <p>In the NOAA case, either weighting still favors January 2020. The respective MAEs for January 2020 and 2021 are 0.971687 K and 1.224364 K by area, and 1.212639 K and 1.493188 K with equal bands. The reference month and primary rule were fixed before scoring.</p>
+    </section>
+
+    <aside class="field-source temperature-source" id="temperature-verify" aria-labelledby="temperature-verify-title">
+      <h2 id="temperature-verify-title">Verify the saved decision</h2>
+      <p>The source package contains the receipt <code>cmd/temperature-history/real-case/case.json</code> and two native histories. From its source root, this offline check recalculates the scores from all 36 retained totals and checks the saved history bytes. It needs Python 3, not the original CSVs.</p>
+      <pre><code>python -B cmd/temperature-history/real-case/check.py</code></pre>
+      <p>With the trusted <code>temperature-history</code> executable, replay the equal-band fork against its area-weighted parent. Look for <code>fork_step: 1</code> and <code>choice_change: "unchanged"</code>. The exact positive margins favor January 2020.</p>
+      <p><a href="../docs/worlds/temperature-history.html#replay-the-included-reanalysis-decision">Follow the offline replay instructions</a></p>
+      <h3>What was measured</h3>
+      <p>NOAA Climate Prediction Center Conventional Observation Reanalysis (CORe), NODD monthly FLX ensemble means of 2 m air temperature. The three January fields were averaged from a 256 × 512 Gaussian grid onto a common 36 × 72 grid by spherical overlap, then rounded to whole millikelvin before scoring.</p>
+      <p>This browser illustration uses the same normalized band summaries as <a href="../compare/index.html#weight">the comparison tool</a>. It does not contain cell temperatures, verify input files, or run the native replay. The coarse remap smooths local variation, January 2022 is a reanalysis reference rather than independently observed truth, and neither rule establishes forecast skill or a ranking for other months.</p>
+    </aside>
+
+    <nav class="field-next" aria-label="Continue reading">
+      <a href="windows.html">What if the comparison dates change? <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+      <a href="index.html">More results</a>
+      <a href="../docs/worlds/temperature-history.html#prepare-aligned-exports">Compare your own exports</a>
+    </nav>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

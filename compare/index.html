@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Find changed cells in two temperature CSVs, see what weighting does to a comparison, or recalculate a local ORIGIN temperature report.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>My research data | ORIGIN</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="compare.css">
+  <script src="../site.js" defer></script>
+  <script src="compare.js" defer></script>
+  <script src="bands.js" defer></script>
+  <script src="weight.js" defer></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../rule/index.html" >Try a rule</a>
+      <a href="../compare/index.html" aria-current="page">Compare data</a>
+      <a href="../handoff/index.html" >Check a handoff</a>
+      <a href="../results/index.html" >Results</a>
+      <a href="../docs/index.html" >Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+  <main id="main" class="grid-check" tabindex="-1">
+    <header class="lab-shell lab-hero">
+      <div class="lab-intro">
+        <h1 id="page-title">My research data</h1>
+        <p class="lab-deck">Find what changed in your temperature data. Then see whether a different way of counting changes which map comes closer.</p>
+        <nav class="lab-routes" aria-label="Research data tools">
+          <a class="lab-route" href="#cells"><strong>Compare two CSVs</strong><span>Find a changed cell and its source line.</span><b aria-hidden="true">↘</b></a>
+          <a class="lab-route" href="#weight"><strong>Compare weighting rules</strong><span>Use the same maps; change what counts.</span><b aria-hidden="true">↘</b></a>
+          <a class="lab-report-link" href="#your-report">Already have an ORIGIN report? Check its arithmetic <span aria-hidden="true">↘</span></a>
+        </nav>
+      </div>
+      <figure class="lab-atlas">
+        <img src="latitude-plate.svg" width="624" height="410" alt="A gridded globe showing a narrow polar cell at 85–90° north and a wider temperate cell at 40–45° north. Both span 5° of latitude and 5° of longitude.">
+        <figcaption><strong>Same angles, different area.</strong> A 5° × 5° cell at 85–90° N covers less ground than one at 40–45° N because meridians converge at the pole.</figcaption>
+      </figure>
+    </header>
+
+    <section id="cells" class="lab-section grid-tool" aria-labelledby="cell-title">
+      <div class="lab-shell">
+        <div class="lab-heading">
+          <h2 id="cell-title">Which cells differ?</h2>
+          <p id="csv-format">Paste two temperature CSV fragments with the header <code>row,col,temperature_mk</code>. The checker pairs cells by row and column, not by file order.</p>
+        </div>
+        <noscript><p>The CSV editor needs JavaScript. The coordinate example below and the commands for the local SDK still work without it.</p></noscript>
+        <div id="compare-tool" hidden>
+          <div class="lab-workspace">
+            <div class="grid-editors">
+              <div class="grid-editor">
+                <label for="simulated-csv">Simulated CSV</label>
+                <textarea id="simulated-csv" rows="5" wrap="off" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="csv-format grid-units" placeholder="row,col,temperature_mk"></textarea>
+              </div>
+              <div class="grid-editor">
+                <label for="reference-csv">Reference CSV</label>
+                <textarea id="reference-csv" rows="5" wrap="off" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="csv-format grid-units" placeholder="row,col,temperature_mk"></textarea>
+              </div>
+            </div>
+            <div class="lab-actions">
+              <button class="lab-button" id="compare-csv" type="button">Compare CSVs</button>
+              <button class="lab-button lab-secondary" id="clear-inputs" type="button">Clear inputs</button>
+            </div>
+            <p class="lab-note" id="grid-units">Use zero-based rows and columns and nonnegative whole millikelvin (mK), one cell per line. Confirm the grid, variable, time and units yourself. The header cannot detect kelvin entered as mK.</p>
+            <p class="lab-note" id="input-privacy">This page does not upload or store your data. Your browser, clipboard or operating system may retain copies.</p>
+            <aside class="lab-exercise" aria-labelledby="csv-practice-title">
+              <h3 id="csv-practice-title">Try one changed value</h3>
+              <p>Load two cells in opposite order. They match. In the simulated CSV, change <code>0,1,280000</code> to <code>0,1,279999</code> and compare again.</p>
+              <button class="lab-button lab-secondary" id="restore-example" type="button">Try two rows</button>
+            </aside>
+          </div>
+
+          <section id="comparison-output" class="grid-output" aria-labelledby="result-title">
+            <h3 id="result-title">Results</h3>
+            <p id="comparison-status" role="status"></p>
+            <ul id="issues" class="grid-issues" hidden></ul>
+            <div id="result-table" class="grid-table-scroll" role="region" aria-label="Per-cell results" tabindex="0" hidden>
+              <table id="cell-results">
+                <thead>
+                  <tr><th scope="col">Cell</th><th scope="col">Simulated</th><th scope="col">Reference</th><th scope="col">Difference</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p id="result-caption" class="lab-note" hidden>Difference = simulated minus reference, in mK. Select a line number to find it in its input.</p>
+            <div class="lab-limits" id="coverage-limit">
+              <p><strong>A difference is not proof that either value is wrong.</strong> Use the source lines to check which value belongs there.</p>
+              <p><strong>A match is not proof of coverage.</strong> If a cell is missing from just one file, the checker flags it and does not subtract. It cannot see a cell missing from both files.</p>
+            </div>
+            <div class="grid-export">
+              <button class="lab-button lab-secondary" id="download-report" type="button" aria-describedby="download-notice" disabled>Download JSON check <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></button>
+              <p class="lab-note" id="download-notice">Keep the CSVs. This diagnostic can include coordinates, temperatures and source lines. Review it before sharing; it is not deleted automatically.</p>
+            </div>
+          </section>
+        </div>
+
+        <details id="example" class="lab-details">
+          <summary>Why pair by coordinate?</summary>
+          <p>In the sample, the simulated CSV lists 270,000 mK at (0, 0), then 280,000 mK at (0, 1). The reference lists the same cells in reverse. Pairing by line would invent differences of −10,000 and +10,000 mK. Pairing by coordinate finds zero in both cells.</p>
+          <p>After the practice edit, (0, 1) has a difference of <strong>−1 mK</strong>. Select <strong>Line 3</strong> under Simulated to highlight the edited row. The downloaded check records simulated line 3 and reference line 2. The edit belongs to this exercise; it is not a correction to the NOAA data below.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="weight" class="lab-section lab-weight" aria-labelledby="weight-title">
+      <div class="lab-shell">
+        <div class="lab-heading">
+          <h2 id="weight-title">Can the rule change the winner?</h2>
+          <p>Compare two maps with a reference. Keep the maps fixed and change how much each latitude band counts toward the average error.</p>
+        </div>
+        <dl class="lab-rules">
+          <div><dt>By area</dt><dd>Give every square metre equal weight. A band covering more ground counts more.</dd></div>
+          <div><dt>By band</dt><dd>First calculate the area-weighted average within each 5° latitude band. Then give all 36 bands equal weight, even near the poles.</dd></div>
+        </dl>
+        <div class="study-nav" role="group" aria-label="Select a set of maps">
+          <button class="lab-button lab-secondary" type="button" data-case="january" aria-pressed="true" hidden>NOAA January data</button>
+          <button class="lab-button lab-secondary" type="button" data-case="synthetic" aria-pressed="false" hidden>Synthetic reversal</button>
+        </div>
+        <div class="study-example">
+          <div class="study-copy">
+            <p class="lab-kicker" id="case-kicker">NOAA CORe · 36 bands</p>
+            <h3 id="case-heading">January 2020 stays closer.</h3>
+            <p id="case-copy">Compare January 2020 (A) and January 2021 (B) with January 2022. A has the smaller average error under both rules. The months and primary rule (area) were chosen before looking at the scores.</p>
+            <p id="case-explanation">This is a comparison of past reanalysis fields, not a forecast or a claim that the reference is ground truth.</p>
+          </div>
+          <figure class="scores">
+            <figcaption>Mean absolute error <span>Lower is closer</span></figcaption>
+            <table aria-label="Mean absolute temperature errors in kelvin">
+              <thead><tr><th scope="col">Rule</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Closer</th></tr></thead>
+              <tbody id="case-table">
+                <tr><th scope="row">By area</th><td>0.971687 K</td><td>1.224364 K</td><td>A</td></tr>
+                <tr><th scope="row">By band</th><td>1.212639 K</td><td>1.493188 K</td><td>A</td></tr>
+              </tbody>
+            </table>
+            <div id="band-plot" hidden>
+              <div class="plot-legend"><span>A closer ↑</span><span>B closer ↓</span></div>
+              <svg id="bars" viewBox="0 0 540 104" aria-hidden="true"></svg>
+              <div class="plot-axis"><span>South Pole</span><span>Equator</span><span>North Pole</span></div>
+              <p id="case-bands"></p>
+            </div>
+          </figure>
+        </div>
+        <p id="example-update" class="lab-sr-only" aria-live="polite"></p>
+        <noscript><p>On the synthetic grid A wins by area (0.000175 K vs 0.002105 K), but B wins by band (0.001111 K vs 0.001667 K). The interactive chart and report checker need JavaScript.</p></noscript>
+        <details class="lab-details">
+          <summary>How the fields and scores were made</summary>
+          <p>The January example uses NOAA Climate Prediction Center CORe monthly ensemble means for 2 m air temperature. Each January field was averaged from its 256 × 512 Gaussian grid onto a common 36 × 72 grid by spherical overlap and then rounded to integer millikelvin. These are errors <em>after</em> averaging onto that coarser grid. Display precision does not imply physical accuracy.</p>
+          <p>Within each band, multiply each absolute temperature error by cell area, add the products and divide by the band's area. Then average the 36 band errors in proportion to area or equally. This page calculates both from normalized band summaries. It does not contain the original temperature fields, read native histories or run Go.</p>
+        </details>
+        <details class="lab-details">
+          <summary>Where the synthetic winner flips</summary>
+          <p>This made-up grid has 36 rows and one column. A misses by 60 mK in a small polar band. B misses by 40 mK in an equatorial band with 18 times the area. Both match the reference everywhere else.</p>
+          <p>Keep B at 40 mK. The two rules disagree only if A's polar miss is <strong>strictly between 40 and 720 mK</strong>. Below 40 mK both favor A; above 720 mK both favor B. At exactly 40 mK the band rule ties; at 720 mK the area rule ties. These bounds apply to this constructed example, not to the NOAA fields.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="lab-section" id="your-report" aria-labelledby="report-heading">
+      <div class="lab-shell">
+        <div class="lab-heading">
+          <h2 id="report-heading">Check your report’s arithmetic</h2>
+          <p>Paste JSON from <code>temperature-history</code>. This checker recomputes the scores from the 36 band summaries and points out differences in the reported winners, exact margins and fork fields.</p>
+        </div>
+        <div class="lab-report-grid">
+          <div>
+            <div id="score-tool" hidden>
+              <label for="score-input">Local report JSON</label>
+              <textarea id="score-input" rows="6" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="score-privacy" placeholder="Paste the output of record, reweight or replay."></textarea>
+              <div class="lab-actions">
+                <button type="button" class="lab-button" id="score-submit">Recalculate</button>
+                <button type="button" class="lab-button lab-secondary" id="score-clear">Clear</button>
+                <button type="button" class="lab-button lab-secondary" id="score-test">Try a wrong winner</button>
+              </div>
+              <p class="lab-note" id="score-privacy">No upload or browser storage by this page. Clear the input when done; your device and clipboard may retain copies.</p>
+              <p id="score-status" role="status"></p>
+              <div id="score-result" hidden>
+                <ul id="score-issues"></ul>
+                <div class="grid-table-scroll" role="region" aria-label="Recalculated scores" tabindex="0">
+                  <table aria-label="Recalculated mean absolute errors in kelvin" aria-describedby="exact-gap gap-key">
+                    <thead><tr><th scope="col">Rule</th><th scope="col">A (K)</th><th scope="col">B (K)</th><th scope="col">Closer</th></tr></thead>
+                    <tbody id="your-scores"></tbody>
+                  </table>
+                </div>
+                <dl id="exact-gap" class="lab-gaps">
+                  <div><dt>Exact difference by area (B − A)</dt><dd id="area-gap"></dd></div>
+                  <div><dt>Exact difference by band (B − A)</dt><dd id="band-gap"></dd></div>
+                </dl>
+                <p class="lab-note" id="gap-key">Different errors can round to the same number in the table. A positive difference favors A, a negative one favors B. Only an exact zero is a tie.</p>
+                <button class="lab-button lab-secondary" type="button" id="save-scores">Save the score check (.json) <svg class="origin-action-icon origin-action-icon--download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75V15m-4.5-4.5L12 15l4.5-4.5m3 5.75v4H4.5v-4"/>
+</svg></button>
+                <p class="lab-note">This download lists scores and discrepancies without your inputs and labels. Keep both history folders for replay; the replay command cannot use this file.</p>
+              </div>
+            </div>
+            <noscript><p>Use the commands below to compare the original and alternative. Positive exact margins favor A, negative ones favor B, and zero is a tie.</p></noscript>
+          </div>
+          <aside class="lab-report-note" aria-labelledby="report-limit-title">
+            <h3 id="report-limit-title">What a match means</h3>
+            <p>The checked fields agree with the band summaries you supplied. It does not verify the raw cells, file hashes, history, author or choice of reference.</p>
+            <p>The wrong-winner example needs an empty editor. It is a practice claim, not a native receipt.</p>
+            <a href="#make-report">Start with your own CSVs <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--jump" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.25v14.5m-5.5-5.5 5.5 5.5 5.5-5.5"/>
+</svg></span></a>
+          </aside>
+        </div>
+
+        <details class="lab-details lab-native" id="make-report">
+          <summary>Record four CSVs and replay with a different rule</summary>
+          <p>Choose your primary rule before you read the scores. These commands start with <code>area</code>. Run them from an ORIGIN source tree containing <code>cmd/temperature-history</code>, with Go and PowerShell 7.3+. This standalone program uses its own records, not an <code>origin-world</code> history or a JSON check downloaded here.</p>
+          <p>Prepare four complete, equal-angle global grids with the same registration. Rows start at zero in the south and run north; columns run east from 0°. Include every cell once per file, in any order. Use a positive multiple of 36 rows and a positive column count. All three temperature fields must represent the same variable and comparable periods. Month 1–12 is a label, not an inferred date.</p>
+          <ul>
+            <li><code>areas.csv</code> — header <code>row,col,area_m2</code>, positive integer square metres.</li>
+            <li><code>reference.csv</code>, <code>candidate-a.csv</code>, <code>candidate-b.csv</code> — header <code>row,col,temperature_mk</code>, nonnegative integer millikelvin.</li>
+          </ul>
+          <p>Put the four files in one folder. The commands print a new study directory for you to keep. Stop on any error.</p>
+          <pre tabindex="0" aria-label="PowerShell to measure the files and create an area-weighted history"><code>$dir = Read-Host 'Absolute directory containing the four CSVs'
+$rows = Read-Host 'Rows'
+$cols = Read-Host 'Columns'
+$month = Read-Host 'Month'
+$study = Join-Path ([IO.Path]::GetTempPath()) ('origin-scores-' + [guid]::NewGuid().ToString('N'))
+$null = New-Item -ItemType Directory -Path $study -ErrorAction Stop
+$original = Join-Path $study 'area-weighted'
+$other = Join-Path $study 'equal-bands'
+$areas = Join-Path $dir 'areas.csv'
+$ref = Join-Path $dir 'reference.csv'
+$aCsv = Join-Path $dir 'candidate-a.csv'
+$bCsv = Join-Path $dir 'candidate-b.csv'
+go run ./cmd/temperature-history record $original area $rows $cols $month $areas $ref 'A' $aCsv 'B' $bCsv
+if ($LASTEXITCODE -ne 0) { throw 'Recording failed' }
+$study</code></pre>
+          <p>Step 1 recorded the measurements. Fork there to change only step 2, the score. Run this next block in the same shell and paste the last JSON object into the checker above.</p>
+          <pre tabindex="0" aria-label="PowerShell to change only the weighting and replay the pair"><code>go run ./cmd/temperature-history reweight $original $other equal-bands
+if ($LASTEXITCODE -ne 0) { throw 'Reweighting failed' }
+go run ./cmd/temperature-history replay $other (Split-Path -Leaf $original)
+if ($LASTEXITCODE -ne 0) { throw 'Replay failed' }</code></pre>
+          <p>Look for <code>fork_step: 1</code> and <code>choice_change</code>. A reversal means the scoring rule changed the winner. Either map may win or tie. To start with equal bands, swap the two method arguments and directory names in a fresh study.</p>
+          <p>Keep both complete sibling directories under the printed study path, preserving their names. A colleague with the same trusted tool can use the last replay command with paths to their copies. Replay uses the stored band statistics, not the CSVs. To check the measurements too, keep the CSVs separately. See the <a href="../docs/worlds/temperature-history.html">temperature-history documentation</a> for the offline workflow and input contract.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="lab-section lab-sdk" id="sdk-check" aria-labelledby="sdk-title">
+      <div class="lab-shell">
+        <div class="lab-heading">
+          <h2 id="sdk-title">Compare complete fields locally</h2>
+          <p>Use the local SDK to find the largest simulated-versus-reference errors by region. It reports area-weighted statistics for 36 bands from three complete CSVs, not from the JSON downloaded here.</p>
+        </div>
+        <details class="lab-details">
+          <summary>Prepare inputs and run the local SDK example</summary>
+          <p>Build the <a href="../docs/worlds/temperature-history.html#use-soliii-as-a-library">independent Go program using the SolIII library</a>. Neither this page's JSON nor the two-candidate report is an input.</p>
+          <p>Prepare a complete equal-angle grid: latitude rows south to north, longitude columns east from 0°. Use the same grid and registration, and include every cell once in <code>areas.csv</code>, <code>simulated.csv</code>, and <code>reference.csv</code>. The area header is <code>row,col,area_m2</code> with positive integer square metres; both temperature files use <code>row,col,temperature_mk</code>.</p>
+          <p>From <code>consumer/</code>, run in a POSIX shell (36 rows, 2 columns, month 1 in this example):</p>
+          <pre tabindex="0" aria-label="Shell command to run the local SDK example"><code>GOWORK=off GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go run . 36 2 1 areas.csv simulated.csv reference.csv</code></pre>
+          <p>Use a positive multiple of 36 rows so each 5° band contains whole rows, a positive column count, and a month from 1 to 12.</p>
+        </details>
+        <nav class="lab-related" aria-label="Related ORIGIN tools">
+          <a href="../docs/index.html">ORIGIN documentation <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+          <a id="certificate-link" href="../evidence/index.html#certificate">Check a Counter certificate <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../docs/start/first-run.html">Run locally</a>
+      <a href="../evidence/index.html">Inspect a decision</a>
+      <a href="../results/index.html">Explore results</a>
+      <a href="../docs/index.html">Documentation</a>
+      <a href="../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

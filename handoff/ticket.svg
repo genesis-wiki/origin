@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" role="img" aria-labelledby="title desc">
+  <title id="title">Follow an original file through a review</title>
+  <desc id="desc">An original request leads to a particular reviewed submission. A separate arrow connects that past review with the current task, where you can check whether it is still the same submission.</desc>
+  <defs>
+    <pattern id="paper" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 1h4M1 0v4" stroke="#192b2a" stroke-opacity=".035"/>
+    </pattern>
+    <pattern id="lines" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 11h12" stroke="#8ba498" stroke-opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="470" fill="#dce5db"/>
+  <rect width="640" height="470" fill="url(#paper)"/>
+  <path d="M32 36h576v398H32z" fill="none" stroke="#97a99b"/>
+  <path d="M32 62h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15" stroke="#97a99b"/>
+  <g transform="rotate(-5 135 144)">
+    <path d="M59 59h158l23 23v173H59z" fill="#173e32" opacity=".13"/>
+    <path d="M53 52h158l23 23v173H53z" fill="#fcf9f0" stroke="#8b9c8c"/>
+    <path d="M211 52v23h23" fill="#ebece0" stroke="#8b9c8c"/>
+    <path d="M72 130h143v93H72z" fill="url(#lines)"/>
+    <path d="M73 142h114m-114 18h78m-78 18h131m-131 18h98" stroke="#6b8377" stroke-width="2"/>
+    <text x="71" y="94" font-family="Georgia, serif" font-size="26" fill="#192b2a">Original</text>
+    <text x="71" y="120" font-family="Georgia, serif" font-size="26" fill="#192b2a">request</text>
+  </g>
+  <path d="M145 263c9 34 36 46 76 46" fill="none" stroke="#4f685d" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M221 309l-9-5m9 5-9 5" fill="none" stroke="#4f685d" stroke-linecap="round" stroke-width="2"/>
+  <g transform="rotate(5 301 317)">
+    <path d="M241 241h146l44 135-152 38-55-145z" fill="#173e32" opacity=".14"/>
+    <path d="M233 233h146l44 135-152 38-55-145z" fill="#a54b29" stroke="#82371c"/>
+    <path d="M240 262h133m-110 104 135-34" fill="none" stroke="#f6dbc1" stroke-opacity=".69"/>
+    <circle cx="243" cy="249" r="5" fill="#dce5db" stroke="#82371c"/>
+    <text x="242" y="298" font-family="Georgia, serif" font-size="25" fill="#fff8ea">Reviewed</text>
+    <text x="251" y="326" font-family="Georgia, serif" font-size="25" fill="#fff8ea">submission</text>
+  </g>
+  <path d="M423 302c34-9 60-28 71-54" fill="none" stroke="#4f685d" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M494 248l-9 5m9-5 2 10" fill="none" stroke="#4f685d" stroke-linecap="round" stroke-width="2"/>
+  <g transform="rotate(4 494 142)">
+    <path d="M406 80h179v163H406z" fill="#173e32" opacity=".13"/>
+    <path d="M398 73h178v162H398z" fill="#f3f5e8" stroke="#759586"/>
+    <path d="M398 73h16v162h-16z" fill="#8ab0a0"/>
+    <path d="M424 151h129m-129 17h129m-129 17h129m-129 17h129M452 145v63" fill="none" stroke="#90a99b"/>
+    <path d="M427 156l5 5 10-11m-15 39 5 5 10-11" fill="none" stroke="#176965" stroke-width="2"/>
+    <path d="M463 158h69m-69 18h54m-54 17h77" stroke="#6b8377" stroke-width="2"/>
+    <text x="424" y="115" font-family="Georgia, serif" font-size="26" fill="#192b2a">Current task</text>
+  </g>
+</svg>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Encode a RunAuthority request, embed the native Go authority, and hold outbound work until the original receiver provides evidence.">
+  <title>Bridge and ABI boundaries · ORIGIN Docs</title>
+  <link rel="alternate" type="text/markdown" href="bridge-and-abi.md">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script defer src="../../site.js"></script>
+  <script defer src="../search-data.js"></script>
+  <script defer src="../docs.js"></script>
+  <link rel="stylesheet" href="../../icons/actions.css">
+</head>
+<body class="docs-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="../../rule/index.html" >Try a rule</a>
+      <a href="../../compare/index.html" >Compare data</a>
+      <a href="../../handoff/index.html" >Check a handoff</a>
+      <a href="../../results/index.html" >Results</a>
+      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
+</svg></span></a>
+    </nav>
+  </div>
+</header>
+<main class="docs" id="main" tabindex="-1">
+<a class="docs-skip-content" href="#docs-content">Skip to article</a>
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <a href="../index.html" class="docs-home">ORIGIN Docs</a>
+    <a class="docs-markdown" href="bridge-and-abi.md">Markdown</a>
+  </div>
+</div>
+<div class="docs-layout">
+<aside class="docs-sidebar">
+<details class="docs-nav-panel" open>
+<summary>Documentation menu</summary>
+<nav aria-label="Documentation pages">
+<div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
+<li><a href="../index.html">ORIGIN documentation</a></li>
+<li><a href="../start/first-run.html">Run a world and check its history</a></li>
+<li><a href="../start/agents.html">Use the guides from an agent</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Histories</p><ul class="docs-nav-pages">
+<li><a href="../histories/branch-and-compare.html">Branch and compare Catchment</a></li>
+<li><a href="../histories/handoff.html">Receive a history and continue it</a></li>
+<li><a href="../histories/recover.html">Recover an interrupted history</a></li>
+<li><a href="../histories/migrate-and-replay.html">Journal formats and migration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">World design</p><ul class="docs-nav-pages">
+<li><a href="../rules/choose.html">Choose how to change a world</a></li>
+<li><a href="../rules/edit-a-task.html">Edit a Starlark rule</a></li>
+<li><a href="../rules/build-a-go-world.html">Build a local Go world</a></li>
+<li><a href="../rules/build-a-catchment-host.html">Adapt a standalone Catchment host</a></li>
+<li><a href="../rules/prepare-a-worldpack.html">Check and run an Aion declaration</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Interfaces</p><ul class="docs-nav-pages">
+<li><a href="interfaces.html">Runtime interfaces</a></li>
+<li><a href="cli.html">World CLI</a></li>
+<li><a href="loopback-http.html">Loopback HTTP</a></li>
+<li><a href="bridge-and-abi.html" aria-current="page">Bridge and ABI boundaries</a></li>
+<li><a href="installation-and-callbudget.html">Installation and call budgeting</a></li>
+<li><a href="composition-and-handoff.html">Resident composition and source handoff</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Worlds and models</p><ul class="docs-nav-pages">
+<li><a href="../worlds/explore.html">Explore Earth and solar models</a></li>
+<li><a href="../worlds/temperature-history.html">Compare gridded temperatures</a></li>
+<li><a href="../worlds/earth-data.html">Run Earth from a climate pack</a></li>
+<li><a href="../worlds/transport.html">Settle prescribed atmospheric transport</a></li>
+<li><a href="../worlds/climate-and-water.html">Settle liquid on a wet graph</a></li>
+<li><a href="../worlds/solar.html">Use solar evolution and orbital light</a></li>
+<li><a href="../worlds/model-boundaries.html">Interpret a model check</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Go libraries</p><ul class="docs-nav-pages">
+<li><a href="../libraries/use-go.html">Use ORIGIN from Go</a></li>
+<li><a href="../libraries/exact-numbers.html">Keep exact numbers across a boundary</a></li>
+<li><a href="../libraries/archive-records.html">Archive and inspect records</a></li>
+<li><a href="../libraries/recall-and-policy.html">Learn from witnessed outcomes</a></li>
+<li><a href="../libraries/inspect-managed-work.html">Inspect and continue managed work</a></li>
+<li><a href="../libraries/runtime-and-host.html">Drive a trusted Go host</a></li>
+<li><a href="../libraries/bounded-experiments.html">Check a bounded experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Tools</p><ul class="docs-nav-pages">
+<li><a href="../tools/choose.html">Choose a tool</a></li>
+<li><a href="../tools/oh.html">Oh: answer a question and carry the evidence</a></li>
+<li><a href="../tools/private-shift.html">Hand off a private Bellquay shift</a></li>
+<li><a href="../tools/world-operators.html">Operate a bounded world task or study</a></li>
+<li><a href="../tools/hosts.html">Try a Go-hosted world</a></li>
+<li><a href="../tools/standalone.html">Run a focused offline world experiment</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Reference</p><ul class="docs-nav-pages">
+<li><a href="../reference/commands.html">Choose a source command</a></li>
+<li><a href="../reference/worlds.html">Explore installed worlds</a></li>
+<li><a href="../reference/worldpacks.html">Use native Go world packs</a></li>
+</ul></div>
+<div class="docs-nav-section"><p class="docs-nav-label">Integration</p><ul class="docs-nav-pages">
+<li><a href="../integration/receive-a-log.html">Receive a log in another program</a></li>
+<li><a href="../integration/compare-your-rows.html">Compare your own binary64 rows</a></li>
+<li><a href="../integration/bind-a-verdict.html">Bind an external verdict to an exact Oh submission</a></li>
+</ul></div>
+</nav>
+</details>
+</aside>
+<aside class="docs-toc">
+<details class="docs-toc-panel" open>
+<summary>On this page</summary>
+<nav aria-label="On this page"><ol>
+<li class="docs-toc-depth-2"><a href="#connect-an-adapter-to-an-authority-you-already-have">Connect an adapter to an authority you already have</a></li>
+<li class="docs-toc-depth-2"><a href="#match-both-the-format-and-the-operation">Match both the format and the operation</a></li>
+<li class="docs-toc-depth-2"><a href="#treat-partial-evidence-as-evidence">Treat partial evidence as evidence</a></li>
+<li class="docs-toc-depth-2"><a href="#host-a-native-run-authority">Host a native run authority</a></li>
+<li class="docs-toc-depth-2"><a href="#bind-outbound-effects-to-their-receiver">Bind outbound effects to their receiver</a></li>
+<li class="docs-toc-depth-3"><a href="#journal-a-local-commit">Journal a local commit</a></li>
+<li class="docs-toc-depth-2"><a href="#use-the-right-extension-boundary">Use the right extension boundary</a></li>
+</ol></nav>
+</details>
+</aside>
+<div class="docs-content">
+<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">ORIGIN Docs</a></li><li>Interfaces</li><li aria-current="page">Bridge and ABI boundaries</li></ol></nav>
+<article class="docs-article" id="docs-content" tabindex="-1">
+<h1 id="bridge-and-abi-boundaries">Bridge and ABI boundaries</h1>
+<p>Encode a RunAuthority request, embed the native Go authority, and hold outbound work until the original receiver provides evidence.</p>
+<h2 id="connect-an-adapter-to-an-authority-you-already-have">Connect an adapter to an authority you already have</h2>
+<p>Import <code>github.com/origin-realm/origin/bridge/v1</code>. The package name is <code>bridge</code>. It defines Go's <code>RunAuthority</code> interface and a versioned JSON codec. The adapter needs an authority implementation, credentials, and a transport; the native Go implementation below is one option. There is no Bridge endpoint under <a href="loopback-http.html">loopback HTTP</a>, no automatic authority in this library, and no native or C ABI implied by the Go package.</p>
+<p>Start with a read. Given the real world and run IDs already bound to the authenticated adapter context, use the following Go helpers. They do not contact any service.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"fmt"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="nx">bridge</span><span class="w"> </span><span class="s">"github.com/origin-realm/origin/bridge/v1"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">stateRequest</span><span class="p">(</span><span class="nx">run</span><span class="w"> </span><span class="nx">bridge</span><span class="p">.</span><span class="nx">RunRef</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="p">[</span><span class="p">]</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">bridge</span><span class="p">.</span><span class="nx">MarshalRequest</span><span class="p">(</span><span class="nx">bridge</span><span class="p">.</span><span class="nx">StateRequest</span><span class="p">{</span><span class="nx">Run</span><span class="p">:</span><span class="w"> </span><span class="nx">run</span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">checkedState</span><span class="p">(</span><span class="nx">raw</span><span class="w"> </span><span class="p">[</span><span class="p">]</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="nx">expected</span><span class="w"> </span><span class="nx">bridge</span><span class="p">.</span><span class="nx">RunRef</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nx">bridge</span><span class="p">.</span><span class="nx">RunState</span><span class="p">,</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="nx">value</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">bridge</span><span class="p">.</span><span class="nx">UnmarshalResponse</span><span class="p">(</span><span class="nx">raw</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">bridge</span><span class="p">.</span><span class="nx">RunState</span><span class="p">{</span><span class="p">}</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="nx">ok</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">value</span><span class="p">.</span><span class="p">(</span><span class="nx">bridge</span><span class="p">.</span><span class="nx">RunState</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="nx">ok</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span><span class="nx">Run</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nx">expected</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">bridge</span><span class="p">.</span><span class="nx">RunState</span><span class="p">{</span><span class="p">}</span><span class="p">,</span><span class="w"> </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Errorf</span><span class="p">(</span><span class="s">"state response does not match the requested run"</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="kc">nil</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>The wire request uses <code>v: &quot;origin.run.state/1&quot;</code> and top-level <code>world_id</code> and <code>run_id</code>. The receiving adapter decodes with <code>UnmarshalRequest</code>, checks for <code>StateRequest</code>, and calls <code>authority.State(ctx, auth, request.Run)</code>. Use <code>MarshalResponse</code> on the returned typed result if the call succeeds. A state report has <code>v: &quot;origin.run.state-report/1&quot;</code>; inspect <code>status</code>, <code>writer_epoch</code>, and the nullable <code>head</code>, <code>next_unfrozen</code> and <code>latest_sealed</code>. The epoch in state is the stored epoch to supply to a separately authorized acquisition; the initial one is <code>&quot;0&quot;</code>.</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Authority operation, Request v, Result v">
+<table>
+<thead>
+<tr>
+<th scope="col">Authority operation</th>
+<th scope="col">Request <code>v</code></th>
+<th scope="col">Result <code>v</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OpenRun</code></td>
+<td><code>origin.run.create/1</code></td>
+<td><code>origin.run.state-report/1</code></td>
+</tr>
+<tr>
+<td><code>State</code></td>
+<td><code>origin.run.state/1</code></td>
+<td><code>origin.run.state-report/1</code></td>
+</tr>
+<tr>
+<td><code>AcquireWriter</code></td>
+<td><code>origin.run.acquire-writer/1</code></td>
+<td><code>origin.run.writer/1</code></td>
+</tr>
+<tr>
+<td><code>Admit</code></td>
+<td><code>origin.run.admit/1</code></td>
+<td><code>origin.run.admission-receipt/1</code></td>
+</tr>
+<tr>
+<td><code>Freeze</code></td>
+<td><code>origin.run.freeze/1</code></td>
+<td><code>origin.run.frozen/1</code></td>
+</tr>
+<tr>
+<td><code>Drive</code></td>
+<td><code>origin.run.drive/1</code></td>
+<td><code>origin.run.drive-report/1</code></td>
+</tr>
+<tr>
+<td><code>Settle</code></td>
+<td><code>origin.run.settle/1</code></td>
+<td><code>origin.run.cut/1</code></td>
+</tr>
+<tr>
+<td><code>Recover</code></td>
+<td><code>origin.run.recover/1</code></td>
+<td><code>origin.run.recovery-report/1</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Create has a <code>world_id</code> but no <code>run_id</code> yet. A top-level run reference in the wire format is flattened; nested recovery children carry their own <code>run</code> objects. Auth and writer capabilities are opaque authority values, not extra request properties; carry them in the adapter's authenticated context. Writer and cut handles should not be printed. The HTTP token is unrelated.</p>
+<h2 id="match-both-the-format-and-the-operation">Match both the format and the operation</h2>
+<p>Implement other-language adapters against <code>bridge/v1/wire.schema.json</code>. Before schema validation, check original UTF-8 JSON bytes without rounding numbers or collapsing duplicate names. Reject duplicate names, lone surrogates, nonfinite numbers, more than 256 nested containers, and trailing data. Required nullable fields must be present; lists are arrays rather than <code>null</code>. Wire counters are normalized unsigned 64-bit decimal <strong>strings</strong>; an anchor's <code>position</code> and a frozen writer epoch must be positive. The generic number profile uses binary64 and rejects unsafe integral results. Admission arguments instead use exact mathematical integers from -9007199254740991 through 9007199254740991: <code>1.0</code> normalizes to <code>1</code>, but <code>1.0000000000000001</code> is refused even if a floating-point parser would round it to 1. Direct Go admissions can call <code>NormalizeAdmission</code> before passing the request along. Use the bridge codec or match its canonical byte format, not a default serializer, for wire commitments.</p>
+<p>After decoding, correlate the response with the authenticated call. Match both IDs for each run reference, the intended target in an admission, and the bound frozen request's ID in a drive report. In recovery compare each present child, not just whether the children agree with each other. Shape checks do not verify a journal: validate <code>prefix_root</code>, <code>position</code>, and <code>payload_digest</code> against the native record and independently bound run. Only a verified, final, complete cut is publishable. A tool that cannot bind a result to the call should hold it rather than restart the operation.</p>
+<h2 id="treat-partial-evidence-as-evidence">Treat partial evidence as evidence</h2>
+<p>Use <code>bridge.CodeOf(err)</code>. A stale expected root or writer epoch means read the current authorized state before trying a new operation. An <code>idempotency-key-conflict</code> means the key was reused for different admission content; do not generate another key to bypass it. For <code>stale-writer</code> or <code>forbidden-seat-scope</code>, stop that mutation. For <code>held-unknown</code> or <code>authority-failure</code>, preserve the bound partial result and failure together and inspect <code>State</code> or <code>Recover</code> on the same authority. Neither error says an effect did not happen. The bridge does not standardize an HTTP error envelope or status mapping; do not serialize a local <code>Refusal.Cause</code> to a client.</p>
+<p>A typed admission with <code>refused-unrecorded</code> is different from a wire error; it names a closed target. Native <code>granted</code> and <code>denied</code> require matching evidence anchors. An unresolved outcome does not do so and is not a signal to resend.</p>
+<h2 id="host-a-native-run-authority">Host a native run authority</h2>
+<p><code>github.com/origin-realm/origin/world/runauthority</code> implements <code>bridge.RunAuthority</code> as an in-process Go library. It owns native admission, writer epochs, and cut publication for installed worlds. It is not started by <code>origin-world serve</code>. Use an existing private local root on a platform with native journal ownership; the Chronos storage used here supports Windows and non-Android Linux. It is not distributed storage or a remote deployment. By contrast, <code>runauthority.InspectArchivedLinks</code> checks detached control, moment, and world links through readers and a detached <code>chronos.Ledger</code> without opening a live run. That check does not validate laws, installation pins, or credentials; the original host still has to replay the full run before resuming.</p>
+<p>To construct an authority with <code>runauthority.New(config)</code>, supply these <code>runauthority.Config</code> fields:</p>
+<div class="docs-table-wrap" tabindex="0" role="region" aria-label="Table: Field, Host responsibility">
+<table>
+<thead>
+<tr>
+<th scope="col">Field</th>
+<th scope="col">Host responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Root</code></td>
+<td>An existing private directory for native run state. Opening the authority does not create a run or acquire a writer.</td>
+</tr>
+<tr>
+<td><code>Authorize</code></td>
+<td>Verify the opaque credential for the requested permission and run, and return a stable principal. For opening, the reference has the world ID only.</td>
+</tr>
+<tr>
+<td><code>Resolve</code></td>
+<td>Choose an already installed realm, resident, and <code>kernel.RuntimeBindings</code>, and check all five requested digests against that installation. Return independently established <code>NativeInstallation.Pins</code>; do not turn the request itself into an attestation.</td>
+</tr>
+<tr>
+<td><code>PlanPrayer</code></td>
+<td>Map a normalized, authorized <code>bridge.Admission</code> to the installed world's <code>NativeIntent</code>, including any explicit receiver requirements. Do not call outside tools or execute a law here.</td>
+</tr>
+<tr>
+<td><code>ObserveEffect</code></td>
+<td>Optional, read-only observer; supply it for intents whose outside results must be verified. Never dispatch or retry from this callback.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These callbacks can run under custody of the selected run. Keep them bounded and do not re-enter the authority or attempt to acquire a lock held by the calling adapter. Optional <code>AdmissionBudget</code> limits canonical admission bytes for new births, not provider entries or money; it is not <a href="installation-and-callbudget.html">call budgeting</a>.</p>
+<p>Call <code>OpenRun</code> with an authorized create request and retain the returned <code>RunRef</code>. For mutations that require a writer, acquire it with <code>AcquireWriter(ctx, auth, ref, state.WriterEpoch)</code> using the persisted epoch from <code>State</code> for that run. Retain the exact <code>FreezeExpect</code> and returned <code>Frozen.ID</code> when freezing a turn. A completed <code>Drive</code> report is not publication: check the outcome of <code>Settle</code> for <code>Final</code>, <code>Completeness</code>, <code>Anchor</code>, and <code>Handle</code>. Close the authority when done to release physical writers and revoke locally minted writer capabilities.</p>
+<p>A host can read back a lost response without issuing the operation again:</p>
+<ul>
+<li><code>InspectAdmission(ctx, auth, ref, key)</code> reads a previously retained receipt in the authenticated principal's own namespace. <code>InspectAdmissions</code> reads 1 to 64 of that principal's keys from one snapshot.</li>
+<li><code>InspectTurn(ctx, auth, ref, originalExpect)</code> reads the turn by its original freeze expectation, not the current head. It can return <code>settled</code> with the exact issued cut, <code>incomplete</code>, or <code>unknown</code>. It does not acquire a writer or adopt work.</li>
+<li><code>InspectIssuedCut(ctx, auth, ref, handle)</code> verifies a previously issued cut even after the head moves; the handle does not grant read access. <code>WithCurrentIssuedCutRead</code> is a different trusted local export boundary: it requires write permission, a closed native writer, and an effect-free current settled prefix. Use the supplied snapshot under the callback, not a stored path later as continuing authority.</li>
+</ul>
+<p>If inspection cannot settle the question, preserve evidence. Bridge <code>Recover</code> uses a valid writer capability and an expected root. Select <code>RecoverInspect</code> to inspect; <code>RecoverAdoptVerified</code> is for an explicitly authorized recovery against the matching root, not for another attempt at an unresolved effect. The implementation rejects stale or unsupported cases rather than making them safe by retry.</p>
+<h2 id="bind-outbound-effects-to-their-receiver">Bind outbound effects to their receiver</h2>
+<p><code>github.com/origin-realm/origin/world/effect</code> can journal an original attempt and read back a receiver decision. It is a separate Go library, not an automatic effect dispatcher in the native authority. It supports local journal ownership on Linux and Windows. Give the sender and receiver different durable journal paths in trusted directories. Use <code>CreateSender</code> / <code>CreateReceiver</code> only for new paths, and <code>OpenSender</code> / <code>OpenReceiver</code> to continue. Retain both histories and call <code>Close</code> on each when done.</p>
+<ol>
+<li>Set the <code>effect.Binding</code> fields to the selected <code>Scope</code>, <code>Run</code>, original <code>Attempt</code>, stable <code>OperationKey</code>, original <code>RequestDigest</code>, and the authenticated receiver's retained <code>ReceiverID</code>. The local receiver exposes <code>receiver.Identity()</code>. Keep the entire binding, not just the effect ID; it cannot be reconstructed safely from a new attempt or receiver.</li>
+<li>Call <code>sender.Prepare(ctx, binding)</code> and retain the returned <code>EffectID</code>. Dispatch only prepared work through <code>sender.Dispatch(ctx, id, send)</code>, where <code>send</code> is your configured <code>effect.Port</code> for that receiver. For the built-in local receiver, the port can call <code>receiver.Decide(ctx, binding, effect.Commit)</code> if the receiver journal record itself is the effect. Dispatch saves a start before entering the port and makes at most one local port call for that prepared work. A separate external side effect needs its own receiver transaction that joins the action and receipt. The library cannot provide that transaction or authenticate its network transport.</li>
+<li>Check <code>Report.State</code> and <code>Decision</code>. An <code>observed</code> <code>commit</code> with a matching receipt supports the result; <code>observed</code> <code>void</code> does not mean it committed. Only a matching committed result is positive input for a native <code>ObserveEffect</code> callback: the <code>EffectEvidence</code> must identify the required effect and receiver, set <code>Committed</code>, and carry <code>bridge.EffectObserved</code> with a valid receipt digest. The authority holds a dependent drive otherwise.</li>
+<li>If the outcome is <code>unknown</code>, read <code>sender.Status(ctx, id)</code> or use <code>sender.Recover(ctx, id, receiver.Lookup)</code> for the local receiver (or the equivalent configured read-only port). Recovery can remember a matching receipt; it never uses the mutating port. A transport error, lookup miss, void or conflicting receiver is not grounds to change keys, substitute a receiver, or resend the outbound action.</li>
+</ol>
+<h3 id="journal-a-local-commit">Journal a local commit</h3>
+<p>Use this function in your existing Go host only when the built-in receiver's decision record is the whole effect. Pass the already opened sender and receiver and the host's authorized, pre-bound <code>effect.Binding</code> for a new attempt. The receiver comparison checks the retained identity; it does not authorize the operation or establish trust in an arbitrary receiver.</p>
+<pre tabindex="0" role="region" aria-label="Code example"><code class="language-go"><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">    </span><span class="s">"context"</span><span class="w">
+</span><span class="w">    </span><span class="s">"fmt"</span><span class="w">
+</span><span class="w">
+</span><span class="w">    </span><span class="s">"github.com/origin-realm/origin/world/effect"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="kd">func</span><span class="w"> </span><span class="nx">commitLocalRecord</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Context</span><span class="p">,</span><span class="w"> </span><span class="nx">sender</span><span class="w"> </span><span class="o">*</span><span class="nx">effect</span><span class="p">.</span><span class="nx">Sender</span><span class="p">,</span><span class="w"> </span><span class="nx">receiver</span><span class="w"> </span><span class="o">*</span><span class="nx">effect</span><span class="p">.</span><span class="nx">Receiver</span><span class="p">,</span><span class="w"> </span><span class="nx">binding</span><span class="w"> </span><span class="nx">effect</span><span class="p">.</span><span class="nx">Binding</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nx">effect</span><span class="p">.</span><span class="nx">Report</span><span class="p">,</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">binding</span><span class="p">.</span><span class="nx">ReceiverID</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nx">receiver</span><span class="p">.</span><span class="nx">Identity</span><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">effect</span><span class="p">.</span><span class="nx">Report</span><span class="p">{</span><span class="p">}</span><span class="p">,</span><span class="w"> </span><span class="nx">effect</span><span class="p">.</span><span class="nx">ErrBinding</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">report</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sender</span><span class="p">.</span><span class="nx">Prepare</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">binding</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">report</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">id</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">report</span><span class="p">.</span><span class="nx">EffectID</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">report</span><span class="p">.</span><span class="nx">State</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nx">effect</span><span class="p">.</span><span class="nx">Prepared</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="nx">report</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sender</span><span class="p">.</span><span class="nx">Dispatch</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Context</span><span class="p">,</span><span class="w"> </span><span class="nx">pinned</span><span class="w"> </span><span class="nx">effect</span><span class="p">.</span><span class="nx">Binding</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nx">effect</span><span class="p">.</span><span class="nx">Resolution</span><span class="p">,</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nx">receiver</span><span class="p">.</span><span class="nx">Decide</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">pinned</span><span class="p">,</span><span class="w"> </span><span class="nx">effect</span><span class="p">.</span><span class="nx">Commit</span><span class="p">)</span><span class="w">
+</span><span class="w">        </span><span class="p">}</span><span class="p">)</span><span class="w">
+</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nx">report</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span><span class="w">        </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="nx">receipt</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">report</span><span class="p">.</span><span class="nx">Receipt</span><span class="w">
+</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">report</span><span class="p">.</span><span class="nx">State</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nx">effect</span><span class="p">.</span><span class="nx">Observed</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">report</span><span class="p">.</span><span class="nx">Decision</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nx">effect</span><span class="p">.</span><span class="nx">Commit</span><span class="w"> </span><span class="o">||</span><span class="w">
+</span><span class="w">        </span><span class="nx">receipt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">receipt</span><span class="p">.</span><span class="nx">EffectID</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">receipt</span><span class="p">.</span><span class="nx">Binding</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nx">binding</span><span class="w"> </span><span class="o">||</span><span class="w">
+</span><span class="w">        </span><span class="nx">receipt</span><span class="p">.</span><span class="nx">Decision</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nx">effect</span><span class="p">.</span><span class="nx">Commit</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">report</span><span class="p">,</span><span class="w"> </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Errorf</span><span class="p">(</span><span class="s">"no verified commit: state=%s decision=%s"</span><span class="p">,</span><span class="w"> </span><span class="nx">report</span><span class="p">.</span><span class="nx">State</span><span class="p">,</span><span class="w"> </span><span class="nx">report</span><span class="p">.</span><span class="nx">Decision</span><span class="p">)</span><span class="w">
+</span><span class="w">    </span><span class="p">}</span><span class="w">
+</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">report</span><span class="p">,</span><span class="w"> </span><span class="kc">nil</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>A nil error here means the matching committed receipt is in <code>report.Receipt</code>, not that an outside action happened. Preserve the report even on error. If dispatch was refused or its outcome is unclear, do not call <code>commitLocalRecord</code> again. With the original effect ID and receiver, <code>sender.Status(ctx, id)</code> reads the sender's record, and <code>sender.Recover(ctx, id, receiver.Lookup)</code> can record a receiver confirmation without dispatching. Apply the same receipt checks to that result. If the sender cannot read an ambiguous append, close and reopen the original journal before readback. A void, conflict, or missing receipt is not a verified commit or permission to resend.</p>
+<h2 id="use-the-right-extension-boundary">Use the right extension boundary</h2>
+<ul>
+<li><strong>Host-owned value readers:</strong> <code>proto/spec/values.go</code> defines <code>ValuesABIOwnedCanonicalJSON</code> (<code>owned-canonical-json/1</code>), the only accepted representation ABI. Match the book and its exact declared reader contracts on both the world and host; there is no negotiation. A <code>spec.ValueReader</code> receives a detached canonical JSON value and returns an error to reject it, not a replacement value. In <code>hosts/hosted-values</code>, <code>Descriptor()</code> and <code>Readers()</code> show the binding, and <code>Summon(Readers())</code> calls <code>genesis.SummonRealmWithValues</code> with those readers. The example <code>rgb8</code> reader accepts exactly three integral components from 0 to 255. A missing or mismatched reader is not repaired by converting the value in the bridge.</li>
+<li><strong>Trusted local rules:</strong> A Starlark <code>task-v1</code> file is selected by the CLI with <code>--trusted-rule</code>, starts with <code># origin-world: task-v1</code>, and implements <code>advance(frame)</code> for the interpreter in <code>cmd/origin-world/internal/engine</code>. It is a rule contract, not a message with RunAuthority verbs. Preserve the original file bytes with the history. An explicit successor rule changes a future branch, not its past; do not pass the ordinary <code>--seen-parent</code> gate for a law-switched task fork.</li>
+<li><strong>Resident decisions:</strong> A compiled <code>pack.LocalDecisionSeat</code> offers choices at a verified cut; it is not a rule loader or a direct value writer. If you are wiring complete resident offers and providers in Go, use <a href="installation-and-callbudget.html">Installation and call budgeting</a>.</li>
+</ul>
+</article>
+<nav class="docs-pagination" aria-label="Adjacent pages">
+<a class="docs-prev" rel="prev" href="loopback-http.html"><span class="docs-page-direction">Previous</span> <span class="docs-page-title">Loopback HTTP</span></a>
+<a class="docs-next" rel="next" href="installation-and-callbudget.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Installation and call budgeting</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <nav aria-label="More from ORIGIN">
+      <a href="../../docs/start/first-run.html">Run locally</a>
+      <a href="../../evidence/index.html">Inspect a decision</a>
+      <a href="../../results/index.html">Explore results</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+      <a href="../../NOTICES.txt">Credits</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

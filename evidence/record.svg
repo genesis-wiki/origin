@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="548" viewBox="0 0 760 548" role="img" aria-labelledby="title desc">
+  <title id="title">A branch leaves the lab at step seven</title>
+  <desc id="desc">Two time lines share their first six recorded actions. At step 7 the original collects water and is denied; the branch rests and is granted. An export marks the branch there, and a dashed line shows its recipient’s copy continuing to step 16.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#97a89a" stroke-opacity=".17"/>
+    </pattern>
+    <pattern id="linen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 1h4M1 0v4" stroke="#192b2a" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+  <rect width="760" height="548" fill="#dae4da"/>
+  <rect width="760" height="548" fill="url(#linen)"/>
+  <path d="M42 40h687v476H42z" fill="#1b4338" opacity=".12"/>
+  <path d="M32 30h688v476H32z" fill="#fbf9f0" stroke="#9cae9f"/>
+  <path d="M48 129H704V421H48z" fill="url(#grid)"/>
+  <path d="M50 127h652M50 424h652" stroke="#9dac9d"/>
+  <path d="M31 97h22M31 125h22M31 153h22M31 181h22M31 209h22M31 237h22M31 265h22M31 293h22M31 321h22M31 349h22M31 377h22M31 405h22M31 433h22M31 461h22" stroke="#b5c3b4"/>
+  <g fill="#192b2a" font-family="Georgia, serif">
+    <text x="68" y="83" font-size="35">One reading, two decisions</text>
+    <text x="68" y="110" font-size="18">A desk copy of the experiment’s time line</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#4b605b" letter-spacing="1">
+    <text x="73" y="157">STEP 0</text>
+    <text x="352" y="157">STEP 7</text>
+    <text x="597" y="157">STEP 16</text>
+  </g>
+  <path d="M100 171v237M384 170v238M630 171v237" stroke="#95a89a" stroke-dasharray="4 6"/>
+  <path d="M100 231h530" fill="none" stroke="#944522" stroke-width="4"/>
+  <path d="M100 353h284" fill="none" stroke="#176965" stroke-width="4"/>
+  <path d="M384 353h246" fill="none" stroke="#176965" stroke-width="4" stroke-dasharray="8 7"/>
+  <path d="M141 223v16m40-16v16m41-16v16m40-16v16m41-16v16m40-16v16" stroke="#944522" stroke-width="2"/>
+  <path d="M141 345v16m40-16v16m41-16v16m40-16v16m41-16v16m40-16v16" stroke="#176965" stroke-width="2"/>
+  <g fill="#fbf9f0" stroke-width="4">
+    <circle cx="100" cy="231" r="6" stroke="#944522"/>
+    <circle cx="630" cy="231" r="6" stroke="#944522"/>
+    <circle cx="100" cy="353" r="6" stroke="#176965"/>
+    <circle cx="630" cy="353" r="6" stroke="#176965"/>
+  </g>
+  <path d="M376 223h16v16h-16z" fill="#fbf9f0" stroke="#944522" stroke-width="3"/>
+  <path d="M384 343l10 10-10 10-10-10z" fill="#fbf9f0" stroke="#176965" stroke-width="3"/>
+  <path d="M384 246v84" stroke="#89998e" stroke-width="2" stroke-dasharray="2 5"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="18">
+    <text x="110" y="210" fill="#833c20">Original run</text>
+    <text x="110" y="331" fill="#165c58">Branch with the lesson</text>
+    <text x="402" y="217" fill="#833c20">Collect · denied</text>
+    <text x="402" y="330" fill="#165c58">Rest · granted</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#4b605b">
+    <text x="113" y="382">Lesson present from the start</text>
+    <text x="406" y="268">Same observation</text>
+    <text x="621" y="382" text-anchor="end">Recipient’s own copy</text>
+  </g>
+  <path d="M384 368v56" fill="none" stroke="#176965" stroke-width="2"/>
+  <path d="M289 425h190l15 13v41H289z" fill="#d6e5d7" stroke="#458473"/>
+  <circle cx="306" cy="451" r="4" fill="#fbf9f0" stroke="#458473"/>
+  <text x="325" y="457" font-family="Arial, sans-serif" font-size="17" font-weight="bold" letter-spacing="1.2" fill="#165c58">EXPORT ENDS HERE</text>
+</svg>
