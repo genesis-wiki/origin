@@ -1,0 +1,373 @@
+.pair-guide {
+  width: min(calc(100% - var(--gutter) * 2), 72rem);
+  margin-inline: auto;
+}
+
+.pair-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(3rem, 7vw, 6.25rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.pair-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  align-items: baseline;
+  margin: 0 0 1.1rem;
+  color: var(--sea);
+  font: 650 .78rem/1.35 var(--sans);
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+
+.pair-hero h1 {
+  max-width: 12ch;
+  margin: 0;
+  font: 500 clamp(2.75rem, 6.5vw, 5.6rem)/.98 var(--serif);
+  letter-spacing: -.055em;
+}
+
+.pair-deck {
+  max-width: 35rem;
+  margin: 1.35rem 0 0;
+  color: var(--muted);
+  font: 500 clamp(1.1rem, 2vw, 1.38rem)/1.5 var(--sans);
+}
+
+.pair-guide a {
+  color: var(--sea);
+  text-underline-offset: .2em;
+}
+
+.pair-guide a:hover {
+  color: var(--accent);
+}
+
+.pair-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.35rem;
+  margin-top: 1.25rem;
+  font-weight: 650;
+}
+
+.pair-hero-links a,
+.pair-files a,
+.pair-related li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.pair-case {
+  margin: 0;
+  padding: clamp(1rem, 2.7vw, 1.9rem);
+  border-top: 3px solid var(--sea);
+  background: #e8ede6;
+}
+
+.pair-case figcaption {
+  color: var(--muted);
+  font: 500 .91rem/1.5 var(--sans);
+}
+
+.pair-case figcaption .pair-kicker {
+  margin-bottom: .55rem;
+}
+
+.pair-case figcaption strong {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--ink);
+  font: 600 clamp(1.45rem, 2.5vw, 2.25rem)/1.05 var(--serif);
+  letter-spacing: -.03em;
+}
+
+.pair-case table,
+.pair-check {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.pair-case table {
+  margin-top: 1rem;
+  font: 500 .92rem/1.4 var(--sans);
+}
+
+.pair-case :is(th, td),
+.pair-check :is(th, td) {
+  padding: .62rem .55rem .62rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.pair-case thead,
+.pair-check thead {
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.pair-case td span {
+  display: block;
+  color: var(--muted);
+}
+
+.pair-case p {
+  margin: .75rem 0 0;
+  color: var(--muted);
+  font: 500 .84rem/1.4 var(--sans);
+}
+
+.pair-section {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 2fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  padding-block: clamp(1.8rem, 4vw, 3.3rem);
+  border-top: 1px solid var(--line);
+}
+
+.pair-guide h2 {
+  margin: 0;
+  font: 600 clamp(1.65rem, 3vw, 2.5rem)/1.08 var(--serif);
+  letter-spacing: -.035em;
+}
+
+.pair-guide h3 {
+  margin: 1.9rem 0 .6rem;
+  font: 600 1.45rem/1.15 var(--serif);
+}
+
+.pair-copy {
+  max-width: 53rem;
+  font: 400 1rem/1.65 var(--sans);
+}
+
+.pair-copy p {
+  max-width: 65ch;
+  margin: 0 0 1rem;
+}
+
+.pair-copy > :last-child {
+  margin-bottom: 0;
+}
+
+.pair-guide code {
+  font-family: var(--mono);
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+
+.pair-files {
+  width: min(100%, 38rem);
+  margin: 1.2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.pair-files li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1.1rem;
+  padding-block: .12rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pair-files a {
+  font: 650 .94rem/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.pair-files span {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.pair-inputs {
+  margin: 1.25rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.pair-code {
+  margin: 0;
+  padding-block: .65rem;
+}
+
+.pair-code + .pair-code {
+  border-top: 1px solid var(--line);
+}
+
+.pair-code figcaption {
+  padding: 0 .8rem;
+  color: var(--sea);
+  font: 650 .82rem/1.4 var(--mono);
+}
+
+.pair-code pre,
+.pair-command {
+  overflow-x: auto;
+  margin: 0;
+  padding: .45rem .8rem;
+  font: 500 .92rem/1.6 var(--mono);
+}
+
+.pair-guide pre code {
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+.pair-command {
+  margin-bottom: .75rem;
+  padding-block: .85rem;
+  border-inline-start: 3px solid var(--sea);
+  background: #e8ede6;
+}
+
+.pair-check {
+  max-width: 38rem;
+  margin-bottom: 1rem;
+  font-size: .92rem;
+}
+
+.pair-check caption {
+  padding-bottom: .4rem;
+  color: var(--muted);
+  font-size: .9rem;
+  text-align: start;
+}
+
+.pair-check td {
+  white-space: nowrap;
+}
+
+.pair-steps {
+  max-width: 70ch;
+  margin: 0 0 1.15rem;
+  padding-inline-start: 1.4rem;
+}
+
+.pair-steps li {
+  padding-inline-start: .35rem;
+}
+
+.pair-steps li + li {
+  margin-top: .7rem;
+}
+
+.pair-modes {
+  max-width: 42rem;
+  margin: 0 0 1.25rem;
+}
+
+.pair-modes div {
+  display: grid;
+  grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr);
+  gap: .2rem .7rem;
+  padding-block: .6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pair-modes dt {
+  color: var(--sea);
+  font-weight: 650;
+}
+
+.pair-modes dd {
+  margin: 0;
+}
+
+.pair-related {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem 1.5rem;
+  padding-block: 1.5rem 2.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.pair-related h2 {
+  font-size: 1.35rem;
+}
+
+.pair-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.15rem;
+  margin: .25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair-related p {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .pair-hero,
+  .pair-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pair-hero h1 {
+    max-width: 15ch;
+  }
+}
+
+@media (max-width: 560px) {
+  .pair-modes div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 440px) {
+  .pair-files li {
+    display: block;
+    padding-bottom: .55rem;
+  }
+  .pair-files span {
+    display: block;
+  }
+  .pair-code pre,
+  .pair-command {
+    font-size: .78rem;
+  }
+}
+
+@media print {
+  .pair-hero,
+  .pair-section {
+    display: block;
+  }
+  .pair-hero h1 {
+    max-width: none;
+    font-size: 2.5rem;
+  }
+  .pair-hero-links {
+    display: none;
+  }
+  .pair-case,
+  .pair-code,
+  .pair-check {
+    break-inside: avoid;
+  }
+  .pair-case,
+  .pair-section h2 {
+    margin-block: 1rem;
+  }
+  .pair-guide pre {
+    white-space: pre-wrap;
+  }
+}

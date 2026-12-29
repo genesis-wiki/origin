@@ -72,6 +72,8 @@ $difference
 
 Each side is verified with its own source. The report pins `source_digest` and `history_digest` on each side. These reads are separate snapshots, so stop live writers before comparing. The command pairs step numbers, not clocks, raw events, or actions; equal world IDs do not prove shared ancestry. On other worlds, incompatible or missing declarations can produce `declared_quantities.unavailable`. A `first_gap` before a reported difference means it may not be the earliest real difference. For a refusal, use `show` with the exact directory and history on the refused side.
 
+The source pin covers the exact file bytes and their package-relative paths, sorted with `/` as the path separator. Earlier Windows builds used native separators for nested paths in this pin, so an older comparison receipt can report a different source digest for the same files. This does not invalidate a native history digest. Matching source pins do not establish that the same code behaves identically on different platforms.
+
 ## Refuse the wrong source, then restore the match
 
 In `$pulse/world.go`, remove the added `if` block, leaving the original addition. Run:

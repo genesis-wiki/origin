@@ -70,6 +70,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Check the saved cursor before retrying.' }
 
 Look for head 2, `state.status: "closed"`, and `state.choice.kind: "skip"`. To record an actual external action, `choose` with `act` instead records a pending request; the controller later supplies `settle` with the `state.choice.request` value as `request`, the current `at` cursor, and `result` of `success`, `failure`, or `unseen`. Match the cursor and pending request before writing; a successful write of a choice does not mean the action ran.
 
+For Go applications, [Witness from Go](https://github.com/origin-realm/origin/blob/v0.8.0/cmd/origin-world/witnessbook/README.md) is a package for the built-in `witness` world, not a CLI command. Use `witnessbook.Open` on your library and history, record a window with `Observe`, and pass its `Cursor` to `Choose`. `skip` closes the observation; for `act`, save the pending `Ticket` with your job ID before dispatch, then pass it and the observed result to `Settle`. After a restart or unconfirmed write, reopen the same book and reconcile `Read` with your dispatch record; if the head moved past the attempted write, inspect its reported step with `ReadAt` before retrying. The package neither executes the external action nor authenticates its outcome.
+
 ## When the world is not in the list
 
 - `winter` is not an installed ID. The installed `snowpass` world does not read or migrate the older winter experiment; its weather and default route are generated. The source command `winter-lab` takes its own weather and run files.

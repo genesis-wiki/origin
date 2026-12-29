@@ -2,13 +2,36 @@ ORIGIN  /  Site credits and included software
 
 The site is self-contained. Opening a guide, trying a rule, checking a
 comparison or playing the silent film does not require a remote service.
-GitHub and the two references in the solar study are links to other sites.
+Only following an outside link takes you to another site.
+
+Rights and permissions
+
+ORIGIN v0.8.0. Copyright (c) 2026 dwgx. All rights reserved.
+Public access permits reading and the ordinary in-browser presentation
+of the official site. For other uses of original materials, obtain
+prior written permission from dwgx. See terms/LICENSE.txt and
+terms/index.html. A download, tutorial or source listing is not a grant.
+
+Nothing here limits rights under applicable law, platform terms, or
+a separate valid license. Third-party terms and earlier grants are unchanged.
+The embedded evaluator keeps the notices described below.
+
+File paths above refer to the finished site. In the source package,
+the complete rights notice is in parts/terms/LICENSE.txt.
+
+Project identity
+
+The ink ring and ochre spindle in mark.svg and favicon.svg are optical
+adaptations of the origin-realm organization's ORIGIN emblem.
+No trademark rights are granted.
 
 Illustrations and film
 
 The harbor, field illustrations, chapter emblems and action marks are
 original drawings for ORIGIN. The winter engraving illustrates a setting,
 not an observed landscape. For the actual inputs, read the study caption.
+The dispatch yard in News is an original illustration of the two rules;
+container counts in the drawing are not experimental measurements.
 Where a chart uses earlier published figures, its article distinguishes
 those figures from a new simulation. The solar article credits the authors
 of the model data and identifies the equation used in the comparison.

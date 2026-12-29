@@ -5,9 +5,12 @@
   if (!docs) return;
 
   const toolbar = docs.querySelector('.docs-topbar-inner');
+  const controlArt = docs.querySelector('.docs-control-art')?.content;
   const menu = docs.querySelector('.docs-nav-panel');
   const contents = docs.querySelector('.docs-toc-panel');
-  const mobile = window.matchMedia('(max-width: 56rem)');
+  const mobile = window.matchMedia('(max-width: 60rem)');
+  const landing = docs.classList.contains('docs-landing');
+  const collapsible = () => landing || mobile.matches;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -16,9 +19,20 @@
     return node;
   }
 
-  function button(className, text) {
-    const node = element('button', className, text);
+  function setGlyph(control, name) {
+    const glyph = controlArt?.querySelector(`.ai-${name}`)?.cloneNode(true);
+    if (!glyph) return;
+    const current = control.querySelector('.atlas-icon');
+    if (current) current.replaceWith(glyph);
+    else control.prepend(glyph);
+    control.classList.add('docs-has-glyph');
+  }
+
+  function button(className, text, glyph) {
+    const node = element('button', className);
     node.type = 'button';
+    node.append(element('span', '', text));
+    setGlyph(node, glyph);
     return node;
   }
 
@@ -31,13 +45,17 @@
     const panels = [menu, contents].filter(Boolean);
     for (const panel of panels) {
       panel.parentElement.id ||= panel === menu ? 'docs-navigation' : 'docs-contents';
+      const summary = panel.querySelector('summary');
+      panel.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || event.isComposing || !collapsible() || !panel.open) return;
+        event.preventDefault();
+        panel.open = false;
+        summary.focus();
+      });
     }
-    const menuSummary = menu?.querySelector('summary');
-    const desktopMenuLabel = menuSummary?.textContent;
     const panelHash = (panel) => `#${panel.parentElement.id}`;
     const updatePanels = () => {
-      for (const panel of panels) panel.open = !mobile.matches || panelHash(panel) === location.hash;
-      if (menuSummary) menuSummary.textContent = mobile.matches ? 'All docs' : desktopMenuLabel;
+      for (const panel of panels) panel.open = !collapsible() || panelHash(panel) === location.hash;
     };
     updatePanels();
     mobile.addEventListener('change', updatePanels);
@@ -57,7 +75,7 @@
     };
     contents.addEventListener('click', (event) => {
       const link = event.target.closest('a[href^="#"]');
-      if (link && mobile.matches && plainClick(event)) {
+      if (link && collapsible() && plainClick(event)) {
         contents.open = false;
         focusLinkedHeading(link.hash);
       }
@@ -97,13 +115,14 @@
   }
 
   function setupCode() {
+    let operation = 0;
     for (const code of docs.querySelectorAll('.docs-article pre > code')) {
       if (!code.textContent.trim()) continue;
       const pre = code.parentElement;
       if (!pre.hasAttribute('tabindex')) pre.tabIndex = 0;
       if (!pre.hasAttribute('aria-label')) pre.setAttribute('aria-label', 'Code example');
 
-      const copy = button('docs-copy', 'Copy code');
+      const copy = button('docs-copy', 'Copy code', 'copy');
       const status = element('span', 'docs-copy-status');
       status.setAttribute('role', 'status');
       const controls = element('div', 'docs-code-toolbar');
@@ -112,19 +131,22 @@
       pre.replaceWith(block);
       block.append(controls, pre);
 
-      let operation = 0;
       copy.addEventListener('click', async () => {
         const attempt = ++operation;
         status.textContent = '';
+        setGlyph(copy, 'copy');
         try {
           await navigator.clipboard.writeText(code.textContent);
-          if (attempt === operation) status.textContent = 'Copied to clipboard.';
         } catch {
           if (attempt !== operation) return;
           status.textContent = selectCode(code)
-            ? 'Clipboard unavailable. Code selected for manual copy.'
+            ? 'Code selected. Press Ctrl+C or ⌘C to copy.'
             : 'Clipboard unavailable. Select and copy the code manually.';
+          return;
         }
+        if (attempt !== operation) return;
+        setGlyph(copy, 'copied');
+        status.textContent = 'Copied to clipboard.';
       });
     }
   }
@@ -198,7 +220,7 @@
         path,
         summary,
         headingKey: name.toLowerCase(),
-        pathKey: path.toLowerCase(),
+        titleKey: title.toLowerCase(),
         summaryKey: summary.toLowerCase(),
       }];
     });
@@ -206,17 +228,29 @@
   }
 
   function scoreSection(section, terms) {
-    const { headingKey, pathKey, summaryKey } = section;
+    const { headingKey, titleKey, summaryKey } = section;
     let score = 0;
     for (const term of terms) {
       if (headingKey === term) score += 14;
       else if (headingKey.includes(term)) score += 7;
       else if (summaryKey.includes(term)) score += 3;
-      else if (pathKey.includes(term)) score += 1;
+      else if (titleKey.includes(term)) score += 1;
       else return 0;
     }
     if (terms.length > 1 && headingKey.includes(terms.join(' '))) score += 9;
     return score;
+  }
+
+  function matchingCatalogResult(path, catalog, sections) {
+    const entry = catalog.get(path);
+    if (!entry) return null;
+    const page = entry.href.split('#')[0];
+    const key = path.toLowerCase();
+    const matches = sections.filter((section) => section.href.split('#')[0] === page && (
+      section.headingKey.includes(key) || section.summaryKey.includes(key)
+    ));
+    const source = matches.find((section) => section.href === entry.href) || matches[0];
+    return source ? { ...entry, href: source.href, summary: source.summary } : null;
   }
 
   function highlightPattern(terms) {
@@ -274,7 +308,7 @@
 
     dialog.id = 'docs-search-dialog';
     dialog.setAttribute('aria-labelledby', 'docs-search-title');
-    const open = button('docs-tool docs-search-open', 'Search');
+    const open = button('docs-tool docs-search-open', 'Search', 'search');
     open.setAttribute('aria-haspopup', 'dialog');
     open.setAttribute('aria-controls', dialog.id);
     open.setAttribute('aria-keyshortcuts', '/ Control+K Meta+K');
@@ -283,7 +317,7 @@
     open.append(shortcut);
     const heading = element('h2', '', 'Search documentation');
     heading.id = 'docs-search-title';
-    const close = button('docs-tool docs-search-close', 'Close');
+    const close = button('docs-tool docs-search-close', 'Close', 'close');
     const head = element('div', 'docs-search-head');
     head.append(heading, close);
     const input = element('input');
@@ -323,7 +357,7 @@
       }
 
       const path = catalogPath(input.value);
-      const exact = catalog.get(path);
+      const exact = matchingCatalogResult(path, catalog, sections);
       const ranked = sections.map((section) => ({ section, score: scoreSection(section, terms) }))
         .filter(({ section, score }) => score > 0 && section.href !== exact?.href)
         .sort((left, right) => right.score - left.score);
@@ -344,21 +378,24 @@
     }
 
     let returnFocus;
-    function showSearch() {
+    function showSearch(opener) {
       if (dialog.open) return;
-      returnFocus = document.activeElement === document.body ? open : document.activeElement;
+      returnFocus = opener && opener !== document.body ? opener : open;
       renderResults();
       dialog.showModal();
       input.focus();
       input.select();
     }
 
-    open.addEventListener('click', showSearch);
+    open.addEventListener('click', () => showSearch(open));
     input.addEventListener('input', renderResults);
     close.addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
-      returnFocus?.focus({ preventScroll: true });
+      if (dialog.open || !returnFocus) return;
+      const target = returnFocus;
       returnFocus = null;
+      target.focus({ preventScroll: true });
+      if (document.activeElement !== target) open.focus({ preventScroll: true });
     });
     browse.addEventListener('click', (event) => {
       if (!plainClick(event)) return;
@@ -368,6 +405,11 @@
     });
 
     dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !event.isComposing) {
+        event.preventDefault();
+        dialog.close();
+        return;
+      }
       if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       const links = Array.from(results.querySelectorAll('a'));
       const current = links.indexOf(event.target);
@@ -402,7 +444,7 @@
       const command = event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey);
       if (!slash && !command) return;
       event.preventDefault();
-      showSearch();
+      showSearch(document.activeElement);
     });
   }
 

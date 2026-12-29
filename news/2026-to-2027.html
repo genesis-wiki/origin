@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'">
+  <meta name="description" content="Introducing ORIGIN v0.8.0. Try an alternate dispatch rule, replay both histories, or get the release files.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>ORIGIN v0.8.0 — News</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="news.css">
+  <script defer src="../site.js"></script>
+  <script defer src="news.js"></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="40" height="40"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <div class="mast-group">
+        <p class="mast-group-label" aria-hidden="true">Explore</p>
+        <ul aria-label="Explore">
+          <li><a href="../rule/index.html" >Try a rule</a></li>
+          <li><a href="../compare/index.html" >Compare data</a></li>
+          <li><a href="../results/index.html" >Results</a></li>
+        </ul>
+      </div>
+      <div class="mast-group mast-group-reading">
+        <p class="mast-group-label" aria-hidden="true">Read</p>
+        <ul aria-label="Read">
+          <li><a class="mast-docs" href="../docs/index.html" >Docs<svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-contents" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.05 3.2h11.9v13.6H4.05zM7.35 3.2v13.6M9.95 6.75h3.5M9.95 10h3.5M9.95 13.25h2.4"/></svg></a></li>
+          <li><a class="mast-news" href="../news/index.html" aria-current="page">News</a></li>
+          <li><a href="../whitepaper/index.html" >White paper</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+<p class="rights-line">Public reading only. <a href="../terms/index.html">Permission from dwgx</a> is required before using the code.</p>
+<main id="main" class="news news-issue" tabindex="-1">
+  <article aria-labelledby="dispatch-title">
+    <header class="news-release-header">
+      <div class="news-width news-running">
+        <a class="news-link" href="index.html"><span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--back" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span> News</a>
+        <p class="news-meta"><span class="news-label">First release</span><time datetime="2026-12-30">30 December 2026</time></p>
+      </div>
+      <div class="news-width news-issue-lead">
+        <h1 class="news-headline" id="dispatch-title">ORIGIN v0.8.0</h1>
+        <p class="news-deck">Change a rule. Keep both histories.</p>
+        <p class="news-lead-intro">Start from a saved step, try a different rule, and compare what follows. Replay both histories locally, or send them to another person to check.</p>
+        <div class="news-hero-actions">
+          <a class="news-primary" href="#comparison">See the comparison <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--jump" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.25v14.5m-5.5-5.5 5.5 5.5 5.5-5.5"/>
+</svg></span></a>
+          <details class="news-release-menu">
+            <summary>Download v0.8.0 <svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-chevron-down" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5.05 7.85 4.95 4.95 4.95-4.95"/></svg></summary>
+            <div class="news-release-options">
+              <ul>
+                <li><a href="#windows-download">Windows x64 program</a></li>
+                <li><a href="#source-download">Program source</a></li>
+                <li><a href="#offline-download">Offline website</a></li>
+                <li><a href="#site-source-download">Website source</a></li>
+                <li><a href="#download-checksums">SHA256SUMS</a></li>
+              </ul>
+              <a href="#downloads">All files and verification steps <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+            </div>
+          </details>
+        </div>
+      </div>
+      <figure class="news-width news-release-figure">
+        <img class="news-cover" src="dispatch.svg" width="1600" height="900" fetchpriority="high" alt="An engraved freight terminal at dusk, with one railway branching toward two wharves beneath a vermilion gantry.">
+        <figcaption><cite>The Night Dispatch</cite><span>One starting point, two continuations.</span></figcaption>
+      </figure>
+    </header>
+
+    <section class="news-width news-chapter news-queue" id="comparison" aria-labelledby="queue-title">
+      <div>
+        <p class="news-label">Worked comparison</p>
+        <h2 id="queue-title">What changes after shift four?</h2>
+        <p>Four orders arrive each shift. The original rule ships up to three. Both runs have four orders waiting after shift 4; after that, the revised rule can ship up to five.</p>
+        <p id="queue-reading">The counts first differ at the end of shift 5: five orders are waiting under the original rule and three under the revision. By shift 12 the revision has cleared the queue, while the original still has 12 orders waiting.</p>
+        <table class="news-ledger">
+          <caption>Orders waiting at shift close</caption>
+          <thead>
+            <tr><th scope="col">Waiting after shift</th><th scope="col">Original<span>Up to 3</span></th><th scope="col">Revised<span>Up to 5</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">4</th><td>4</td><td>4</td></tr>
+            <tr><th scope="row">5</th><td>5</td><td>3</td></tr>
+            <tr><th scope="row">12</th><td>12</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p class="news-note">That is the first difference in the queue count, not a check of every change in hidden state.</p>
+      </div>
+      <figure class="news-film">
+        <video src="../art/queue.mp4" poster="../art/queue-poster.png" width="960" height="632" controls playsinline muted preload="none" aria-label="Orders waiting under shipping limits of three or five per shift" aria-describedby="queue-reading">The shift counts are also given in the table.</video>
+        <figcaption><span>Silent illustrated comparison</span><a class="news-link" href="../art/queue.mp4">Open the MP4 <svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-open" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.35 4.6H3.8v11.6h11.6v-5.55M10.15 3.4h6.45v6.45M16.6 3.4 9.2 10.8"/></svg></a></figcaption>
+      </figure>
+    </section>
+
+    <section class="news-exercise" id="make-a-change" aria-labelledby="change-title">
+      <div class="news-width news-chapter">
+        <div>
+          <p class="news-label">Try it yourself</p>
+          <h2 id="change-title">Make one change</h2>
+          <a class="news-link" href="../rule/index.html">Open the rule comparison <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+        </div>
+        <div>
+          <p>Keep <strong>Original capacity</strong> at 3. Set <strong>Revised capacity</strong> to 4 instead of 5. Leave the change after shift 4 and the next eight shifts alone, then choose <strong>Run both rules</strong>.</p>
+          <p>Now the team ships as many orders as arrive. At the end of shift 5, the revised queue has four orders. At the end of shift 12, it still has four. <strong>Keeping up is not clearing the backlog.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-width news-chapter news-handoff" id="handoff" aria-labelledby="handoff-title">
+      <div>
+        <p class="news-label">Replay and verification</p>
+        <h2 id="handoff-title">What can the next person check?</h2>
+        <p>In the rule comparison, choose <strong>Download comparison (.zip)</strong>. The archive gives you <code>original.star</code>, <code>revision.star</code>, <code>comparison.json</code>, and instructions for the run you chose. It does not contain native histories.</p>
+        <p>In both dispatch examples, the original queue ends shift 12 with 12 orders waiting. The revised queue ends with 4 if you made the change above, or 0 in the film’s comparison.</p>
+        <p>Read the white paper on <a href="../whitepaper/index.html">what a handoff lets you verify</a>.</p>
+      </div>
+      <div class="news-commands">
+        <h3>Make a pair to send</h3>
+        <p>These commands assume a trusted, compatible <code>origin-world</code> on your <code>PATH</code>. If you’re using the Windows portable program without adding it to <code>PATH</code>, replace <code>origin-world</code> in either command with <code>&amp; 'C:\path\to\origin-world.exe'</code> in PowerShell, using the executable’s actual absolute path.</p>
+        <p>Review both rule files before trusting them. Run this from the folder with those files, using an unused output path for <code>pair</code>:</p>
+        <pre tabindex="0" aria-label="Make a pair command"><code>origin-world fork-rules --trusted-original original.star --trusted-revision revision.star --at 4 --steps 8 --out pair</code></pre>
+        <p>Send the whole <code>pair</code> directory. Tell the recipient separately to expect the cut at shift 4. The <a href="../docs/rules/edit-a-task.html#compare-and-carry-both-futures-together">packaging guide</a> uses a different rule and shows how to include a separate receipt.</p>
+        <h3>Check the received pair</h3>
+        <p>Review both embedded rule files before trusting them and confirm that the expected cut is shift 4. From the directory containing your local copy of the received <code>pair</code>, run:</p>
+        <pre tabindex="0" aria-label="Check a pair command"><code>origin-world verify-rules --trust-local-rules --at 4 pair</code></pre>
+        <p>A successful check replays both histories with the supplied rules and confirms that they share the same recorded prefix through shift 4. <a href="../docs/rules/edit-a-task.html#verify-both-futures-after-transfer">Follow the verification guide</a> to compare the result with the sender’s separate receipt.</p>
+        <p>“Original” and “revised” name the two runs. Replay does not authenticate the people who wrote or sent the files, establish which rule file was written first, or show whether the rules are a good model.</p>
+      </div>
+    </section>
+
+    <section class="news-width news-chapter news-method" id="transport" aria-labelledby="transport-title">
+      <div>
+        <p class="news-label">Research result</p>
+        <h2 id="transport-title">The total was right. Where was the water?</h2>
+      </div>
+      <div>
+        <p>The two-cell transport example starts with 24 kg of water vapor. After 32 steps, carrying the fractional remainder between steps leaves 13 kg in the first cell and 11 kg in the second. Transferring only whole kilograms per step without carrying that remainder leaves 24 kg in the first and none in the second.</p>
+        <p>Both runs pass a check of total mass. That check does not tell you whether any water reached the second cell. This is a test of how finite-precision transfers are accounted for under a prescribed flow, not a weather forecast.</p>
+        <p>To pause a run, save a <a href="https://github.com/origin-realm/origin/blob/v0.8.0/world/earth/weather/dyn/TRANSPORT-SESSION.md#portable-checkpoints" rel="noreferrer noopener">transport checkpoint</a> with <code>Checkpoint</code>. In another process, <code>ResumeTransportCheckpoint</code> restores the exact state, including fractions the printed totals cannot recover. You still supply the next flows and how to split them. A checkpoint alone cannot tell you who sent it or whether it is the latest one.</p>
+        <div class="news-links">
+          <a class="news-link" href="../results/transport.html">Step through the transfer <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+          <a class="news-link" href="../docs/worlds/transport.html#check-what-survives-a-batch-boundary">Check the batch boundary <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-downloads" id="downloads" aria-labelledby="downloads-title" data-version="ORIGIN v0.8.0">
+      <div class="news-width news-chapter">
+        <div class="news-download-intro">
+          <p class="news-label">ORIGIN v0.8.0</p>
+          <h2 id="downloads-title">Get the release files</h2>
+          <p>Choose the archive for your task. Check its SHA-256 against a trusted checksum list before opening it.</p>
+          <div class="news-links">
+            <a class="news-link" href="https://github.com/origin-realm/origin/releases/tag/v0.8.0" rel="noreferrer noopener">v0.8.0 release <svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-open" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.35 4.6H3.8v11.6h11.6v-5.55M10.15 3.4h6.45v6.45M16.6 3.4 9.2 10.8"/></svg></a>
+            <a class="news-link" href="../docs/start/first-run.html">Local first run <span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--next" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 12h14.5m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+</svg></span></a>
+          </div>
+        </div>
+        <dl class="news-files">
+          <div class="news-file" id="windows-download" data-package="windows">
+            <dt>
+              <a class="news-file-link" data-package-link href="https://github.com/origin-realm/origin/releases/download/v0.8.0/ORIGIN-windows-amd64.zip" rel="noreferrer noopener">
+                <span class="news-file-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-windows" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 13v-3.4A2.6 2.6 0 0 1 19.6 7h8.8a2.6 2.6 0 0 1 2.6 2.6V13"/>
+<path d="M9 13h30a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z"/>
+<rect x="16.5" y="19" width="15" height="12" rx="1.7"/>
+<path d="m20 22.8 2.8 2.2-2.8 2.2m5.3 0h3.1"/>
+<path stroke-width="1.2" d="M5 24h11.5m15 0H43M12 40v-5h24v5M13 13v4m22-4v4"/>
+<path stroke-width=".9" d="M8.5 29v5.5m2-3v4m27-4v4m2-6.5v5.5M18 37.5h12"/></svg></span>
+                <span class="news-file-name"><strong>Windows x64 program</strong><code data-filename>ORIGIN-windows-amd64.zip</code></span>
+                <span class="news-file-download" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-download" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2.95v9.05m-3-3 3 3 3-3M3.1 11.9v4.55h13.8V11.9"/></svg><span>↓</span><span class="news-download-label">Download</span></span>
+              </a>
+            </dt>
+            <dd>
+              <p class="news-file-description">The portable program for Windows x64. No Go required.</p>
+              <details class="news-file-steps">
+                <summary>Check &amp; open<span class="news-file-sr"> the Windows x64 program</span> <span class="news-file-chevron" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-chevron-down" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5.05 7.85 4.95 4.95 4.95-4.95"/></svg><span>⌄</span></span></summary>
+                <div class="news-file-instructions">
+                  <p>Run this from the folder containing the archive:</p>
+                  <div class="news-file-guide" data-guide="powershell">
+                    <p data-shell>Windows PowerShell 5.1</p>
+                    <pre><code data-command>Get-FileHash -Algorithm SHA256 -LiteralPath .\ORIGIN-windows-amd64.zip | Select-Object -ExpandProperty Hash</code></pre>
+                  </div>
+                  <p data-compare>Find the line for <code>ORIGIN-windows-amd64.zip</code> in a trusted <a href="#download-checksums"><code>SHA256SUMS</code></a>. Compare all 64 characters with the local hash, ignoring letter case. If the line is missing, appears more than once, or the hashes differ, do not open or install the archive.</p>
+                  <p data-entry>Unzip the archive and open <code>ORIGIN-windows-amd64/START-HERE.txt</code>.</p>
+                  <div class="news-file-copy" data-copy-controls hidden>
+                    <button type="button" data-copy-steps>
+                      <span class="news-copy-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-copy" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13.8H3.05V3.05h7.8l1.25 1.25M7.3 6h7l3.15 3.15v7.8H7.3zM14.3 6v3.15h3.15"/></svg></span>
+                      <span class="news-copied-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-copied" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.8 10.55l4.25 3.9 8.3-8.85" stroke-width="1.95"/></svg><span>✓</span></span>
+                      <span data-copy-label>Copy steps</span><span class="news-file-sr"> for the Windows x64 program</span>
+                    </button>
+                    <p data-copy-status role="status"></p>
+                    <div class="news-file-manual" data-copy-fallback hidden>
+                      <label for="windows-manual-copy">Steps to copy manually</label>
+                      <textarea id="windows-manual-copy" rows="8" readonly spellcheck="false"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </dd>
+          </div>
+          <div class="news-file" id="source-download" data-package="source">
+            <dt>
+              <a class="news-file-link" data-package-link href="https://github.com/origin-realm/origin/releases/download/v0.8.0/origin-public-source.zip" rel="noreferrer noopener">
+                <span class="news-file-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-source" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 32V7h19.5L37 15.5V37H14Z"/>
+<path d="M28.5 7v8.5H37M9 32h5v5"/>
+<path stroke-width="1.2" d="M37 11h3v29H13v-3m27-22h3v28H17v-3M13 11h10m-10 3h6"/>
+<path d="m19 20-4.2 4 4.2 4m7-8 4.2 4-4.2 4m-2-10-3 12"/>
+<path stroke-width=".9" d="M19 34h3m2.6 0h3m2.6 0h3M21 40v3m3-3v3m3-3v3"/></svg></span>
+                <span class="news-file-name"><strong>Program source</strong><code data-filename>origin-public-source.zip</code></span>
+                <span class="news-file-download" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-download" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2.95v9.05m-3-3 3 3 3-3M3.1 11.9v4.55h13.8V11.9"/></svg><span>↓</span><span class="news-download-label">Download</span></span>
+              </a>
+            </dt>
+            <dd>
+              <p class="news-file-description">Build on Linux or Windows, or use a Go package in your own module. Go 1.26.7 is the reference toolchain.</p>
+              <details class="news-file-steps">
+                <summary>Check &amp; open<span class="news-file-sr"> the program source</span> <span class="news-file-chevron" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-chevron-down" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5.05 7.85 4.95 4.95 4.95-4.95"/></svg><span>⌄</span></span></summary>
+                <div class="news-file-instructions">
+                  <fieldset class="news-file-platforms" data-platforms hidden>
+                    <legend>Choose your shell</legend>
+                    <label><input type="radio" name="source-shell" data-platform value="linux" checked> Linux</label>
+                    <label><input type="radio" name="source-shell" data-platform value="powershell"> Windows PowerShell 5.1</label>
+                  </fieldset>
+                  <p>Run this from the folder containing the archive:</p>
+                  <div class="news-file-guide" data-guide="linux">
+                    <p data-shell>Linux</p>
+                    <pre><code data-command>sha256sum -- origin-public-source.zip</code></pre>
+                  </div>
+                  <div class="news-file-guide" data-guide="powershell">
+                    <p data-shell>Windows PowerShell 5.1</p>
+                    <pre><code data-command>Get-FileHash -Algorithm SHA256 -LiteralPath .\origin-public-source.zip | Select-Object -ExpandProperty Hash</code></pre>
+                  </div>
+                  <p data-compare>Find the line for <code>origin-public-source.zip</code> in a trusted <a href="#download-checksums"><code>SHA256SUMS</code></a>. Compare all 64 characters with the local hash, ignoring letter case. If the line is missing, appears more than once, or the hashes differ, do not open or install the archive.</p>
+                  <p data-entry>After the hashes match, unzip the archive and read <code>origin/README.md</code>. Build from <code>origin/</code>, where the README and <code>go.mod</code> sit, on Linux or Windows with Go (reference toolchain: 1.26.7). To use one Go package, put your module next to the extracted <code>origin/</code> directory and <a href="../docs/libraries/use-go.html#start-from-an-origin-source-root">point <code>go.mod</code> at <code>../origin</code></a>.</p>
+                  <p>Then <a href="../docs/libraries/archive-records.html">archive your own log</a>. Read the <a href="https://github.com/origin-realm/origin/blob/v0.8.0/docs/fieldbook/index.md" rel="noreferrer noopener">twelve illustrated studies</a> in the source release, or use the offline website to browse the <a href="../results/index.html">interactive Results collection</a>.</p>
+                  <div class="news-file-copy" data-copy-controls hidden>
+                    <button type="button" data-copy-steps>
+                      <span class="news-copy-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-copy" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13.8H3.05V3.05h7.8l1.25 1.25M7.3 6h7l3.15 3.15v7.8H7.3zM14.3 6v3.15h3.15"/></svg></span>
+                      <span class="news-copied-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-copied" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.8 10.55l4.25 3.9 8.3-8.85" stroke-width="1.95"/></svg><span>✓</span></span>
+                      <span data-copy-label>Copy steps</span><span class="news-file-sr"> for the program source</span>
+                    </button>
+                    <p data-copy-status role="status"></p>
+                    <div class="news-file-manual" data-copy-fallback hidden>
+                      <label for="source-manual-copy">Steps to copy manually</label>
+                      <textarea id="source-manual-copy" rows="8" readonly spellcheck="false"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </dd>
+          </div>
+          <div class="news-file" id="offline-download" data-package="offline">
+            <dt>
+              <a class="news-file-link" data-package-link href="https://github.com/origin-realm/origin/releases/download/v0.8.0/ORIGIN-site.zip" rel="noreferrer noopener">
+                <span class="news-file-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-offline" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 11 12-4 13 5 13-4v29l-13 4-13-5-12 4Z"/>
+<path stroke-width="1.2" d="M17 7v29m13-24v29"/>
+<path d="M22 26l1-5h3l1 5m-5-5v-3l2.5-2 2.5 2v3m-6 5h7"/>
+<path stroke-width=".9" d="M23 18.5h3M19.5 18l-1.2-.8m1.2 3.8-1.2.8m9.5 7-5 1.7m-2.8 1-1.1.4"/>
+<path stroke-width="1.2" d="M7.5 26c1.7-2 2.6-4.7 2.3-7.3-.2-2 1.6-4.8 4.5-6.1M9 30c1.7-.1 3.9-1.2 5.4-2.7m-4.6 5.2c1.4-.2 2.9-.9 4.5-1.8"/>
+<circle cx="36.5" cy="19" r="4" stroke-width="1.1"/>
+<path stroke-width="1.1" d="m35.2 21.1.5-2.8 2.1-1.4-.5 2.8ZM33 30c1.5-1.4 2.7-1.4 4 0s2.4 1.4 3.8 0"/>
+<path stroke-width=".9" d="M33 33.5c1.5-1.4 2.7-1.4 4 0"/></svg></span>
+                <span class="news-file-name"><strong>Website for offline reading</strong><code data-filename>ORIGIN-site.zip</code></span>
+                <span class="news-file-download" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-download" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2.95v9.05m-3-3 3 3 3-3M3.1 11.9v4.55h13.8V11.9"/></svg><span>↓</span><span class="news-download-label">Download</span></span>
+              </a>
+            </dt>
+            <dd>
+              <p class="news-file-description">Browse the site and documentation offline. This is not the site source or the program.</p>
+              <details class="news-file-steps">
+                <summary>Check &amp; open<span class="news-file-sr"> the offline website</span> <span class="news-file-chevron" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-chevron-down" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5.05 7.85 4.95 4.95 4.95-4.95"/></svg><span>⌄</span></span></summary>
+                <div class="news-file-instructions">
+                  <fieldset class="news-file-platforms" data-platforms hidden>
+                    <legend>Choose your shell</legend>
+                    <label><input type="radio" name="offline-shell" data-platform value="linux" checked> Linux</label>
+                    <label><input type="radio" name="offline-shell" data-platform value="powershell"> Windows PowerShell 5.1</label>
+                  </fieldset>
+                  <p>Run this from the folder containing the archive:</p>
+                  <div class="news-file-guide" data-guide="linux">
+                    <p data-shell>Linux</p>
+                    <pre><code data-command>sha256sum -- ORIGIN-site.zip</code></pre>
+                  </div>
+                  <div class="news-file-guide" data-guide="powershell">
+                    <p data-shell>Windows PowerShell 5.1</p>
+                    <pre><code data-command>Get-FileHash -Algorithm SHA256 -LiteralPath .\ORIGIN-site.zip | Select-Object -ExpandProperty Hash</code></pre>
+                  </div>
+                  <p data-compare>Find the line for <code>ORIGIN-site.zip</code> in a trusted <a href="#download-checksums"><code>SHA256SUMS</code></a>. Compare all 64 characters with the local hash, ignoring letter case. If the line is missing, appears more than once, or the hashes differ, do not open or install the archive.</p>
+                  <p data-entry>Unzip the archive, keep the <code>ORIGIN-site/</code> folder intact, and open <code>ORIGIN-site/index.html</code>. The site includes its documentation.</p>
+                  <div class="news-file-copy" data-copy-controls hidden>
+                    <button type="button" data-copy-steps>
+                      <span class="news-copy-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-copy" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13.8H3.05V3.05h7.8l1.25 1.25M7.3 6h7l3.15 3.15v7.8H7.3zM14.3 6v3.15h3.15"/></svg></span>
+                      <span class="news-copied-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-copied" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.8 10.55l4.25 3.9 8.3-8.85" stroke-width="1.95"/></svg><span>✓</span></span>
+                      <span data-copy-label>Copy steps</span><span class="news-file-sr"> for the offline website</span>
+                    </button>
+                    <p data-copy-status role="status"></p>
+                    <div class="news-file-manual" data-copy-fallback hidden>
+                      <label for="offline-manual-copy">Steps to copy manually</label>
+                      <textarea id="offline-manual-copy" rows="8" readonly spellcheck="false"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </dd>
+          </div>
+          <div class="news-file" id="site-source-download" data-package="site-source">
+            <dt>
+              <a class="news-file-link" data-package-link href="https://github.com/origin-realm/origin/releases/download/v0.8.0/ORIGIN-site-source.zip" rel="noreferrer noopener">
+                <span class="news-file-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-site-source" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.5" y="8" width="37" height="31" rx="3.3"/>
+<path d="M5.5 15.5h37"/>
+<g fill="currentColor" stroke="none">
+  <circle cx="10.5" cy="11.8" r=".75"/><circle cx="13.5" cy="11.8" r=".75"/><circle cx="16.5" cy="11.8" r=".75"/>
+</g>
+<path stroke-width=".9" d="M26 11.8h12m-9.5 8.4v14.6"/>
+<rect x="10.5" y="20.5" width="13.7" height="7" rx=".6" stroke-width="1.2"/>
+<path stroke-width="1.2" d="M10.5 31.3h13.7m-13.7 3.3h9.5m13.4-12-2.1 2.8 2.1 2.8m3.3-5.6 2.1 2.8-2.1 2.8"/>
+<path stroke-width=".9" d="m14 25.7 2.8-2.8 2 2 1.2-1.2 1.8 2M32 32h6m-6 2.9h3.6"/></svg></span>
+                <span class="news-file-name"><strong>Website source</strong><code data-filename>ORIGIN-site-source.zip</code></span>
+                <span class="news-file-download" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-download" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2.95v9.05m-3-3 3 3 3-3M3.1 11.9v4.55h13.8V11.9"/></svg><span>↓</span><span class="news-download-label">Download</span></span>
+              </a>
+            </dt>
+            <dd>
+              <p class="news-file-description">Edit and rebuild this website, not the program. Requires Python 3.11 or later.</p>
+              <details class="news-file-steps">
+                <summary>Check &amp; open<span class="news-file-sr"> the website source</span> <span class="news-file-chevron" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-chevron-down" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5.05 7.85 4.95 4.95 4.95-4.95"/></svg><span>⌄</span></span></summary>
+                <div class="news-file-instructions">
+                  <fieldset class="news-file-platforms" data-platforms hidden>
+                    <legend>Choose your shell</legend>
+                    <label><input type="radio" name="site-source-shell" data-platform value="linux" checked> Linux</label>
+                    <label><input type="radio" name="site-source-shell" data-platform value="powershell"> Windows PowerShell 5.1</label>
+                  </fieldset>
+                  <p>Run this from the folder containing the archive:</p>
+                  <div class="news-file-guide" data-guide="linux">
+                    <p data-shell>Linux</p>
+                    <pre><code data-command>sha256sum -- ORIGIN-site-source.zip</code></pre>
+                  </div>
+                  <div class="news-file-guide" data-guide="powershell">
+                    <p data-shell>Windows PowerShell 5.1</p>
+                    <pre><code data-command>Get-FileHash -Algorithm SHA256 -LiteralPath .\ORIGIN-site-source.zip | Select-Object -ExpandProperty Hash</code></pre>
+                  </div>
+                  <p data-compare>Find the line for <code>ORIGIN-site-source.zip</code> in a trusted <a href="#download-checksums"><code>SHA256SUMS</code></a>. Compare all 64 characters with the local hash, ignoring letter case. If the line is missing, appears more than once, or the hashes differ, do not open or install the archive.</p>
+                  <p data-entry>Unzip the archive and open <code>ORIGIN-site-source/README.md</code>. Follow that README to rebuild the website with Python 3.11 or later.</p>
+                  <div class="news-file-copy" data-copy-controls hidden>
+                    <button type="button" data-copy-steps>
+                      <span class="news-copy-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-copy" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13.8H3.05V3.05h7.8l1.25 1.25M7.3 6h7l3.15 3.15v7.8H7.3zM14.3 6v3.15h3.15"/></svg></span>
+                      <span class="news-copied-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-copied" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.8 10.55l4.25 3.9 8.3-8.85" stroke-width="1.95"/></svg><span>✓</span></span>
+                      <span data-copy-label>Copy steps</span><span class="news-file-sr"> for the website source</span>
+                    </button>
+                    <p data-copy-status role="status"></p>
+                    <div class="news-file-manual" data-copy-fallback hidden>
+                      <label for="site-source-manual-copy">Steps to copy manually</label>
+                      <textarea id="site-source-manual-copy" rows="8" readonly spellcheck="false"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </dd>
+          </div>
+          <div class="news-file news-file--checksum">
+            <dt>
+              <a class="news-file-link" id="download-checksums" href="https://github.com/origin-realm/origin/releases/download/v0.8.0/SHA256SUMS" rel="noreferrer noopener">
+                <span class="news-file-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-checksum" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M29.5 16.2V7H9a2 2 0 0 0-2 2v31a2 2 0 0 0 2 2h18.5a2 2 0 0 0 2-2v-3.8"/>
+<path d="M11.5 12h11"/>
+<path stroke-width="1.2" d="M15 17h9m-9 5.5h6m-6 5.5h6m-6 5.5h8m-8 4.5h9M11 16.2v1.6m0 3.9v1.6m0 3.9v1.6m0 3.9v1.6m0 2.9v1.6"/>
+<circle cx="31.5" cy="26.2" r="9.5"/>
+<path d="m37.1 33.9 5.8 5.8a1.65 1.65 0 0 0 2.3-2.3l-5.8-5.8"/>
+<path stroke-width="1.2" d="M26.4 24.3h3.2m2.5 0h3.4m-9.1 4h3.2m2.5 0h3.4"/>
+<path stroke-width=".9" d="M25.4 21.9a7.4 7.4 0 0 1 3.6-2.7m8 10.8a7.4 7.4 0 0 1-3.2 2.6"/></svg></span>
+                <span class="news-file-name"><strong>Download checksums</strong><code>SHA256SUMS</code></span>
+                <span class="news-file-download" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-download" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2.95v9.05m-3-3 3 3 3-3M3.1 11.9v4.55h13.8V11.9"/></svg><span>↓</span><span class="news-download-label">Download</span></span>
+              </a>
+            </dt>
+            <dd>
+              <p class="news-file-description" id="checksum-scope">One list for all four archives. A matching SHA-256 checks the downloaded bytes against a trusted list; it does not establish the publisher’s identity.</p>
+            </dd>
+          </div>
+        </dl>
+        <div class="news-download-notes">
+          <p>This is a public reference release. <strong>Obtain prior written permission from dwgx</strong> before using these files, running commands or adapting the materials. Third-party terms and earlier grants are unchanged. See the <a href="../terms/index.html">terms</a> and <a href="../NOTICES.txt">credits</a>.</p>
+          <aside class="news-scope" aria-labelledby="scope-title">
+            <h3 id="scope-title">What was checked</h3>
+            <p>On Windows x64, the packaged program ran without Go in PowerShell 5.1 for temperature comparisons, rule branches, and handoff.</p>
+            <p>On Linux, a CLI built from source ran Catchment to step 3. A second process read the saved history. Look for <code>head</code> and <code>step</code> both at 3, <code>verified: true</code>, and the digest. These checks cover specific paths, not every feature or platform.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <div class="endmatter-brand">
+      <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+      <a class="endmatter-repository" href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+    </div>
+    <nav aria-label="More from ORIGIN">
+      <div class="endmatter-group">
+        <h2>Use ORIGIN</h2>
+        <ul>
+          <li><a href="../docs/start/first-run.html">Run locally</a></li>
+          <li><a href="../handoff/index.html" >Check a handoff</a></li>
+          <li><a href="../evidence/index.html">Inspect a decision</a></li>
+        </ul>
+      </div>
+      <div class="endmatter-group">
+        <h2>Read</h2>
+        <ul>
+          <li><a href="../docs/index.html">Documentation</a></li>
+          <li><a href="../news/index.html">News</a></li>
+          <li><a href="../results/index.html">Explore results</a></li>
+          <li><a href="../docs/llms.txt">Agent index</a></li>
+        </ul>
+      </div>
+      <div class="endmatter-group endmatter-project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/origin-realm/origin/releases/tag/v0.8.0" rel="noopener noreferrer">Release v0.8.0<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a></li>
+          <li><a href="../NOTICES.txt">Credits</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="endmatter-licenses"><a href="../terms/index.html" >Terms</a> <span>Public reading only. Other uses require prior written permission from dwgx.</span></p>
+  </div>
+</footer>
+</body>
+</html>

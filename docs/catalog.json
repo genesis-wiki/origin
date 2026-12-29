@@ -4,18 +4,18 @@
   "source": {
     "module": "github.com/origin-realm/origin",
     "goVersion": "1.23",
-    "sourceDigest": "sha256:c0820de78411cb8fccb5b97396afd1af460fd006ec6e66b5c87699104fc05516",
+    "sourceDigest": "sha256:2c61af94245d38df12d81b2ff22bdc48780489c24f4573814a15d19c91819194",
     "sourceDigestScope": "go.mod and inventoried Go files (names and original bytes)"
   },
   "counts": {
-    "sourceDirectories": 181,
-    "nonTestGoFiles": 1332,
-    "externalPackageDirectories": 124,
+    "sourceDirectories": 182,
+    "nonTestGoFiles": 1344,
+    "externalPackageDirectories": 125,
     "commandDirectories": 29,
     "internalDirectories": 30,
     "directoriesWithBuildConstraints": 20,
     "buildConstrainedFiles": 74,
-    "documentedDirectories": 178
+    "documentedDirectories": 179
   },
   "packages": [
     {
@@ -823,6 +823,21 @@
       }
     },
     {
+      "directory": "cmd/origin-world/witnessbook",
+      "packageNames": [
+        "witnessbook"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds",
+        "anchor": "write-one-encounter-in-witness"
+      }
+    },
+    {
       "directory": "cmd/sanctify-aion",
       "packageNames": [
         "main"
@@ -1180,7 +1195,7 @@
       "kind": "package",
       "visibility": "external",
       "goDiscoveryIgnored": false,
-      "fileCount": 3,
+      "fileCount": 5,
       "constrainedFiles": [],
       "docs": {
         "id": "runtime/installation-and-callbudget"
@@ -1412,7 +1427,7 @@
       "kind": "package",
       "visibility": "external",
       "goDiscoveryIgnored": false,
-      "fileCount": 6,
+      "fileCount": 7,
       "constrainedFiles": [],
       "docs": {
         "id": "libraries/recall-and-policy"
@@ -1711,7 +1726,7 @@
       "kind": "package",
       "visibility": "external",
       "goDiscoveryIgnored": false,
-      "fileCount": 17,
+      "fileCount": 18,
       "constrainedFiles": [],
       "docs": {
         "id": "libraries/archive-records"
@@ -2394,7 +2409,7 @@
       "kind": "package",
       "visibility": "external",
       "goDiscoveryIgnored": false,
-      "fileCount": 17,
+      "fileCount": 22,
       "constrainedFiles": [],
       "docs": {
         "id": "worlds/transport"
@@ -2438,7 +2453,7 @@
       "kind": "package",
       "visibility": "internal",
       "goDiscoveryIgnored": false,
-      "fileCount": 5,
+      "fileCount": 6,
       "constrainedFiles": [],
       "docs": {
         "id": "worlds/transport"
@@ -2846,7 +2861,7 @@
       "kind": "package",
       "visibility": "external",
       "goDiscoveryIgnored": false,
-      "fileCount": 22,
+      "fileCount": 23,
       "constrainedFiles": [
         {
           "file": "portable_file_posix.go",

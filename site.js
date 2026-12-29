@@ -201,9 +201,20 @@
     observer?.observe(video);
   }
 
+  function enhancePaperPrint() {
+    const button = document.querySelector('button#paper-print[type="button"][hidden]');
+    if (!button || typeof window.print !== "function") return;
+
+    button.addEventListener("click", (event) => {
+      if (event.isTrusted) window.print();
+    });
+    button.hidden = false;
+  }
+
   function init() {
     enhanceMenu();
     enhanceFilm();
+    enhancePaperPrint();
   }
 
   if (document.readyState === "loading") {

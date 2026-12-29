@@ -19,7 +19,7 @@
 <a class="skip-main" href="#main">Skip to content</a>
 <header class="mast">
   <div class="mast-inner">
-    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="37" height="37"><span>ORIGIN</span></a>
+    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home" ><img src="../../mark.svg" alt="" width="40" height="40"><span>ORIGIN</span></a>
     <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
      fill="none" stroke="currentColor" stroke-width="1.75"
      stroke-linecap="round" stroke-linejoin="round">
@@ -30,30 +30,39 @@
   <path d="m6 6 12 12M18 6 6 18"/>
 </svg></span></button>
     <nav id="menu" aria-label="Main">
-      <a href="../../rule/index.html" >Try a rule</a>
-      <a href="../../compare/index.html" >Compare data</a>
-      <a href="../../handoff/index.html" >Check a handoff</a>
-      <a href="../../results/index.html" >Results</a>
-      <a href="../../docs/index.html" aria-current="page">Docs<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-     fill="none" stroke="currentColor" stroke-width="1.75"
-     stroke-linecap="round" stroke-linejoin="round">
-  <path d="M12 7v13m0-13C9.6 5.1 6.9 4.8 3.75 5.5v13c3.15-.7 5.85-.4 8.25 1.5 2.4-1.9 5.1-2.2 8.25-1.5v-13C17.1 4.8 14.4 5.1 12 7Z"/>
-</svg></span></a>
+      <div class="mast-group">
+        <p class="mast-group-label" aria-hidden="true">Explore</p>
+        <ul aria-label="Explore">
+          <li><a href="../../rule/index.html" >Try a rule</a></li>
+          <li><a href="../../compare/index.html" >Compare data</a></li>
+          <li><a href="../../results/index.html" >Results</a></li>
+        </ul>
+      </div>
+      <div class="mast-group mast-group-reading">
+        <p class="mast-group-label" aria-hidden="true">Read</p>
+        <ul aria-label="Read">
+          <li><a class="mast-docs" href="../../docs/index.html" aria-current="page">Docs<svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-contents" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.05 3.2h11.9v13.6H4.05zM7.35 3.2v13.6M9.95 6.75h3.5M9.95 10h3.5M9.95 13.25h2.4"/></svg></a></li>
+          <li><a class="mast-news" href="../../news/index.html" >News</a></li>
+          <li><a href="../../whitepaper/index.html" >White paper</a></li>
+        </ul>
+      </div>
     </nav>
   </div>
 </header>
+<p class="rights-line">Public reading only. <a href="../../terms/index.html">Permission from dwgx</a> is required before using the code.</p>
 <main class="docs" id="main" tabindex="-1">
 <a class="docs-skip-content" href="#docs-content">Skip to article</a>
 <div class="docs-topbar">
   <div class="docs-topbar-inner">
     <a href="../index.html" class="docs-home">ORIGIN Docs</a>
-    <a class="docs-markdown" href="worlds.md">Markdown</a>
+    <noscript><a class="docs-tool" href="../llms.txt">Guide index</a></noscript>
+    <a class="docs-markdown" href="worlds.md"><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-markdown" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.35" y="4.2" width="15.3" height="11.6" rx="1.05"/><path d="M4.65 12.45v-4.9L7.1 10l2.45-2.45v4.9M13.55 7.55v4.9m-1.65-1.65 1.65 1.65 1.65-1.65"/></svg><span>Markdown</span></a>
   </div>
 </div>
 <div class="docs-layout">
-<aside class="docs-sidebar">
+<aside class="docs-sidebar" id="docs-navigation">
 <details class="docs-nav-panel" open>
-<summary>Documentation menu</summary>
+<summary><span class="docs-summary-label">All guides</span><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-chevron-down" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5.05 7.85 4.95 4.95 4.95-4.95"/></svg></summary>
 <nav aria-label="Documentation pages">
 <div class="docs-nav-section"><p class="docs-nav-label">Get started</p><ul class="docs-nav-pages">
 <li><a href="../index.html">ORIGIN documentation</a></li>
@@ -120,9 +129,9 @@
 </nav>
 </details>
 </aside>
-<aside class="docs-toc">
+<aside class="docs-toc" id="docs-contents">
 <details class="docs-toc-panel" open>
-<summary>On this page</summary>
+<summary><span class="docs-summary-label">On this page</span><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-chevron-down" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5.05 7.85 4.95 4.95 4.95-4.95"/></svg></summary>
 <nav aria-label="On this page"><ol>
 <li class="docs-toc-depth-2"><a href="#ask-the-executable-what-is-installed">Ask the executable what is installed</a></li>
 <li class="docs-toc-depth-2"><a href="#choose-a-world-by-the-decision-you-want-to-test">Choose a world by the decision you want to test</a></li>
@@ -235,6 +244,7 @@
 <span class="p">&amp;</span> <span class="nv">$bin</span> <span class="p">-</span><span class="n">-json</span> <span class="n">show</span> <span class="p">-</span><span class="n">-root</span> <span class="s2">"</span><span class="s2">$</span><span class="s2">witnessHistory</span><span class="s2">"</span> <span class="p">-</span><span class="n">-world</span> <span class="n">witness</span> <span class="p">-</span><span class="n">-history</span> <span class="n">main</span>
 </code></pre>
 <p>Look for head 2, <code>state.status: &quot;closed&quot;</code>, and <code>state.choice.kind: &quot;skip&quot;</code>. To record an actual external action, <code>choose</code> with <code>act</code> instead records a pending request; the controller later supplies <code>settle</code> with the <code>state.choice.request</code> value as <code>request</code>, the current <code>at</code> cursor, and <code>result</code> of <code>success</code>, <code>failure</code>, or <code>unseen</code>. Match the cursor and pending request before writing; a successful write of a choice does not mean the action ran.</p>
+<p>For Go applications, <a href="https://github.com/origin-realm/origin/blob/v0.8.0/cmd/origin-world/witnessbook/README.md" rel="noreferrer noopener">Witness from Go</a> is a package for the built-in <code>witness</code> world, not a CLI command. Use <code>witnessbook.Open</code> on your library and history, record a window with <code>Observe</code>, and pass its <code>Cursor</code> to <code>Choose</code>. <code>skip</code> closes the observation; for <code>act</code>, save the pending <code>Ticket</code> with your job ID before dispatch, then pass it and the observed result to <code>Settle</code>. After a restart or unconfirmed write, reopen the same book and reconcile <code>Read</code> with your dispatch record; if the head moved past the attempted write, inspect its reported step with <code>ReadAt</code> before retrying. The package neither executes the external action nor authenticates its outcome.</p>
 <h2 id="when-the-world-is-not-in-the-list">When the world is not in the list</h2>
 <ul>
 <li><code>winter</code> is not an installed ID. The installed <code>snowpass</code> world does not read or migrate the older winter experiment; its weather and default route are generated. The source command <code>winter-lab</code> takes its own weather and run files.</li>
@@ -248,33 +258,53 @@
 <a class="docs-next" rel="next" href="worldpacks.html"><span class="docs-page-direction">Next</span> <span class="docs-page-title">Use native Go world packs</span></a>
 </nav>
 </div>
+
 </div>
+<template class="docs-control-art">
+  <svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-search" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.45" cy="8.45" r="4.95"/><path d="M12.05 12.05l4.55 4.55M6 8.45a2.45 2.45 0 0 1 2.45-2.45"/></svg><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-close" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.05 5.05l9.9 9.9m0-9.9-9.9 9.9"/></svg><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-copy" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.2 11H2.5V2.5h6.2l.8.8M6 5h5.4L14 7.6v5.9H6zM11.4 5v2.6H14"/></svg><svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-copied" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.1 8.35l3.5 3.35 6.5-7.1" stroke-width="1.85"/></svg>
+</template>
 </main>
 <footer class="endmatter">
   <div class="endmatter-inner">
-    <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+    <div class="endmatter-brand">
+      <a class="origin-brand" href="../../index.html" aria-label="ORIGIN home"><img src="../../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+      <a class="endmatter-repository" href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+    </div>
     <nav aria-label="More from ORIGIN">
-      <a href="../../docs/start/first-run.html">Run locally</a>
-      <a href="../../evidence/index.html">Inspect a decision</a>
-      <a href="../../results/index.html">Explore results</a>
-      <a href="../../docs/index.html">Documentation</a>
-      <a href="../../docs/llms.txt">Agent index<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+      <div class="endmatter-group">
+        <h2>Use ORIGIN</h2>
+        <ul>
+          <li><a href="../../docs/start/first-run.html">Run locally</a></li>
+          <li><a href="../../handoff/index.html" >Check a handoff</a></li>
+          <li><a href="../../evidence/index.html">Inspect a decision</a></li>
+        </ul>
+      </div>
+      <div class="endmatter-group">
+        <h2>Read</h2>
+        <ul>
+          <li><a href="../../docs/index.html">Documentation</a></li>
+          <li><a href="../../news/index.html">News</a></li>
+          <li><a href="../../results/index.html">Explore results</a></li>
+          <li><a href="../../docs/llms.txt">Agent index</a></li>
+        </ul>
+      </div>
+      <div class="endmatter-group endmatter-project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/origin-realm/origin/releases/tag/v0.8.0" rel="noopener noreferrer">Release v0.8.0<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
      fill="none" stroke="currentColor" stroke-width="1.75"
      stroke-linecap="round" stroke-linejoin="round">
   <path d="m5.5 18.5 13-13m-8 0h8v8"/>
-</svg></span></a>
-      <a href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-     fill="none" stroke="currentColor" stroke-width="1.75"
-     stroke-linecap="round" stroke-linejoin="round">
-  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
-</svg></span></a>
-      <a href="https://github.com/origin-realm/origin/releases/latest" rel="noopener noreferrer">Latest release<span aria-hidden="true"> <svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-     fill="none" stroke="currentColor" stroke-width="1.75"
-     stroke-linecap="round" stroke-linejoin="round">
-  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
-</svg></span></a>
-      <a href="../../NOTICES.txt">Credits</a>
+</svg></span></a></li>
+          <li><a href="../../NOTICES.txt">Credits</a></li>
+        </ul>
+      </div>
     </nav>
+    <p class="endmatter-licenses"><a href="../../terms/index.html" >Terms</a> <span>Public reading only. Other uses require prior written permission from dwgx.</span></p>
   </div>
 </footer>
 </body>

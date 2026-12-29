@@ -4,9 +4,13 @@ Build a program in your own Go module against a source copy, then choose an API 
 
 ## Start from an ORIGIN source root
 
-Use an existing source checkout, an unpacked source delivery, or the `host/source` directory of an already verified Host source handoff. Select the directory containing both `go.mod` and folders such as `chronos` and `seshat`. The module declaration is `github.com/origin-realm/origin`, with `go 1.23`. The path is an import identifier, not a promise that Go can download it. A binary-only installation is not a Go module.
+Use the directory containing `go.mod` in a complete source checkout or unpacked full source archive. Use that full tree for the `seshat/nearest` import check below.
 
-Install Go 1.23 or newer for your platform before working offline. Make a new directory for your project next to the source directory. In the following example the source directory is named `origin`; change the replacement if yours is elsewhere. Keep your project's files out of the source copy.
+If you already received and verified a [Host source handoff](https://github.com/origin-realm/origin/blob/v0.8.0/cmd/origin-handoff/README.md), use its `host/source` as a partial source root. It contains `chronos` for the [closed-log example](archive-records.md), not `seshat/nearest`. A Research handoff also contains the grid and its model types, but not `seshat/nearest`. The handoff is separate from the full source archive.
+
+Both source forms declare the module `github.com/origin-realm/origin`. The path is an import identifier, not a promise that Go can download it. A binary-only installation is not a Go module.
+
+Install a local Go toolchain before working offline. The source and the example below declare `go 1.23` as a minimum; for the release's reference toolchain see the [source setup](https://github.com/origin-realm/origin/blob/v0.8.0/README.md#first-five-minutes-make-a-history-and-check-it). Make a new directory for your project outside the source copy. In this example it is next to the full source directory named `origin`.
 
 In your project create `go.mod`:
 
@@ -22,7 +26,9 @@ replace github.com/origin-realm/origin => ../origin
 
 The placeholder version `v0.0.0` is not downloaded with this replacement. Pin or retain the actual source revision or verified source artifact separately: the replacement itself does not identify its contents.
 
-Choose the [closed-log example](archive-records.md) to build something that takes your own file, or put this smaller import check in `main.go`:
+For a verified Host handoff, change the replacement to the path to its `host/source` directory, relative to your own `go.mod`. For example, if `received` is next to your project, use `replace github.com/origin-realm/origin => ../received/host/source`. Then go straight to the [closed-log example](archive-records.md) and skip the import check below.
+
+With the full source tree you can use the [closed-log example](archive-records.md), or put this smaller import check in `main.go`:
 
 ```go
 package main
@@ -70,7 +76,7 @@ bfc0000000000000 bfc1178e8227e47c
 ## Check the offline boundary
 
 - `GOWORK=off` avoids a surrounding workspace selecting different modules. `GOTOOLCHAIN=local` uses the installed Go toolchain. `GOPROXY=off` prevents resolving missing modules through a proxy, and `-mod=readonly` keeps this a check of the existing module configuration.
-- Verify your own source replacement by running the import check above and the closed-log program with the same offline settings. For an isolated check, point `GOMODCACHE` at a new empty absolute directory before running each program. Compare the three binary64 word pairs above and check that decompressing your archive reproduces the original log bytes. These examples need no model credentials, world data bundle, ORIGIN command, or scientific reference corpus. Go builds the imported graph, not every package in the source tree.
+- With the full source tree, use the import check above or the closed-log program. With a verified Host handoff, use only the closed-log program here, under the same offline settings. For an isolated check, point `GOMODCACHE` at a new empty absolute directory before running each program. Compare the three binary64 word pairs if you ran the import check. If you archived a log, check that decompressing it reproduces the original log bytes. These examples need no model credentials, world data bundle, ORIGIN command, or scientific reference corpus. Go builds the imported graph, not every package in the source tree.
 - The root module also declares `go.starlark.net` and `golang.org/x/sys`. Other packages and operations such as `go mod tidy` or testing the entire source tree can need additional files or modules. Before taking another import offline, prepare its actual build graph, toolchain, platform and any required embedded files; test it with the intended configuration. If a dependency is missing, use an already provisioned module cache or a supplied local Go module proxy with its supplied checksums. Do not expect a local ORIGIN replacement to supply unrelated modules.
 - To use a supplied local module proxy *instead of* a source replacement, use its exact supplied module version and checksum information, omit the replacement, and point `GOPROXY` at that local file proxy with no network fallback. This is a different distribution method; without those supplied files, stick to the source-copy route above.
 

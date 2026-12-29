@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Survives a Handoff? · ORIGIN</title>
+  <link rel="alternate" type="text/markdown" href="README.md">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="../site.js"></script>
+  <link rel="stylesheet" href="../icons/actions.css">
+</head>
+<body class="paper-page">
+<a class="skip-main" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="origin-brand" href="../index.html" aria-label="ORIGIN home" ><img src="../mark.svg" alt="" width="40" height="40"><span>ORIGIN</span></a>
+    <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span id="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><svg class="origin-action-icon origin-action-icon--menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4.25 6.75h15.5M4.25 12h11M4.25 17.25h15.5"/>
+</svg><svg class="origin-action-icon origin-action-icon--close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</svg></span></button>
+    <nav id="menu" aria-label="Main">
+      <div class="mast-group">
+        <p class="mast-group-label" aria-hidden="true">Explore</p>
+        <ul aria-label="Explore">
+          <li><a href="../rule/index.html" >Try a rule</a></li>
+          <li><a href="../compare/index.html" >Compare data</a></li>
+          <li><a href="../results/index.html" >Results</a></li>
+        </ul>
+      </div>
+      <div class="mast-group mast-group-reading">
+        <p class="mast-group-label" aria-hidden="true">Read</p>
+        <ul aria-label="Read">
+          <li><a class="mast-docs" href="../docs/index.html" >Docs<svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-contents" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.05 3.2h11.9v13.6H4.05zM7.35 3.2v13.6M9.95 6.75h3.5M9.95 10h3.5M9.95 13.25h2.4"/></svg></a></li>
+          <li><a class="mast-news" href="../news/index.html" >News</a></li>
+          <li><a href="../whitepaper/index.html" aria-current="page">White paper</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+<p class="rights-line">Public reading only. <a href="../terms/index.html">Permission from dwgx</a> is required before using the code.</p>
+<main class="paper-main" id="main" tabindex="-1">
+  <header class="paper-masthead">
+    <div class="paper-heading">
+      <h1 class="paper-title" id="what-survives-a-handoff">What Survives a Handoff?</h1>
+      <p class="paper-kicker"><strong>ORIGIN technical white paper · v0.8.0</strong></p>
+      <p class="paper-dek"><em>Which parts of a result can another investigator check, challenge and carry forward?</em></p>
+      <nav class="paper-actions" aria-label="Paper resources">
+        <a href="../index.html">ORIGIN home</a>
+        <a href="../docs/index.html">Documentation</a>
+        <a href="README.md">Original Markdown <svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-markdown" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.35" y="4.2" width="15.3" height="11.6" rx="1.05"/><path d="M4.65 12.45v-4.9L7.1 10l2.45-2.45v4.9M13.55 7.55v4.9m-1.65-1.65 1.65 1.65 1.65-1.65"/></svg></a>
+        <button id="paper-print" class="paper-print" type="button" hidden>
+          Print or save PDF
+          <svg class="atlas-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M7 8V3h10v5M7 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-3M7 14h10v7H7zM18 12h1"/>
+          </svg>
+        </button>
+      </nav>
+      <p class="paper-source-note">In the Markdown file, source links are relative to <code>docs/whitepaper/</code> in the program tree.</p>
+    </div>
+  </header>
+  <div class="paper-layout">
+    <nav class="paper-contents" aria-label="Paper contents">
+      <p class="paper-contents-title">Contents <svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-contents" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.05 3.2h11.9v13.6H4.05zM7.35 3.2v13.6M9.95 6.75h3.5M9.95 10h3.5M9.95 13.25h2.4"/></svg></p>
+      <ul class="paper-contents-list">
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-the-missing-question">1. The missing question</a></li>
+<li><a href="#2-two-ways-to-send-too-much">2. Two ways to send too much</a><ul><li><a href="#the-physical-boundary-and-the-agreed-boundary">The physical boundary and the agreed boundary</a></li>
+<li><a href="#how-to-repeat-the-two-export-test">How to repeat the two-export test</a></li>
+<li><a href="#what-we-ran">What we ran</a></li></ul></li>
+<li><a href="#3-a-result-without-its-grids">3. A result without its grids</a></li>
+<li><a href="#4-when-does-the-ranking-reverse">4. When does the ranking reverse?</a><ul><li><a href="#remove-one-band">Remove one band</a></li>
+<li><a href="#change-all-weights-together">Change all weights together</a></li>
+<li><a href="#why-the-curve-is-not-a-lower-envelope">Why the curve is not a lower envelope</a></li>
+<li><a href="#two-changes-that-are-harmless-separately">Two changes that are harmless separately</a></li></ul></li>
+<li><a href="#5-reproduce-the-calculation">5. Reproduce the calculation</a><ul><li><a href="#what-the-precision-means">What the precision means</a></li></ul></li>
+<li><a href="#6-what-existing-tools-already-solve">6. What existing tools already solve</a></li>
+<li><a href="#7-a-rule-for-the-next-handoff">7. A rule for the next handoff</a></li>
+<li><a href="#attribution-and-terms">Attribution and terms</a></li>
+</ul>
+    </nav>
+    <div class="paper-reading">
+      <details class="paper-contents-mobile">
+        <summary>Contents <svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-contents" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.05 3.2h11.9v13.6H4.05zM7.35 3.2v13.6M9.95 6.75h3.5M9.95 10h3.5M9.95 13.25h2.4"/></svg></summary>
+        <nav aria-label="Paper contents">
+          <ul class="paper-contents-list">
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-the-missing-question">1. The missing question</a></li>
+<li><a href="#2-two-ways-to-send-too-much">2. Two ways to send too much</a><ul><li><a href="#the-physical-boundary-and-the-agreed-boundary">The physical boundary and the agreed boundary</a></li>
+<li><a href="#how-to-repeat-the-two-export-test">How to repeat the two-export test</a></li>
+<li><a href="#what-we-ran">What we ran</a></li></ul></li>
+<li><a href="#3-a-result-without-its-grids">3. A result without its grids</a></li>
+<li><a href="#4-when-does-the-ranking-reverse">4. When does the ranking reverse?</a><ul><li><a href="#remove-one-band">Remove one band</a></li>
+<li><a href="#change-all-weights-together">Change all weights together</a></li>
+<li><a href="#why-the-curve-is-not-a-lower-envelope">Why the curve is not a lower envelope</a></li>
+<li><a href="#two-changes-that-are-harmless-separately">Two changes that are harmless separately</a></li></ul></li>
+<li><a href="#5-reproduce-the-calculation">5. Reproduce the calculation</a><ul><li><a href="#what-the-precision-means">What the precision means</a></li></ul></li>
+<li><a href="#6-what-existing-tools-already-solve">6. What existing tools already solve</a></li>
+<li><a href="#7-a-rule-for-the-next-handoff">7. A rule for the next handoff</a></li>
+<li><a href="#attribution-and-terms">Attribution and terms</a></li>
+</ul>
+        </nav>
+      </details>
+      <article class="paper-article" aria-labelledby="what-survives-a-handoff">
+<h2 id="abstract">Abstract<a class="paper-heading-link" href="#abstract" aria-label="Link to Abstract">#</a></h2>
+<p>A colleague sends you a simulation that replays correctly. You asked for the parent history's initial state. The export includes its next sixteen steps as well. Another colleague sends you a temperature comparison without a single input grid. You can still determine exactly how far the weights can move before the ranking can reverse.</p>
+<p>These are two failures of the same shortcut: judging a handoff by whether the original result comes back. We examine the first case in ORIGIN's history reader and test the second by calculating a new result from a published record. On 36 latitude bands, January 2020 stays closer than January 2021 to the January 2022 reference when <strong>any one band is removed</strong>. Yet a joint change of weights can reverse that order. With all 36 bands retained, the smallest ratio between the largest and smallest positive area multipliers that permits a tie is approximately <strong>4.583013</strong>. A reversal requires a ratio above that exact tie point.</p>
+<p>The first result comes from a controlled comparison on one Windows machine using a prerelease build. The second is an exact calculation on rounded inputs, not a claim about forecast skill. Both turn on a question the recipient can ask before accepting a result: <strong>What could change without changing the evidence I checked?</strong></p>
+<h2 id="1-the-missing-question">1. The missing question<a class="paper-heading-link" href="#1-the-missing-question" aria-label="Link to 1. The missing question">#</a></h2>
+<p>A history has a <em>head</em>: its last committed step. Write <code>main@16</code> for the history named <code>main</code> with head 16. A branch can depend on an earlier part of that history without depending on everything that happened later.</p>
+<p>Consider a branch called <code>learner</code>. It starts from the initial state of <code>main</code>, at step zero, then takes seven steps of its own. You agreed to receive that branch and the part of its parent needed to reconstruct it. Two exports arrive for inspection.</p>
+<figure class="paper-figure paper-figure-wide">
+<div class="paper-figure-scroll" tabindex="0" role="region" aria-labelledby="paper-figure-caption-1">
+<a class="paper-figure-media" href="figures/boundary.svg" aria-label="Open original SVG: Export A stops the parent at zero. B extends it to sixteen. Both contain the same learner through step seven."><span class="paper-figure-open" aria-hidden="true">Original SVG <svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-open" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 3.65H3.1v9.45h9.45V8.7M8.15 2.8h5.05v5.05M13.2 2.8l-5.9 5.9"/></svg></span><img src="figures/boundary.svg" alt="Export A stops the parent at zero. B extends it to sixteen. Both contain the same learner through step seven." width="1200" height="700" decoding="async"></a>
+</div>
+<figcaption id="paper-figure-caption-1"><strong>Figure 1. A cut through two histories.</strong> A cut specifies where each history in the transfer ends. The branch needs the same parent prefix in both exports. Only A stops there.</figcaption>
+</figure>
+<div class="paper-table-wrap" tabindex="0" role="region" aria-label="Table: Check against the agreement, Export A, Export B">
+<table>
+<thead>
+<tr>
+<th scope="col">Check against the agreement</th>
+<th scope="col">Export A</th>
+<th scope="col">Export B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replay the learner and compare its head and digest</td>
+<td>Match</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>Inspect the current parent head</td>
+<td>0</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Match the receipt issued for A</td>
+<td>Match</td>
+<td>Reject</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A <em>digest</em> is a compact identifier computed from a record. A <em>receipt</em> here binds several such records to one ordered selection. The table reports what we observed for two valid exports from the same source. B is a legitimate export <strong>under a different agreement</strong>.</p>
+<p>This gives a simple test for the adequacy of a check. Let <code>V</code> be everything the check observes and <code>Q</code> the question you want it to decide. Find two admissible inputs with the same <code>V</code> but different answers to <code>Q</code>. No decision based on <code>V</code> alone can be right for both. Here, observing the learner is enough to check that branch. It cannot tell you whether the parent stopped at the agreed boundary.</p>
+<p>The same test works in the other direction. If you can express the answer entirely in terms of what was saved, you have a constructive reason to believe the record is enough for that question. Section 4 does this for a calculation the original temperature comparison did not report.</p>
+<h2 id="2-two-ways-to-send-too-much">2. Two ways to send too much<a class="paper-heading-link" href="#2-two-ways-to-send-too-much" aria-label="Link to 2. Two ways to send too much">#</a></h2>
+<p>ORIGIN is a local system for running and inspecting worlds: programs that specify observations, possible actions and consequences. In the built-in Catchment world, a resident decides whether to collect water or rest. A recorded lesson can affect that choice.</p>
+<p>The <a href="https://github.com/origin-realm/origin/blob/v0.8.0/scripts/check-backend.py" rel="noopener noreferrer">comparison script</a> sets up three histories. The control, <code>main</code>, runs to step 16. A second history, <code>donor</code>, branches from step zero and uses a baseline policy. A third, <code>learner</code>, branches from the same point and uses the control's adaptive policy with a lesson derived from the donor's verified collection attempts. <strong>The donor supplies evidence. The parent supplies ancestry.</strong> These are different relationships.</p>
+<p>This is a restricted form of borrowing. The donor must complete 16 default steps, with at most one ordinary change at step zero. The learner's fork records a source digest and enough information to reproduce the donor's run. The reader reconstructs it, checks the digest and derives a lesson from collection outcomes and features of earlier observations. See <code>EncodeLessonChange</code> and <code>derive</code> in <code>cmd/origin-world/packs/catchment/lesson.go</code>.</p>
+<p>The adaptive rule uses those features to decide whether to avoid a collection attempt. It does not require a byte-for-byte match with a donor observation.</p>
+<p>The script requires the first six action records to match between control and learner. At step seven it checks the observation <em>before</em> the action, not just what the world reports afterwards.</p>
+<div class="paper-table-wrap" tabindex="0" role="region" aria-label="Table: History, Observation at step 7, Choice, Response">
+<table>
+<thead>
+<tr>
+<th scope="col">History</th>
+<th scope="col">Observation at step 7</th>
+<th scope="col">Choice</th>
+<th scope="col">Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control</td>
+<td>Same</td>
+<td>Collect</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>Learner</td>
+<td>Same</td>
+<td>Rest</td>
+<td>Granted</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A comparison of history records can find a difference at step zero, where the lesson enters. A comparison of actions finds the change at seven. Neither observation is evidence of a longer life, a better policy in general or a trained model.</p>
+<figure class="paper-figure paper-figure-wide">
+<div class="paper-figure-scroll" tabindex="0" role="region" aria-labelledby="paper-figure-caption-2">
+<a class="paper-figure-media" href="figures/protocol.svg" aria-label="Open original SVG: The sender exports the learner and a parent prefix, not the donor journal. The recipient checks a separate reference before advancing a copy."><span class="paper-figure-open" aria-hidden="true">Original SVG <svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-open" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 3.65H3.1v9.45h9.45V8.7M8.15 2.8h5.05v5.05M13.2 2.8l-5.9 5.9"/></svg></span><img src="figures/protocol.svg" alt="The sender exports the learner and a parent prefix, not the donor journal. The recipient checks a separate reference before advancing a copy." width="1200" height="700" decoding="async"></a>
+</div>
+<figcaption id="paper-figure-caption-2"><strong>Figure 2. What the recipient gets.</strong> The learner carries enough information to recover the <a href="https://github.com/origin-realm/origin/blob/v0.8.0/worldpack/catchment/lesson.go" rel="noopener noreferrer">lesson</a>. Omitting the donor directory does not erase its contribution. The export contains records, not the executable that interprets them.</figcaption>
+</figure>
+<h3 id="the-physical-boundary-and-the-agreed-boundary">The physical boundary and the agreed boundary<a class="paper-heading-link" href="#the-physical-boundary-and-the-agreed-boundary" aria-label="Link to The physical boundary and the agreed boundary">#</a></h3>
+<p>Suppose a reader sees a manifest promising <code>main@0</code>. It reads a longer parent, extracts the required prefix, rebuilds the manifest from that prefix and compares the two. Every field could match. The reader has answered the wrong question: <em>Could I extract the agreed export?</em> instead of <em>Is this the agreed export?</em></p>
+<p>The <a href="https://github.com/origin-realm/origin/blob/v0.8.0/cmd/origin-world/entry/world_bundle.go" rel="noopener noreferrer">native bundle reader</a> makes two distinct comparisons. In outline:</p>
+<ol>
+<li>Read the canonical manifest and check the directory layout. Reconstruct the named histories and their ordered ancestry under the installed rules.</li>
+<li>Compare the reconstructed entries with the manifest. Also compare each selected cut with the physical committed boundary of its supplied record. Recheck the inputs and layout.</li>
+<li>On issue, require the intended world, ordered names, heads and scopes. Check the returned history digests against the run you meant to send. On receipt, compare the computed manifest digest with a reference obtained independently.</li>
+</ol>
+<p>Step 2 catches a long parent under a stale short manifest. Step 3 catches <strong>a correct long manifest for the wrong agreement</strong>, as in Figure 1. The short selection is not a privacy filter: the sender still has to inspect what the chosen records disclose. A refusal after delivery cannot take back a disclosure.</p>
+<p>The receipt digest covers a canonical manifest: version, world and each history's name, role, scope, head and digest. It is neither a signature nor a checksum of every file. For example, the layout constrains the presence of <code>READ-ME.txt</code>, but the receipt does not bind its prose. If those bytes matter, check a separate file inventory. A reference obtained only from the received copy gives no independent evidence of the sender's intent.</p>
+<h3 id="how-to-repeat-the-two-export-test">How to repeat the two-export test<a class="paper-heading-link" href="#how-to-repeat-the-two-export-test" aria-label="Link to How to repeat the two-export test">#</a></h3>
+<p>Use the <a href="https://github.com/origin-realm/origin/blob/v0.8.0/README.md" rel="noopener noreferrer">source build instructions</a> and the <a href="https://github.com/origin-realm/origin/blob/v0.8.0/docs/start/README.md" rel="noopener noreferrer">Catchment walkthrough</a> on Windows or Linux. Keep the same trusted revision on both sides. Run the comparison script in a fresh workspace. It checks that a copy can advance to 16 while the original paths are unavailable, then compares snapshots of the source and export. That is a relocation test on one machine, not an independent reproduction on another.</p>
+<p>Use the script's <code>handoff.path</code> as A. It stops at seven; <code>recipient.digest</code> identifies the <strong>later</strong> copy. To make B locally, keep the source idle and repeat the script's <code>carry</code> selection against its <code>source</code> directory, adding <code>--parent-head main</code>. In Bash, <code>bin</code> is the absolute executable path and <code>trial</code> the absolute directory passed to the script as <code>--work</code>. Choose a new output path.</p>
+<div class="paper-code-wrap" tabindex="0" role="region" aria-label="Bash code example">
+<pre><code class="language-bash"><span class="s2">"</span><span class="nv">$bin</span><span class="s2">"</span><span class="w"> </span>--json<span class="w"> </span>carry<span class="w"> </span>--root<span class="w"> </span><span class="s2">"</span><span class="nv">$trial</span><span class="s2">/source</span><span class="s2">"</span><span class="w"> </span>--world<span class="w"> </span>catchment<span class="w"> </span><span class="se">\
+</span><span class="w">  </span>--history<span class="w"> </span>learner<span class="w"> </span>--references-only<span class="w"> </span>--allow-parent<span class="w"> </span>main<span class="w"> </span><span class="se">\
+</span><span class="w">  </span>--parent-head<span class="w"> </span>main<span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$trial</span><span class="s2">/long</span><span class="s2">"</span><span class="w">
+</span></code></pre>
+</div>
+<p>Use the bundle path in the returned row, not its enclosing directory. Read both learners and both parents with <code>show</code> at their current heads, without <code>--at</code>. Check that B can receive its own receipt for the explicit selection <code>catchment/learner:7:full-head/main:16:full-head</code>. A malformed B is not the control.</p>
+<p>Finally, <a href="https://github.com/origin-realm/origin/blob/v0.8.0/docs/start/README.md#check-a-whole-bundle-with-one-reference" rel="noopener noreferrer">issue a receipt for A</a> with <code>--receipt-for 'catchment/learner:7/main:0'</code>. Keep both independently checked receipt digests. Run <code>open --bundle</code> with <code>--expect-receipt</code> for each pairing:</p>
+<div class="paper-table-wrap" tabindex="0" role="region" aria-label="Table: Export opened, Reference, Observed result">
+<table>
+<thead>
+<tr>
+<th scope="col">Export opened</th>
+<th scope="col">Reference</th>
+<th scope="col">Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>A</td>
+<td>Exit 0, <code>world-bundle-receipt-matched</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td>B</td>
+<td>Exit 0, <code>world-bundle-receipt-matched</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td>A</td>
+<td>Exit 1, <code>invalid</code>: <code>Verified bundle does not match the expected receipt.</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Acceptance of B against A's reference would contradict the claim. A reader that rejected <em>every</em> full parent would fail the second positive control. A missing file or an unreadable bundle would not count as the observed refusal either. The comparison script alone does <strong>not</strong> perform this two-bundle test.</p>
+<h3 id="what-we-ran">What we ran<a class="paper-heading-link" href="#what-we-ran" aria-label="Link to What we ran">#</a></h3>
+<p>We ran the script and the additional checks on one Windows x86-64 machine. The script reported the two decisions above, a detached learner at 16 and no change to the source or export A. All four current-head reads verified. The two learner views were equal as complete JSON objects, not merely equal in their final choice. Their shared history digest began with <code>c9180c3b19f3</code>. The bundle receipts differed: A began with <code>6b3653da310b</code>, B with <code>bbeab1afe411</code>.</p>
+<p>These prefixes identify observations, not values to use for verification. The following SHA-256 identifiers specify the tested executable and script. Join the two lines under each label.</p>
+<div class="paper-code-wrap" tabindex="0" role="region" aria-label="Code example">
+<pre><code class="language-text">Prerelease Windows CLI
+1d6f321eabbe542db8a70eca14b4f187
+9ca5c81c83f97f616f77c84e2be70949
+
+scripts/check-backend.py
+a1cb03ddffdd67821508637bf3a0daea
+8d75463a141b77cfb1869904a69a1d7c
+</code></pre>
+</div>
+<p>This run tests the identified build, not a later binary or a transfer between machines. We did not run the stale-manifest variant. Its expected rejection in step 2 above follows from reading the implementation.</p>
+<h2 id="3-a-result-without-its-grids">3. A result without its grids<a class="paper-heading-link" href="#3-a-result-without-its-grids" aria-label="Link to 3. A result without its grids">#</a></h2>
+<p>Now turn the problem around. The handoff is smaller than the original experiment. Can a recipient make a new calculation from it?</p>
+<p>The <a href="https://github.com/origin-realm/origin/blob/v0.8.0/cmd/temperature-history/real-case/README.md" rel="noopener noreferrer">archived comparison</a> uses monthly ensemble means of 2 m air temperature from the US National Oceanic and Atmospheric Administration's <a href="https://www.cpc.ncep.noaa.gov/products/CORe/index.html" rel="noopener noreferrer">Conventional Observation Reanalysis</a> (CORe). Which January, 2020 or 2021, more closely resembles January 2022? The score is mean absolute error (MAE). Lower is closer.</p>
+<p>The comparison remaps each field onto a 36 by 72 grid of five-degree cells before taking absolute differences. Temperatures are rounded to millikelvin and cell areas to square metres. The two recorded histories use the same measurements. One scores each square metre equally; the other gives each latitude band equal weight after averaging within it.</p>
+<div class="paper-table-wrap" tabindex="0" role="region" aria-label="Table: Recorded weighting, A: January 2020, B: January 2021, B minus A">
+<table>
+<thead>
+<tr>
+<th scope="col">Recorded weighting</th>
+<th class="paper-align-right" scope="col">A: January 2020</th>
+<th class="paper-align-right" scope="col">B: January 2021</th>
+<th class="paper-align-right" scope="col">B minus A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>By area</td>
+<td class="paper-align-right">0.971687 K</td>
+<td class="paper-align-right">1.224364 K</td>
+<td class="paper-align-right">+0.252677 K</td>
+</tr>
+<tr>
+<td>Equal bands</td>
+<td class="paper-align-right">1.212639 K</td>
+<td class="paper-align-right">1.493188 K</td>
+<td class="paper-align-right">+0.280549 K</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The two rules agree. But they sample just two choices out of infinitely many. A natural follow-up is to ask how strongly someone would have to favor particular regions to change the answer.</p>
+<p>The <a href="https://github.com/origin-realm/origin/blob/v0.8.0/cmd/temperature-history/real-case/case.json" rel="noopener noreferrer">saved record</a> contains no table of the 2,592 temperatures in each field. For each band <code>i</code> it does contain three integers:</p>
+<ul>
+<li><code>T[i]</code>: total area, in square metres.</li>
+<li><code>A[i]</code> and <code>B[i]</code>: sums of cell area times absolute temperature error for each candidate, in millikelvin square metres.</li>
+</ul>
+<p>A band multiplier <code>c[i]</code> changes the importance of every square metre in band <code>i</code> by the same factor for both candidates. Define <code>d[i] = B[i] − A[i]</code>. Sum over the bands (Σ) to get the difference in MAE, in kelvin:</p>
+<div class="paper-code-wrap" tabindex="0" role="region" aria-label="Code example">
+<pre><code class="language-text">U = Σ c[i] × d[i]
+W = Σ c[i] × T[i]
+D(c) = U / (1000 × W)
+</code></pre>
+</div>
+<p>A positive difference favors 2020. Both sums change when the weights change. Keeping the original denominator would preserve the sign for positive total weight but give the wrong size of the effect.</p>
+<p>This equation is a constructive answer to the handoff question. Every term is available. It also marks the limit. Swapping two equal-area cells within a band preserves all three totals but can change the answer for a particular longitude. File fingerprints can check source files obtained separately; they do not supply the missing cell values. A coastal comparison, a new remapping or a different loss function can require going back to the grids.</p>
+<h2 id="4-when-does-the-ranking-reverse">4. When does the ranking reverse?<a class="paper-heading-link" href="#4-when-does-the-ranking-reverse" aria-label="Link to 4. When does the ranking reverse?">#</a></h2>
+<h3 id="remove-one-band">Remove one band<a class="paper-heading-link" href="#remove-one-band" aria-label="Link to Remove one band">#</a></h3>
+<p>Starting from area weighting, set one multiplier to zero, leave the other 35 at one and divide by the remaining area. Repeat for every band. The <strong>smallest</strong> advantage for 2020 is <strong>0.212510 K</strong>, after removing 60°–65° N. The <strong>largest</strong> is <strong>0.273700 K</strong>, after removing 5° S to the equator. No single omission reverses the ranking.</p>
+<p>These are 36 deliberate exclusions from a complete record. A missing band in a file is an input error, not permission to omit it. Nor are neighboring bands independent statistical replicates.</p>
+<h3 id="change-all-weights-together">Change all weights together<a class="paper-heading-link" href="#change-all-weights-together" aria-label="Link to Change all weights together">#</a></h3>
+<p>Restrict the ratio of the largest to the smallest multiplier to at most <code>r</code>, where <code>r ≥ 1</code>. All multipliers are now strictly positive. Rescaling them all leaves the score unchanged, so we can work with <code>1 ≤ c[i] ≤ r</code>. The bound applies to multipliers, not the unequal areas themselves.</p>
+<p>Split the signed totals into two sums. Let <code>P</code> be the sum of positive differences and <code>N</code> the magnitude of the sum of negative differences.</p>
+<div class="paper-table-wrap" tabindex="0" role="region" aria-label="Table: Quantity, Bands, Total in mK·m²">
+<table>
+<thead>
+<tr>
+<th scope="col">Quantity</th>
+<th class="paper-align-right" scope="col">Bands</th>
+<th class="paper-align-right" scope="col">Total in mK·m²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P: 2020 closer</td>
+<td class="paper-align-right">22</td>
+<td class="paper-align-right">164851973525795848</td>
+</tr>
+<tr>
+<td>N: 2021 closer</td>
+<td class="paper-align-right">14</td>
+<td class="paper-align-right">35970220801239456</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Claim.</strong> January 2020 is strictly closer for every allowed weighting if and only if <code>P − rN &gt; 0</code>.</p>
+<p><strong>Proof.</strong> The denominator is positive. Each positive term contributes least at multiplier one. Each negative term contributes least at multiplier <code>r</code>. These choices are allowed simultaneously, so the minimum numerator is exactly <code>P − rN</code>. At zero there is a tie; below zero those same choices reverse the order.</p>
+<p>The first possible tie occurs at the exact ratio <code>P/N = 20606496690724481/4496277600154932</code>, approximately <strong>4.583013</strong>. Use the fraction, not the displayed decimal, to decide a near tie. For a rational bound <code>r = u/v</code> with positive denominator, compare the integers <code>vP</code> and <code>uN</code>.</p>
+<figure class="paper-figure paper-figure-wide">
+<div class="paper-figure-scroll" tabindex="0" role="region" aria-labelledby="paper-figure-caption-3">
+<a class="paper-figure-media" href="figures/sensitivity.svg" aria-label="Open original SVG: The margin falls from positive to negative as the multiplier on fourteen bands rises. At four it is positive; at five it is negative."><span class="paper-figure-open" aria-hidden="true">Original SVG <svg xmlns="http://www.w3.org/2000/svg" class="atlas-icon ai-open" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 3.65H3.1v9.45h9.45V8.7M8.15 2.8h5.05v5.05M13.2 2.8l-5.9 5.9"/></svg></span><img src="figures/sensitivity.svg" alt="The margin falls from positive to negative as the multiplier on fourteen bands rises. At four it is positive; at five it is negative." width="1200" height="700" decoding="async"></a>
+</div>
+<figcaption id="paper-figure-caption-3"><strong>Figure 3. One way to reverse the ranking.</strong> Increase only the weights of the 14 bands in which 2021 is closer. Their combined area is 187513248047688 m² out of 510065880973056 m². At four times their area weights, 2020 leads by 0.019552 K. At five times, 2021 leads by 0.011903 K.</figcaption>
+</figure>
+<aside class="paper-companion" aria-label="Website companion"><a href="../results/temperature.html#sensitivity">Change the weights yourself</a></aside>
+<p>The multiplier was chosen <strong>after</strong> inspecting the differences, to test sensitivity. It is a counterexample to universal agreement, not a proposed climate metric. Equal-band weighting, for instance, can give high weight to bands favoring either candidate. Crossing the bound makes a reversal possible, not inevitable.</p>
+<h3 id="why-the-curve-is-not-a-lower-envelope">Why the curve is not a lower envelope<a class="paper-heading-link" href="#why-the-curve-is-not-a-lower-envelope" aria-label="Link to Why the curve is not a lower envelope">#</a></h3>
+<p>At four times the weight, there is a subtler way to narrow the gap. Also increase the weight on <strong>35°–40° N</strong>, a band in which <strong>2020 wins</strong>. Its local advantage is only 0.000875 K. Adding more of a small positive advantage pulls a larger positive average down. The gap drops from 0.019552 K to <strong>0.018673 K</strong>.</p>
+<p>The general problem of optimizing a ratio of linear functions is classical; see <a href="https://doi.org/10.1002/nav.3800090303" rel="noopener noreferrer">Charnes and Cooper (1962)</a>. Here each multiplier has an independent interval, so a direct argument suffices.</p>
+<p>To find the exact minimum, ask whether some weighting gives <code>D(c) ≤ z</code>. Subtract <code>1000 × z × T[i]</code> from each <code>d[i]</code> and apply the same minimum-numerator argument. A weighting reaches or beats the target exactly when that minimum is zero or negative. To minimize the adjusted sum, give the larger multiplier to bands whose local differences fall below <code>z</code>.</p>
+<p>Sort by <code>d[i] / T[i]</code> from low to high and try multiplying each possible initial segment by <code>r</code>, including the empty segment. At the minimum possible score difference, the adjusted sum is zero, so one of these 37 choices attains the minimum. Tied terms can be placed on either side. At four, the minimizing segment has 15 bands.</p>
+<p>The distinction matters: finding the first possible change of <strong>sign</strong> requires only two sums. Finding the most extreme <strong>normalized difference</strong> requires more information. Saving only <code>P</code> and <code>N</code> would have made this second result inaccessible.</p>
+<h3 id="two-changes-that-are-harmless-separately">Two changes that are harmless separately<a class="paper-heading-link" href="#two-changes-that-are-harmless-separately" aria-label="Link to Two changes that are harmless separately">#</a></h3>
+<p>Neither dropping one band nor varying all the positive multipliers by a factor of up to four can reverse the original ranking on its own. Together they can. Remove 60°–65° N, then multiply the weights of the 14 bands favoring 2021 by four. The difference is now <strong>−0.001600 K</strong>. The numerator in mK·m² is <code>P − d[removed] − 4N</code>, with <code>d[removed] = 22670823925485647</code>. The denominator must also lose the removed area.</p>
+<p>There are exactly three single-band exclusions that permit a reversal at four: 55°–60° N, 60°–65° N and 65°–70° N. To check, remove each band in turn from its sign group and compare the remaining positive sum to four times the remaining negative magnitude. These are alternative exclusions, not a proposal to discard a latitude range.</p>
+<h2 id="5-reproduce-the-calculation">5. Reproduce the calculation<a class="paper-heading-link" href="#5-reproduce-the-calculation" aria-label="Link to 5. Reproduce the calculation">#</a></h2>
+<p>Start at the root of the <a href="https://github.com/origin-realm/origin/blob/v0.8.0/README.md" rel="noopener noreferrer">source distribution</a>, beside <code>go.mod</code>. The data file is <code>cmd/temperature-history/real-case/case.json</code>. No network connection, Go build or raw weather data is needed for this part.</p>
+<p>For the two recorded scores, run <code>python -B cmd/temperature-history/real-case/check.py</code> with Python 3. The <a href="https://github.com/origin-realm/origin/blob/v0.8.0/cmd/temperature-history/real-case/check.py" rel="noopener noreferrer">offline checker</a> recalculates the scores and checks the saved history files. Native history replay is a separate option in the <a href="https://github.com/origin-realm/origin/blob/v0.8.0/cmd/temperature-history/real-case/README.md" rel="noopener noreferrer">case instructions</a>.</p>
+<p>For the <strong>new</strong> tests, save the following as <code>sensitivity.py</code> outside the source tree and run <code>python -B /path/to/sensitivity.py</code> from the same root, substituting the script's path. Use <code>python3</code> if that is your Python 3 command. The script uses only the standard library. It is specific to this complete record, where both signs occur.</p>
+<div class="paper-code-wrap" tabindex="0" role="region" aria-label="Python code example">
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">json</span><span class="w"> </span><span class="kn">import</span> <span class="n">loads</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"</span><span class="s2">cmd/temperature-history/real-case/case.json</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="n">bands</span> <span class="o">=</span> <span class="n">loads</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"</span><span class="s2">utf-8</span><span class="s2">"</span><span class="p">)</span><span class="p">)</span><span class="p">[</span><span class="s2">"</span><span class="s2">evidence</span><span class="s2">"</span><span class="p">]</span><span class="p">[</span><span class="s2">"</span><span class="s2">bands</span><span class="s2">"</span><span class="p">]</span><span class="w">
+</span><span class="n">edges</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">90000</span><span class="p">,</span> <span class="mi">90001</span><span class="p">,</span> <span class="mi">5000</span><span class="p">)</span><span class="w">
+</span><span class="n">bounds</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s2">"</span><span class="s2">south_millideg</span><span class="s2">"</span><span class="p">]</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"</span><span class="s2">north_millideg</span><span class="s2">"</span><span class="p">]</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">bands</span><span class="p">]</span><span class="w">
+</span><span class="k">if</span> <span class="n">bounds</span> <span class="o">!=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">edges</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"</span><span class="s2">Expected 36 contiguous 5-degree latitude bands</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="n">fields</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"</span><span class="s2">area_m2</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="s2">a_absolute_error_mk_m2</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="s2">b_absolute_error_mk_m2</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="p">(</span><span class="n">south</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span><span class="p">,</span> <span class="n">band</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">bands</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">raw</span> <span class="o">=</span> <span class="p">[</span><span class="n">band</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">]</span><span class="w">
+</span>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">v</span><span class="o">.</span><span class="n">isdecimal</span><span class="p">(</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">raw</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"</span><span class="s2">Expected decimal integer strings</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span>    <span class="n">area</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">raw</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">area</span> <span class="o">&lt;</span><span class="o">=</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"</span><span class="s2">Expected positive band area</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span>    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">(</span><span class="n">south</span> <span class="o">/</span><span class="o">/</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">p</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">d</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="o">-</span><span class="n">d</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">ratio</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="s2">P=</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">, N=</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> mK m^2; P/N=</span><span class="si">{</span><span class="n">ratio</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">ratio</span><span class="p">)</span><span class="si">:</span><span class="s2">.9f</span><span class="si">}</span><span class="s2">)</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="n">area</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">weighted_area</span> <span class="o">=</span> <span class="n">area</span> <span class="o">+</span> <span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="n">value</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">r</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">weighted_area</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="s2">r=</span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2"> K</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="n">cuts</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">n</span> <span class="o">-</span> <span class="n">d</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">*</span> <span class="p">(</span><span class="n">area</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="s2">"</span><span class="s2">min</span><span class="s2">"</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">cuts</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="s2">"</span><span class="s2">max</span><span class="s2">"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">cuts</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">:</span><span class="s2">+.9f</span><span class="si">}</span><span class="s2"> K; omitted </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="si">}</span><span class="s2"> deg</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span></code></pre>
+</div>
+<p>The two weighted cases must have opposite signs. The omitted bands are identified by their southern and northern edges in degrees, with negative values south of the equator.</p>
+<p>Append the next block to the same file to find the smallest normalized difference and the exclusions that permit a reversal at four. Moving from one to four times a band's original weight adds <strong>three</strong> more copies of its signed total and area. That lets us check all 37 prefixes in a single pass after sorting.</p>
+<div class="paper-code-wrap" tabindex="0" role="region" aria-label="Python code example">
+<pre><code class="language-python"><span class="c1"># Run after the preceding block; reuse Fraction, rows, p, n and area.</span><span class="w">
+</span><span class="n">ordered</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">num</span><span class="p">,</span> <span class="n">den</span> <span class="o">=</span> <span class="n">p</span> <span class="o">-</span> <span class="n">n</span><span class="p">,</span> <span class="n">area</span><span class="w">
+</span><span class="n">prefixes</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">den</span><span class="p">)</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">count</span><span class="p">,</span> <span class="p">(</span><span class="n">south</span><span class="p">,</span> <span class="n">band_area</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ordered</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">num</span> <span class="o">+</span><span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">d</span><span class="w">
+</span>    <span class="n">den</span> <span class="o">+</span><span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">band_area</span><span class="w">
+</span>    <span class="n">prefixes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">den</span><span class="p">)</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">south</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">value</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">south</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">prefixes</span><span class="p">)</span><span class="w">
+</span><span class="n">last</span> <span class="o">=</span> <span class="s2">"</span><span class="s2">none</span><span class="s2">"</span> <span class="k">if</span> <span class="n">south</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">south</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">south</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="si">}</span><span class="s2"> deg</span><span class="s2">"</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="s2">r=4 best prefix: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">:</span><span class="s2">+.9f</span><span class="si">}</span><span class="s2"> K; </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> bands</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="s2">Last added band: </span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">num</span> <span class="o">=</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">n</span><span class="w">
+</span><span class="n">den</span> <span class="o">=</span> <span class="n">area</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="s2">Negative r=4 differences after one omission:</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">south</span><span class="p">,</span> <span class="n">band_area</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span><span class="w">
+</span>    <span class="n">w</span> <span class="o">=</span> <span class="mi">4</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span><span class="w">
+</span>    <span class="n">value</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">num</span> <span class="o">-</span> <span class="n">w</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">*</span> <span class="p">(</span><span class="n">den</span> <span class="o">-</span> <span class="n">w</span> <span class="o">*</span> <span class="n">band_area</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>        <span class="n">bounds</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">south</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">south</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="si">}</span><span class="s2"> deg</span><span class="s2">"</span><span class="w">
+</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="s2">Without </span><span class="si">{</span><span class="n">bounds</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2"> K</span><span class="s2">"</span><span class="p">)</span><span class="w">
+</span></code></pre>
+</div>
+<h3 id="what-the-precision-means">What the precision means<a class="paper-heading-link" href="#what-the-precision-means" aria-label="Link to What the precision means">#</a></h3>
+<p>The arithmetic uses integers and rational numbers until display. Six decimal places identify a calculation, not the accuracy of a temperature measurement. The threshold belongs to the retained values. The comparison cannot reconstruct the unrounded fields or verify the conversion from the original files without other evidence.</p>
+<p>One effect can be bounded separately. Hold the areas, the remapping and the chosen multipliers fixed. If each remapped temperature moved by at most half a millikelvin under rounding, a single absolute error could change by at most one millikelvin. A difference of two such errors could change by at most two. A weighted average with nonnegative weights and positive total weight obeys the same bound.</p>
+<p>The signs at four and five in Figure 3 survive that particular perturbation. The 0.001600 K reversal after also dropping a band is too small for this bound to settle its sign before rounding. This argument does not bound errors from remapping, changes to the chosen bands or uncertainty in the reanalysis itself.</p>
+<p>The reference month is another reanalysis field, not independent ground truth. Neither the original ranking nor this sensitivity analysis establishes forecast skill or a ranking in other months.</p>
+<h2 id="6-what-existing-tools-already-solve">6. What existing tools already solve<a class="paper-heading-link" href="#6-what-existing-tools-already-solve" aria-label="Link to 6. What existing tools already solve">#</a></h2>
+<p>A separately trusted inventory would also distinguish the two exports in Figure 1. No new checksum scheme is needed. The engineering question is which statements a recipient can test <strong>in addition</strong> to byte identity.</p>
+<ul>
+<li><strong>File transfer.</strong> The <a href="https://www.rfc-editor.org/rfc/rfc8493.html" rel="noopener noreferrer">BagIt specification, RFC 8493</a>, defines completeness and checksum validation for packaged files without interpreting their subject matter. An inventory covering all relevant bytes would be preferable if the exact text of the accompanying instructions mattered. It would not, on its own, explain which part of a parent history a branch needs.</li>
+<li><strong>History transfer.</strong> <a href="https://git-scm.com/docs/git-bundle" rel="noopener noreferrer">Git bundles</a> can carry histories with or without prerequisite commits. Git can check that the receiving repository has those prerequisites. This is a close analogue of testing availability. The question in Figure 1 runs in the opposite direction: did an otherwise usable transfer include more of the parent than agreed?</li>
+<li><strong>Execution and provenance.</strong> <a href="https://www.usenix.org/conference/tapp13/technical-sessions/presentation/chirigati" rel="noopener noreferrer">ReproZip</a> traces dependencies to package an execution environment. <a href="https://doi.org/10.1371/journal.pone.0309210" rel="noopener noreferrer">Workflow Run RO-Crate</a> describes executions and their inputs and outputs at several levels of detail, with tools for inspection and re-execution. The native export here is narrower. It assumes a compatible, trusted implementation and checks a particular sequence of world transitions. It is not an environment archive or a general workflow interchange format.</li>
+</ul>
+<p>These mechanisms can be combined. A detailed account of how an experiment ran still leaves a design decision: at what resolution should its measurements survive?</p>
+<h2 id="7-a-rule-for-the-next-handoff">7. A rule for the next handoff<a class="paper-heading-link" href="#7-a-rule-for-the-next-handoff" aria-label="Link to 7. A rule for the next handoff">#</a></h2>
+<p>Before sending a result, name one thing the recipient must <strong>not</strong> receive and one question the recipient should be able to answer <strong>without</strong> you. Test each separately.</p>
+<p>For Catchment, try adding a valid parent suffix. If the check still accepts it, the check does not enforce the proposed limit. For the temperature comparison, try taking away the grids. With all 36 bands retained, the next investigator can still find the exact ratio at which a tie first becomes possible. Take away the per-band totals as well, leaving only the two published scores, and the argument no longer works.</p>
+<p>What made the second result possible was a choice made before anyone asked for it: the record kept the sums <strong>before</strong> they were combined into a verdict.</p>
+<h2 id="attribution-and-terms">Attribution and terms<a class="paper-heading-link" href="#attribution-and-terms" aria-label="Link to Attribution and terms">#</a></h2>
+<p>ORIGIN · <em>What Survives a Handoff?</em> · Technical white paper for v0.8.0.</p>
+<p>Copyright (c) 2026 dwgx. All rights reserved. You may read this paper. Other uses of the original text, illustrations and code examples, including research, copying, modification and redistribution, require prior written permission from dwgx. See <a href="https://github.com/origin-realm/origin/blob/v0.8.0/LICENSE" rel="noopener noreferrer">Rights and permissions</a>. <a href="https://github.com/origin-realm/origin/blob/v0.8.0/NOTICE.md" rel="noopener noreferrer">Third-party terms and earlier grants</a>, applicable law and hosting-platform rights remain unaffected.</p>
+<p>The temperature comparison uses <a href="https://www.cpc.ncep.noaa.gov/products/CORe/index.html" rel="noopener noreferrer">NOAA Climate Prediction Center CORe data</a>; the band sensitivity analysis and figures are original to this paper.</p>
+
+      </article>
+      <p class="paper-colophon">Public reading only. Other uses require prior written permission from dwgx. See <a href="../terms/index.html">Terms</a> for exceptions.</p>
+    </div>
+  </div>
+</main>
+<footer class="endmatter">
+  <div class="endmatter-inner">
+    <div class="endmatter-brand">
+      <a class="origin-brand" href="../index.html" aria-label="ORIGIN home"><img src="../mark.svg" alt="" width="33" height="33"><span>ORIGIN</span></a>
+      <a class="endmatter-repository" href="https://github.com/origin-realm/origin" rel="noopener noreferrer">GitHub<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a>
+    </div>
+    <nav aria-label="More from ORIGIN">
+      <div class="endmatter-group">
+        <h2>Use ORIGIN</h2>
+        <ul>
+          <li><a href="../docs/start/first-run.html">Run locally</a></li>
+          <li><a href="../handoff/index.html" >Check a handoff</a></li>
+          <li><a href="../evidence/index.html">Inspect a decision</a></li>
+        </ul>
+      </div>
+      <div class="endmatter-group">
+        <h2>Read</h2>
+        <ul>
+          <li><a href="../docs/index.html">Documentation</a></li>
+          <li><a href="../news/index.html">News</a></li>
+          <li><a href="../results/index.html">Explore results</a></li>
+          <li><a href="../docs/llms.txt">Agent index</a></li>
+        </ul>
+      </div>
+      <div class="endmatter-group endmatter-project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/origin-realm/origin/releases/tag/v0.8.0" rel="noopener noreferrer">Release v0.8.0<span aria-hidden="true"><svg class="origin-action-icon origin-action-icon--open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="1.75"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5.5 18.5 13-13m-8 0h8v8"/>
+</svg></span></a></li>
+          <li><a href="../NOTICES.txt">Credits</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="endmatter-licenses"><a href="../terms/index.html" >Terms</a> <span>Public reading only. Other uses require prior written permission from dwgx.</span></p>
+  </div>
+</footer>
+</body>
+</html>

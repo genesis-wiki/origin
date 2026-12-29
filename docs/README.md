@@ -15,6 +15,7 @@ A **world** sets the rules. A **resident** gets an observation and can propose a
 | A rule of your own | [Choose an authoring path](rules/choose.md) | A task file, trusted Go world, host or declaration check |
 | Two versions of a rule | [Preview the views locally](rules/edit-a-task.md#preview-the-rules-in-a-local-browser-page) or [carry both futures](rules/edit-a-task.md#compare-and-carry-both-futures-together) | A quick visual comparison, or a pair of histories someone else can verify |
 | A table of measurements | [Compare temperature fields](worlds/temperature-history.md) | A result you can inspect under another weighting |
+| Several bounds on one quantity | [Intersect the bounds](https://github.com/origin-realm/origin/blob/v0.8.0/docs/reference/quantity-intersection.md) | The common interval or the source of a conflict |
 | Work from someone else | [Find the relevant Oh record](tools/oh.md) or [run a private shift](tools/private-shift.md) | A way to answer a question without confusing the public task with the host's private records |
 | An application | [Choose a runtime interface](runtime/interfaces.md) or [use Go directly](libraries/use-go.md) | A local command, request or library call with a defined owner for the result |
 | An agent reading these files | [Resolve a task and check completion](start/agents.md) | A local Markdown page selected by ID, with checks for incomplete runs |

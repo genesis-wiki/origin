@@ -144,7 +144,7 @@
   grid-template-columns: minmax(0, 3fr) minmax(13rem, 1fr);
   column-gap: clamp(1.2rem, 3vw, 2.5rem);
   padding: clamp(.8rem, 2.45vw, 1.95rem);
-  border: 1px solid var(--lab-border);
+  border-block: 1px solid var(--lab-border);
   background: var(--lab-panel);
 }
 .grid-check .lab-workspace > :not(.lab-exercise) { grid-column: 1; }
@@ -155,11 +155,10 @@
 }
 .grid-check .lab-exercise {
   grid-column: 2;
-  grid-row: 1 / span 4;
+  grid-row: 1 / span 5;
   align-self: start;
-  padding: clamp(.85rem, 2vw, 1.35rem);
-  border-left: 3px solid var(--accent);
-  background: var(--lab-warm);
+  padding: .2rem 0 .2rem clamp(.85rem, 2vw, 1.35rem);
+  border-inline-start: 2px solid var(--accent);
 }
 .grid-check .lab-exercise p { font-size: .92rem; }
 .grid-check .lab-exercise .lab-button { margin-top: .15rem; }
@@ -188,7 +187,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
+  gap: .5rem;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
   padding: .5rem .85rem;
   border: 1px solid var(--sea);
   border-radius: 2px;
@@ -197,20 +198,36 @@
   font: 700 .94rem / 1.28 var(--sans);
   text-align: center;
   cursor: pointer;
+  touch-action: manipulation;
 }
-.grid-check .lab-button:hover:not(:disabled) { border-color: var(--lab-ink); background: var(--lab-ink); color: white; }
-.grid-check .lab-secondary { background: transparent; color: var(--sea); }
-.grid-check .lab-button:disabled { border-color: var(--lab-border); color: var(--muted); cursor: default; }
+.grid-check .lab-button .atlas-icon { flex: none; }
+.grid-check .lab-secondary {
+  border-color: #6f8a7d;
+  background: transparent;
+  color: var(--sea);
+}
+.grid-check .lab-button:disabled {
+  border-color: var(--lab-border);
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+.grid-check .lab-button:not(:disabled):active { box-shadow: inset 0 2px 0 rgb(0 0 0 / 24%); }
 .grid-check .lab-note { max-width: 78ch; margin: .65rem 0; color: var(--muted); font-size: .88rem; }
 
 .grid-check .grid-output {
-  margin-top: 1rem;
-  padding: clamp(.85rem, 2.4vw, 1.8rem);
-  border: 1px solid var(--lab-border);
-  background: var(--lab-panel);
+  margin-block-start: 1.25rem;
+  padding-block: .2rem .75rem;
 }
-.grid-check :is(#comparison-status, #score-status) { color: var(--sea); font-weight: 700; }
-.grid-check #score-status:empty { display: none; }
+.grid-check .grid-output h3 { margin-block-end: .65rem; }
+.grid-check :is(#comparison-status, #score-status):not(:empty) {
+  border-inline-start: 2px solid var(--sea);
+  padding: .45rem .7rem;
+  background: var(--lab-wash);
+  color: var(--lab-ink);
+  font-weight: 650;
+}
+.grid-check :is(#comparison-status, #score-status):empty { margin: 0; }
 .grid-check .grid-table-scroll { overflow-x: auto; }
 .grid-check table {
   width: 100%;
@@ -238,8 +255,9 @@
   text-decoration: underline;
   text-underline-offset: .19em;
   cursor: pointer;
+  touch-action: manipulation;
 }
-.grid-check .grid-line-button:hover { color: var(--accent); }
+.grid-check .grid-line-button:active { text-decoration-thickness: 2px; }
 .grid-check .grid-issues { padding-inline-start: 1.25rem; color: #88351a; }
 .grid-check .lab-limits {
   display: grid;
@@ -264,9 +282,29 @@
 .grid-check .lab-rules > div { padding: .7rem 1rem; border-left: 2px solid var(--sea); background: #f5f6ed; }
 .grid-check .lab-rules dt { font-weight: 700; }
 .grid-check .lab-rules dd { margin: .2rem 0 0; color: var(--muted); }
-.grid-check .study-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
-.grid-check .study-nav button { border-color: #6f8a7d; }
-.grid-check .study-nav button[aria-pressed="true"] { border-color: var(--sea); background: var(--sea); color: white; }
+.grid-check .study-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem;
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+.grid-check .study-nav:has(> button:not([hidden])) {
+  border: 1px solid var(--lab-border);
+  padding: .2rem;
+  background: var(--lab-panel);
+}
+.grid-check .study-nav .lab-button {
+  flex: 1 1 auto;
+  position: relative;
+  border-color: transparent;
+}
+.grid-check .study-nav .lab-button:focus-visible { z-index: 1; }
+.grid-check .study-nav button[aria-pressed="true"]:not(:disabled) {
+  border-color: var(--sea);
+  background: var(--sea);
+  color: white;
+}
 .grid-check .study-example {
   display: grid;
   grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
@@ -367,6 +405,39 @@
 .grid-check .lab-related { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin-top: .9rem; }
 .grid-check .lab-related a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; }
 
+@media (hover: hover) {
+  .grid-check .lab-button:where(:not(:disabled)):hover {
+    border-color: var(--lab-ink);
+    background: var(--lab-ink);
+  }
+  .grid-check .lab-secondary:where(:not(:disabled)):hover {
+    border-color: var(--sea);
+    background: var(--lab-wash);
+    color: var(--sea);
+  }
+  .grid-check .study-nav button[aria-pressed="true"]:not(:disabled):hover {
+    border-color: var(--lab-dark);
+    background: var(--lab-dark);
+  }
+  .grid-check .grid-line-button:hover { color: var(--accent); text-decoration-thickness: 2px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grid-check .lab-button {
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+}
+
+@media (forced-colors: active) {
+  .grid-check .study-nav button[aria-pressed="true"]:not(:disabled) {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+  .grid-check .study-nav button:focus-visible { outline-color: Highlight; }
+}
+
 @media (max-width: 55rem) {
   .grid-check .lab-hero { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 1.2rem; }
   .grid-check .lab-heading { grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -386,4 +457,5 @@
   .grid-check :is(.grid-editors, .lab-limits, .lab-rules) { grid-template-columns: minmax(0, 1fr); }
   .grid-check .scores table, .grid-check #score-result table { font-size: .84rem; }
   .grid-check .scores :is(th, td), .grid-check #score-result :is(th, td) { padding-inline: .2rem; }
+  .grid-check .scores :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
 }

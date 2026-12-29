@@ -1,46 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" role="img" aria-labelledby="title desc">
-  <title id="title">Follow an original file through a review</title>
-  <desc id="desc">An original request leads to a particular reviewed submission. A separate arrow connects that past review with the current task, where you can check whether it is still the same submission.</desc>
-  <defs>
-    <pattern id="paper" width="4" height="4" patternUnits="userSpaceOnUse">
-      <path d="M0 1h4M1 0v4" stroke="#192b2a" stroke-opacity=".035"/>
-    </pattern>
-    <pattern id="lines" width="12" height="12" patternUnits="userSpaceOnUse">
-      <path d="M0 11h12" stroke="#8ba498" stroke-opacity=".22"/>
-    </pattern>
-  </defs>
-  <rect width="640" height="470" fill="#dce5db"/>
-  <rect width="640" height="470" fill="url(#paper)"/>
-  <path d="M32 36h576v398H32z" fill="none" stroke="#97a99b"/>
-  <path d="M32 62h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15m-15 24h15" stroke="#97a99b"/>
-  <g transform="rotate(-5 135 144)">
-    <path d="M59 59h158l23 23v173H59z" fill="#173e32" opacity=".13"/>
-    <path d="M53 52h158l23 23v173H53z" fill="#fcf9f0" stroke="#8b9c8c"/>
-    <path d="M211 52v23h23" fill="#ebece0" stroke="#8b9c8c"/>
-    <path d="M72 130h143v93H72z" fill="url(#lines)"/>
-    <path d="M73 142h114m-114 18h78m-78 18h131m-131 18h98" stroke="#6b8377" stroke-width="2"/>
-    <text x="71" y="94" font-family="Georgia, serif" font-size="26" fill="#192b2a">Original</text>
-    <text x="71" y="120" font-family="Georgia, serif" font-size="26" fill="#192b2a">request</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" role="img" aria-labelledby="title desc" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">The reviewed submission, on the record</title>
+  <desc id="desc">An original request and a current task lie open in an archival ledger. Across the ledger lies a perforated vermilion ticket for one reviewed submission: the reviewer approved it, but the check failed. The ledger asks whether the current task has the same submission; it gives no answer.</desc>
+
+  <!-- A raked pool of linework, rather than a rectangular paper backing. -->
+  <g fill="none" stroke="#8d896b" stroke-width=".85">
+    <path d="M31 322c13-4 19-5 35-7m-30 15 25-5M47 375c37-13 65-14 85-16m-99 30 41-10m-28 15c50-13 85-19 121-22m-110 34c29-7 51-11 75-13M95 430c21-6 44-9 68-10m-26 14 37-4M475 414c40-5 76-9 122-28m-104 35c24-3 55-6 86-16m-36 15c20-5 30-7 46-13m-67 23 35-7M568 315l27-9m-15 17 27-10m-20 20 24-8m-13 13 18-6" opacity=".48"/>
+    <path d="M144 69q48-14 88-11m-31-6 29-3m20 4 40 5m9 7 31 7m-40 1 21 5m30-15 29-8m174 3 24 1m3 4 19 3m-38 3 46 7" opacity=".33"/>
   </g>
-  <path d="M145 263c9 34 36 46 76 46" fill="none" stroke="#4f685d" stroke-width="2" stroke-dasharray="4 4"/>
-  <path d="M221 309l-9-5m9 5-9 5" fill="none" stroke="#4f685d" stroke-linecap="round" stroke-width="2"/>
-  <g transform="rotate(5 301 317)">
-    <path d="M241 241h146l44 135-152 38-55-145z" fill="#173e32" opacity=".14"/>
-    <path d="M233 233h146l44 135-152 38-55-145z" fill="#a54b29" stroke="#82371c"/>
-    <path d="M240 262h133m-110 104 135-34" fill="none" stroke="#f6dbc1" stroke-opacity=".69"/>
-    <circle cx="243" cy="249" r="5" fill="#dce5db" stroke="#82371c"/>
-    <text x="242" y="298" font-family="Georgia, serif" font-size="25" fill="#fff8ea">Reviewed</text>
-    <text x="251" y="326" font-family="Georgia, serif" font-size="25" fill="#fff8ea">submission</text>
+  <path d="M63 296c44-29 431-56 489-17 38 26 72 58 74 72 4 24-25 40-52 49-91 33-179 42-269 35-44-3-77-13-133-9-68 4-111-6-132-17-28-15-22-35-11-58 8-16 16-43 34-55Z" fill="#697b66" opacity=".20"/>
+  <path d="M66 362c74-24 185-48 350-42 89 3 171-6 193 14 16 14 7 31-18 43-61 29-136 42-216 37-65-4-108-16-169-10-66 6-129 22-164 1-12-8-8-24 24-43Z" fill="#64765f" opacity=".19"/>
+
+  <g fill="none" stroke="#576953" stroke-width=".8" opacity=".51">
+    <path d="M27 360l14 13m-16-5 14 13m-15-4 14 13m-12-3 15 14m-12-2 14 12m-7-2 8 8m4-13 15 15m-9-17 18 16m-12-18 20 17m-12-19 19 17m-11-18 19 16m-12-18 19 15m-11-16 18 15m-10-16 15 13m-6-14 11 10m-3-11 7 7"/>
+    <path d="M555 375l14 16m-7-20 15 17m-7-21 15 18m-8-22 15 18m-8-21 15 16m-8-20 15 15m-7-20 13 14m-8-19 12 13m-8-19 11 12m-9-19 11 12m-15-23 12 12m-16-22 11 11"/>
+    <path d="M486 399l11 13m-4-14 11 12m-4-15 11 13m-4-15 11 13m-3-15 10 13m-3-16 11 14m-4-16 11 13m-4-16 11 13m-4-15 11 13m-5-15 11 13m-3-15 9 11"/>
   </g>
-  <path d="M423 302c34-9 60-28 71-54" fill="none" stroke="#4f685d" stroke-width="2" stroke-dasharray="4 4"/>
-  <path d="M494 248l-9 5m9-5 2 10" fill="none" stroke="#4f685d" stroke-linecap="round" stroke-width="2"/>
-  <g transform="rotate(4 494 142)">
-    <path d="M406 80h179v163H406z" fill="#173e32" opacity=".13"/>
-    <path d="M398 73h178v162H398z" fill="#f3f5e8" stroke="#759586"/>
-    <path d="M398 73h16v162h-16z" fill="#8ab0a0"/>
-    <path d="M424 151h129m-129 17h129m-129 17h129m-129 17h129M452 145v63" fill="none" stroke="#90a99b"/>
-    <path d="M427 156l5 5 10-11m-15 39 5 5 10-11" fill="none" stroke="#176965" stroke-width="2"/>
-    <path d="M463 158h69m-69 18h54m-54 17h77" stroke="#6b8377" stroke-width="2"/>
-    <text x="424" y="115" font-family="Georgia, serif" font-size="26" fill="#192b2a">Current task</text>
+
+  <!-- Dip pen: a split nib, ferrule, turned handle, and light on the grain. -->
+  <g transform="translate(401 72) rotate(-12)">
+    <path d="M3 5c14-8 25-12 44-9 38-1 84 1 140 6 17 1 21 7 6 10-54 5-108 6-154 3C24 14 12 11 3 5Z" fill="#5b6050" opacity=".19"/>
+    <path d="M-2 1c11-11 26-15 48-10l3 17c-18 6-37 2-51-7Z" fill="#b8a77c" stroke="#504d38" stroke-width="1.1"/>
+    <path d="M1-.2c13-9 27-11 43-8l1 4c-16-2-31-.3-44 4Z" fill="#e7d9ac"/>
+    <path d="M-2 1h26m-18-4c6-4 12-6 19-7m-17 14c5 2 9 3 13 3m9-15-3 4m7-4-3 4m6 8 4 4" fill="none" stroke="#716647" stroke-width=".8"/>
+    <circle cx="26" cy="1" r="1.8" fill="#514b36"/>
+    <path d="M44-9c46-2 93 1 143 6 19 2 22 9 6 11-58 4-114 4-149 2Z" fill="#344e42" stroke="#243b33" stroke-width="1.1"/>
+    <path d="M47-9h19v19H47c-4-4-4-14 0-19Z" fill="#b8a77c" stroke="#655e43" stroke-width="1"/>
+    <path d="M47-7h17v5H45q0-3 2-5Z" fill="#ebdfb4"/>
+    <path d="M49-8v17m3-18v18m11-18v18m8-16c42-3 84 1 124 7m-123 6c45 1 82 .4 111-1m-94-7 25-.3m7 .1 30 1m8 0 19 1" fill="none" stroke="#c2be96" stroke-opacity=".63" stroke-width=".8"/>
+    <path d="M69 2c47 3 92 2 127 1m-118 5c26 0 52-.3 68-1" fill="none" stroke="#1f352d" stroke-width=".85"/>
+  </g>
+
+  <!-- Cloth boards and sheared, individually scored page edges. -->
+  <path d="M75 111c68-22 165-42 240-8 61-30 143-35 234-23 8 1 12 7 13 15l36 258c1 7-5 12-14 12-90-5-171 11-233 28-14 4-26 6-39 2-70-21-171-8-258 8-11 2-18-4-17-12l26-266c1-7 5-12 12-14Z" fill="#52695a" stroke="#263d34" stroke-width="1.5"/>
+  <g fill="none">
+    <path d="M72 121 43 384m27-256L44 380m26-236L46 378m516-265 32 235m-33-210 31 211M54 396q149-32 250-9m60 2c77-18 148-29 221-27" stroke="#263d34" stroke-width="1" opacity=".65"/>
+    <path d="M68 130l6 4m-7 3 6 4m-6 3 6 4m-7 3 6 4m-7 3 6 4m-7 3 6 4m-6 3 6 4m-7 3 6 4m-7 3 6 4m-7 3 6 4m-7 3 6 4m-6 3 6 4m-7 3 6 4m-7 3 6 4m-7 3 6 4m-6 3 6 4m-7 3 6 4m-7 3 6 4m-7 3 6 4m-7 3 6 4m-6 3 6 4m-7 3 6 4m-7 3 6 4m-7 3 6 4m-7 3 6 4m-6 3 6 4m-7 3 6 4m-7 3 6 4m-7 3 6 4m-6 3 6 4m-7 3 6 4m-7 3 6 4m-7 3 6 4" stroke="#bdbe99" stroke-width=".65" opacity=".57"/>
+    <path d="m560 135 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3m-5 5 6 3" stroke="#b4b58c" stroke-width=".65" opacity=".60"/>
+  </g>
+  <path d="M47 384 72 127c0-5 3-8 10-11m471-22 36 257c2 7-3 8-7 8-87-2-154 9-231 28-14 4-25 7-37 3-72-20-170-9-260 8-6 1-10-2-10-6" fill="none" stroke="#a9ad87" stroke-opacity=".63" stroke-width="1.25"/>
+  <path d="M86 110c75-23 170-42 229-1 57-31 147-35 232-23l40 268c-99-4-183 15-243 30-8 2-18 2-27 0-72-20-172-9-270 7Z" fill="#c4b895" stroke="#576450" stroke-width="1.15"/>
+  <path d="M52 371c118-22 194-34 271-7 9 3 17 1 24-1 72-20 148-32 235-24M50 376c108-20 196-35 274-7 9 3 15 1 24-1 78-20 151-33 235-23M49 380c109-19 199-33 275-7 7 3 14 2 25-1 77-19 151-32 235-23M48 385c109-19 199-33 278-7 7 2 14 1 24-1 72-18 152-33 235-23" fill="none" stroke="#6b7257" stroke-width=".77"/>
+  <path d="M53 367c114-23 198-34 272-8 8 3 14 2 23-1 73-20 145-32 234-25M58 378l-1 5m33-10 23-4m39-6 55-6m-32 17 36-3m-12-29 25-1m141 31 45-10m39-3 24-5m32-7 45-3m-18 6 30-1m11 2 9 .4" fill="none" stroke="#faf0d1" stroke-width="1.2" opacity=".83"/>
+  <path d="M307 379c8 3 16 5 26 6 9 0 16-2 23-4l3 8c-16 9-33 10-51 4Z" fill="#344d40" stroke="#293e34"/>
+  <path d="m315 385 1 8m5-7 1 8m5-7 1 8m6-8v8m5-9 1 8m5-8 1 7m6-9 2 6" stroke="#a3a57d" stroke-width=".83" opacity=".66"/>
+
+  <!-- The two pages lean into the sewn gutter. -->
+  <g stroke="#606c54" stroke-width="1.3">
+    <path d="M84 111c71-19 166-42 232 2 67-36 155-37 232-26l35 253c-89-4-178 8-251 29-73-31-182-12-280 7Z" fill="#e0d6b6"/>
+    <path d="M85 105c64-18 166-42 231 6 66-37 159-39 233-25l33 251c-91-6-178 10-250 27-73-31-181-10-279 7Z" fill="#ece3c4"/>
+    <path d="M88 103c60-16 142-34 203-11 12 4 19 9 24 15l17 248c-24-17-75-25-127-22-52 3-100 13-149 22L82 119q2-11 6-16Z" fill="#eee5c8"/>
+    <path d="M315 107c18-17 71-32 116-34 40-2 78 2 111 8 5 1 8 4 9 11l30 241c-84-7-181 6-249 22Z" fill="#f2ead2"/>
+  </g>
+  <g>
+    <path d="M88 104c54-14 103-24 146-22-42 3-97 14-139 25L68 344c69-15 130-26 177-20-60 0-122 12-187 28l25-232q2-11 5-16Z" fill="#d9d1af"/>
+    <path d="M334 95c30-14 57-17 97-20 40-2 78 2 111 8-65-6-147-10-208 17Z" fill="#fcf3db"/>
+    <path d="M541 83c4 1 7 5 8 10l29 236c-41-1-67 0-103 4 39-7 70-8 91-8Z" fill="#ddd5b7"/>
+    <path d="M306 100q8 5 9 8l17 245-10-6Z" fill="#b8ae8a" opacity=".58"/>
+    <path d="M316 108l7-7 20 249-10 3Z" fill="#adab87" opacity=".55"/>
+    <g fill="none" stroke="#787d61" stroke-width=".75" opacity=".54">
+      <path d="M95 111l-5 14m11-16-6 16m12-18-6 15m12-17-5 14m12-16-5 14m14-17-5 15m19-18-5 16m24-20-6 16m22-18-6 14m19-15-5 14m20-16-4 14m19-16-4 14m20-13-4 14m20-12-5 13m20-9-5 13m17-8-4 13m14-6-3 13"/>
+      <path d="M324 103l7 10m-1-14 7 10m0-14 7 11m0-14 7 11m1-14 7 11m2-13 7 11m4-14 7 11m6-13 6 11m7-13 7 11m8-13 6 11m8-12 7 10m7-10 7 10m8-10 7 11m11-10 6 9m11-9 7 10m11-8 7 10m11-8 7 10"/>
+      <path d="M69 338l9 8m-2-13 10 10m-2-13 10 10m-2-12 9 10m-2-12 10 10m-2-12 10 10m-1-12 10 10m-1-12 11 10m-1-12 11 10m-1-12 10 10m-1-12 10 10m-2-12 11 10m-1-11 10 10m0-12 11 10"/>
+      <path d="M520 323l5 8m3-9 5 9m3-10 5 10m3-10 6 9m2-9 6 9m2-9 6 9m2-9 6 9"/>
+    </g>
+    <path d="M314 102c5 58 14 178 19 254" stroke="#575d46" stroke-width="1" fill="none"/>
+    <g stroke-width="1.15" fill="none">
+      <path d="m314 125 4 8m-2 24 4 7m-2 24 4 8m-1 23 4 7m-2 23 4 8m-1 25 4 8m-1 24 4 7" stroke="#655a3f"/>
+      <path d="m315 124 4 8m-2 24 4 7m-2 24 4 8m-1 23 4 7m-2 23 4 8m-1 25 4 8m-1 24 4 7" stroke="#decb9e"/>
+      <path d="M74 337c82-19 162-30 234-12m-2-200c-55-29-144-12-202 2m252-13c51-24 114-26 176-17m-2 6c-51-7-111-6-160 12m-273 193c83-20 145-25 211-8m60 9c62-17 124-23 192-19" stroke="#8d9a7a" opacity=".5"/>
+      <path d="M79 331c75-18 163-32 224-13m62-193c57-20 109-22 168-16M77 347c76-19 173-33 238-12m-12-202c-50-27-126-15-169-6m219 215c71-19 155-26 217-22" stroke="#fff5d7" opacity=".77"/>
+    </g>
+    <g fill="none" stroke="#839277" stroke-width=".9" opacity=".68">
+      <path d="M95 216c62-12 128-17 197-9m-199 26c59-12 130-19 200-10m-202 27c65-12 135-18 203-11m-205 29c67-14 133-21 207-12m-209 31c59-14 144-24 210-13"/>
+      <path d="M356 237c61-19 130-24 195-19m-195 33c55-19 123-24 198-20m-197 33c69-18 122-24 199-19m-193 37c58-19 127-22 194-20"/>
+      <path d="m106 214-9 72m437-78 10 75" opacity=".64"/>
+    </g>
+    <path d="M91 209c44-10 103-16 158-13" fill="none" stroke="#667a62" stroke-width="1.1" opacity=".72"/>
+    <g font-family="Georgia, 'Times New Roman', serif" fill="#263a31">
+      <g transform="rotate(-6 108 150)" font-size="35" font-weight="bold">
+        <text x="105" y="152">Original</text>
+        <text x="105" y="190">request</text>
+      </g>
+      <g transform="rotate(-5 359 150)">
+        <text x="352" y="150" font-size="29" font-weight="bold">Current task</text>
+        <text x="355" y="187" font-size="31" font-style="italic">Same</text>
+        <text x="355" y="217" font-size="31" font-style="italic">submission?</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- A folded brass leaf clip grips the top margin. -->
+  <g transform="translate(146 93) rotate(-12)">
+    <path d="M-17-6h31l5 14-3 10-12 9-15-1-4-8Z" fill="#565540" opacity=".21"/>
+    <path d="M-16-5q0-4 5-5H9q6 0 7 5l2 12-3 7-13 8-13-3-4-7Z" fill="#b8a77c" stroke="#696144" stroke-width="1"/>
+    <path d="M-11-6H8q4 0 4 3l2 10-3 5-9 5-10-3-3-7Z" fill="#e4d9b4" stroke="#807553" stroke-width=".8"/>
+    <path d="M-10-4H9m-18 8 3 7 7 2 7-4 3-5m-14-13h8m-14 25 9 3 10-5" fill="none" stroke="#fbefce" stroke-width=".9"/>
+    <path d="M-6 0h12m-10 3h9m-7 3h5" fill="none" stroke="#8c7c57" stroke-width=".65"/>
+  </g>
+
+  <!-- One historical ticket: the two findings are deliberately not a single stamp. -->
+  <g transform="rotate(-7 322 331)">
+    <path d="M156 251h329l22 15v143c0 6-5 11-12 11H168l-13-14V264Z" fill="#212b24" opacity=".12" transform="translate(3 6)"/>
+    <path d="M157 248h328l16 13v146l-10 12H166l-13-14V264Z" fill="#323b2e" opacity=".38" transform="translate(1 3)"/>
+    <g>
+      <path d="M169 243h314l18 14v151l-12 9H165l-11-15V258Z" fill="#a33e24" stroke="#78341f" stroke-width="1.65"/>
+      <path d="M452 244h30l18 14v149l-11 9h-37Z" fill="#873623"/>
+      <path d="M169 245h279v13H165l-9 10v-9Z" fill="#c6653f" opacity=".53"/>
+      <path d="M155 388l12 17h282v11H166l-11-14Z" fill="#782e1c" opacity=".39"/>
+      <path d="M171 248h267m-265 4h206m23 0h20m-251 160h86m15 0h54m11 0h68m-1-158h20" fill="none" stroke="#e49767" stroke-width=".76" opacity=".64"/>
+      <g fill="none" stroke-width=".66">
+        <path d="M455 260 456.25 258 M455 266 460 258 M455 272 463.75 258 M455 278 467.5 258 M455 284 471.25 258 M455 290 475 258 M455 296 478.75 258 M455 302 482.5 258 M455 308 486.25 258 M455 314 490 258 M455 320 493.75 258 M455 326 495 262 M455 332 495 268 M455 338 495 274 M455 344 495 280 M455 350 495 286 M455 356 495 292 M455 362 495 298 M455 368 495 304 M455 374 495 310 M455 380 495 316 M455 386 495 322 M455 392 495 328 M455 398 495 334 M455 404 495 340 M455.625 409 495 346 M459.375 409 495 352 M463.125 409 495 358 M466.875 409 495 364 M470.625 409 495 370 M474.375 409 495 376 M478.125 409 495 382 M481.875 409 495 388 M485.625 409 495 394 M489.375 409 495 400" stroke="#efb287" opacity=".24"/>
+      </g>
+      <path d="M155 258l14-14h314m-328 15v141l11 15h323" fill="none" stroke="#dc9467" stroke-opacity=".86" stroke-width=".9"/>
+      <path d="M452 250v160" stroke="#5a2417" stroke-width="1" opacity=".7"/>
+      <path d="M454 250v160" stroke="#e5ab7e" stroke-width="1.7" stroke-dasharray="1 4.5"/>
+      <path d="M165 258h267m-269 8v120m7 21h260" fill="none" stroke="#edb38b" stroke-width=".7" opacity=".46"/>
+      <path d="M173 337h251" stroke="#f0ba93" stroke-opacity=".75" stroke-width="1.25"/>
+      <g fill="none" stroke="#de9f75" stroke-width=".85">
+        <circle cx="475" cy="277" r="6.6" fill="#dcd2b3" stroke="#6d301d" stroke-width="1.5"/>
+        <circle cx="475" cy="382" r="6.6" fill="#a49877" stroke="#6d301d" stroke-width="1.5"/>
+        <path d="M470 278a5 5 0 0 0 8 3m-8 102a5 5 0 0 0 8 3" stroke="#efc399"/>
+        <path d="M471 274a5 5 0 0 1 8 1m-8 104a5 5 0 0 1 8 1" stroke="#574938"/>
+        <path d="M461 297h32m-32 66h32m-32 36h29M461 257h25"/>
+      </g>
+      <g font-family="Georgia, 'Times New Roman', serif" fill="#fff2d9">
+        <text x="173" y="291" font-size="36" font-weight="bold">Reviewed</text>
+        <text x="173" y="326" font-size="36" font-weight="bold">submission</text>
+        <text x="173" y="365" font-size="29">Reviewer: Approved</text>
+        <text x="173" y="396" font-size="29">Check: Failed</text>
+      </g>
+    </g>
   </g>
 </svg>
+

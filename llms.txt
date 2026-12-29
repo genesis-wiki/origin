@@ -9,6 +9,10 @@
 - [Page manifest](docs/manifest.json): Resolve each page path from the docs directory.
 - [Source catalog](docs/catalog.json): Look up a package or executable by its directory and follow its guide ID.
 - [Results](results/index.html): Browse worked comparisons and their methods. Use the static text before deciding whether you need an interactive control.
+- [News](news/index.html): Read dated notes and try the worked comparisons they link to.
+- [Release files](news/2026-to-2027.html#downloads): Choose the native Windows tools, program source or offline site.
+- [White paper](whitepaper/index.html): Inspect what a handoff preserves and when a comparison can change. The [original Markdown](whitepaper/README.md) uses source paths relative to docs/whitepaper/ in the program tree.
+- [Terms and credits](terms/index.html): Distinguish software terms from publication terms and third-party notices.
 
 ## Start with the material at hand
 

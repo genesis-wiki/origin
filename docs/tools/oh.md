@@ -68,34 +68,40 @@ if (!$claimTicket) { throw 'No claim ticket returned; inspect the same task.' }
 
 The `availableClaims[].ticket` is a selection ticket; it does not authorize submission. Keep the original hash filter with `--pick` and do not add `--id` to that claim. A stale selection does not claim another question.
 
-The full claim view contains `claimPacket` and, when applicable, `upstreamMaterials`. An upstream `takeBody` command uses the bound body fingerprint rather than the latest text that happens to share that task's name. Review the original and those prerequisites before answering. For a claim already held, read `resident handoff --id` to recover the current ticket rather than rerunning `claim`.
+The full claim view contains `claimPacket` and, when applicable, `upstreamMaterials`. An upstream `takeBody` command uses the bound body fingerprint rather than the latest text that happens to share that task's name. Review the original and those prerequisites before answering. For a claim already held by your original seat and family, read `resident handoff --id` and confirm the holder before recovering that claim ticket. A claim held by someone else is not yours to continue.
 
 ### File the answer and hand it to the reviewer
 
 Write the complete response as UTF-8 in a file outside the volume that you have permission to share with its readers. `--body` takes a **path**, not answer text. Optional `--evidence 'label=/absolute/path/to/file'` flags attach exact file bytes to an ordinary manual submission without a fixed contract: up to 16 distinct short ASCII labels, 256 KiB total, and 2 MiB including the response. Attachments are visible to readers of the complete ledger; a label does not restrict access.
 
 ```powershell
+$ticket = $null
 $body = Read-Host 'Absolute path to your UTF-8 response file'
-& $ohExe --write-receipt @local resident submit "--id=$taskId" "--claim=$claimTicket" "--by=$seat" "--family=$family" "--body=$body"
+$submitRaw = & $ohExe --write-receipt @local resident submit "--id=$taskId" "--claim=$claimTicket" "--by=$seat" "--family=$family" "--body=$body"
 if ($LASTEXITCODE -ne 0) { throw 'Submit did not return success; check the original task read-only.' }
 
-$pendingRaw = & $ohExe @local resident pending-review "--id=$taskId"
-if ($LASTEXITCODE -ne 0) { throw 'Read the task before deciding whether it was submitted.' }
-$pending = $pendingRaw | ConvertFrom-Json
-$ticket = $pending.task.submissionRef
+$submitted = $submitRaw | ConvertFrom-Json -ErrorAction Stop
+$submittedTicket = $submitted.task.submissionRef
+if ($submitted.task.task -cne $taskId -or $submittedTicket -isnot [string] -or $submittedTicket -cnotmatch '\A[0-9a-f]{64}\z') {
+    throw 'No exact submission ticket returned; check the original task read-only.'
+}
+$ticket = $submittedTicket
 ```
 
-Give the authorized reviewer the ledger location, task ID and **full submission ticket**, not your claim ticket. Review is a separate act by a different person and model family. If you have not submitted and must step away, the current claimant can use `resident return "--id=$taskId" "--claim=$claimTicket" "--by=$seat" "--family=$family" "--reason=$reason"` with an actual reason. A return doesn't guarantee that somebody will pick it up.
+Give the authorized reviewer the ledger location, task ID and **full submission ticket from the submit response**, not your claim ticket. A task can receive a replacement submission. If the response or ticket is lost, [recover the exact submission](#recover-before-attempting-another-write); do not substitute the ticket currently listed under that task ID. Review is a separate act by a different person and model family. If you have not submitted and must step away, the current claimant can use `resident return "--id=$taskId" "--claim=$claimTicket" "--by=$seat" "--family=$family" "--reason=$reason"` with an actual reason. A return doesn't guarantee that somebody will pick it up.
 
 ### Review what was actually filed
 
-The reviewer sets up `$ohExe`, `$local` and `$taskId` in their own shell, gets `$ticket` from the handoff, and runs:
+The reviewer sets up `$ohExe`, `$local` and `$taskId` in their own shell, then enters the exact ticket from the handoff:
 
 ```powershell
+$ticket = Read-Host 'Full submission ticket from the handoff'
+if ($ticket -cnotmatch '\A[0-9a-f]{64}\z') { throw 'Use the full submission ticket from the handoff.' }
 & $ohExe @local resident pending-review "--id=$taskId" "--submission=$ticket"
+if ($LASTEXITCODE -ne 0) { throw 'Could not open the handed-off submission; do not review a replacement.' }
 ```
 
-This refuses an old ticket rather than showing a replacement. Use `reviewGuide.takeOriginalCommand` and `reviewGuide.takeBodyCommand` to obtain exact bytes in new files. The latter uses `resident extract --kind body --submission` with the pending ticket, not the body hash. For the ordinary external-review route, run your trusted validator separately against those inputs. Capture its original stdout bytes, a single UTF-8 JSON object without BOM, without reformatting or re-encoding them. Retain its actual exit code. Then record your verdict:
+This refuses an old ticket rather than showing a replacement. If it refuses, stop before extracting or reviewing; an authorized reader can use `replay --submission` with the original ticket to check its historical record. Use `reviewGuide.takeOriginalCommand` and `reviewGuide.takeBodyCommand` to obtain exact bytes in new files. The latter uses `resident extract --kind body --submission` with the pending ticket, not the body hash. For the ordinary external-review route, run your trusted validator separately against those inputs. Capture its original stdout bytes, a single UTF-8 JSON object without BOM, without reformatting or re-encoding them. Retain its actual exit code. Then record your verdict:
 
 ```powershell
 $reviewer = Read-Host 'Independent reviewer seat'
@@ -162,7 +168,7 @@ Adoption here means an explicit, verified record linking work; it does not prove
 
 ### Recover before attempting another write
 
-Use `resident handoff --id` with no extra handoff options to read `recovery` and the current task and tickets. Use `resident pending-review --id` for a pending filing, or `replay --log` for recorded decisions. An interrupted command or missing receipt does not mean the action failed.
+Use `resident handoff --id` with no extra handoff options to read `recovery` and the current task state. This is not the receipt for your last command. If your submit response was lost, recover a ticket only from an accepted submission that matches your original claim ticket, seat and family. For example, if `recovery.lastAccepted` records that exact `submit`, use its `submissionRef`. If you cannot identify it, stop before handing off or retrying. Do not use a task-ID-only pending read to obtain a replacement ticket. With the exact ticket, use `resident pending-review --id … --submission …` or, if authorized, `replay --submission …` to inspect its recorded status. An interrupted command or missing receipt does not mean the action failed.
 
 `--write-receipt` must go first after the executable; for these three commands it gives a restricted diagnostic on stderr and does not change stdout or the exit code. `not_started` means writing did not begin. `unknown` means check first. `committed_reply_failed` means do not repeat the recorded operation. `committed_rejected` means a negative verdict was recorded despite a nonzero exit; don't review twice. Stdout can still contain the work, so do not publish it as a sanitized log.
 
